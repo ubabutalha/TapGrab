@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint">লিংক কপি করে গোল বাটনে চাপুন</string>
+    <string name="paste">লিংক পেস্ট করে ডাউনলোড করুন</string>
+    <string name="reading">লিংক পড়া হচ্ছে…</string>
+    <string name="preparing">প্রথমবারের প্রস্তুতি, প্রায় এক মিনিট…</string>
+    <string name="downloading">ডাউনলোড হচ্ছে</string>
+    <string name="saving">সেভ হচ্ছে…</string>
+    <string name="saved_to">%1$s-এ সেভ হয়েছে</string>
+    <string name="open">খুলুন</string>
+    <string name="cancel">বাতিল</string>
+    <string name="video">ভিডিও</string>
+    <string name="music">মিউজিক</string>
+    <string name="image">ছবি</string>
+    <string name="original">আসল মান</string>
+    <string name="smallest">সবচেয়ে ছোট ফাইল</string>
+    <string name="no_link">কোনো লিংক পাওয়া যায়নি। আগে একটি লিংক কপি করুন।</string>
+    <string name="err_private">পোস্টটি প্রাইভেট বা লগইন লাগে।</string>
+    <string name="err_unsupported">এই লিংকে ডাউনলোড করার মতো কিছু নেই।</string>
+    <string name="err_network">ইন্টারনেট সংযোগ নেই।</string>
+    <string name="err_generic">সাইটটি ডাউনলোড আটকে দিয়েছে। পরে আবার চেষ্টা করুন।</string>
+    <string name="err_storage">ফাইল সেভ হয়নি। খালি জায়গা দেখুন।</string>
+    <string name="empty">এখানে এখনো কিছু নেই</string>
+    <string name="library">ডাউনলোড</string>
+    <string name="language">ভাষা</string>
+    <string name="share">শেয়ার</string>
+    <string name="delete">মুছুন</string>
+    <string name="delete_ask">ফাইলটি মুছবেন?</string>
+    <string name="no_app">এই ফাইল খোলার মতো অ্যাপ নেই</string>
+    <string name="tagline">যেকোনো লিংক। এক চাপ। সেভ।</string>
+    <string name="settings">সেটিংস</string>
+    <string name="search">খুঁজুন</string>
+    <string name="search_hint">খুঁজুন বা লিংক লিখুন</string>
+    <string name="search_engine">সার্চ ইঞ্জিন</string>
+    <string name="web">ওয়েব</string>
+    <string name="filters">ফিল্টার</string>
+    <string name="reset">রিসেট</string>
+    <string name="apply">প্রয়োগ করুন</string>
+    <string name="any">যেকোনো</string>
+    <string name="size">আকার</string>
+    <string name="large">বড়</string>
+    <string name="medium">মাঝারি</string>
+    <string name="small">ছোট</string>
+    <string name="color">রং</string>
+    <string name="full_color">রঙিন</string>
+    <string name="gray">সাদা-কালো</string>
+    <string name="trans">স্বচ্ছ</string>
+    <string name="shape">অনুপাত</string>
+    <string name="square">বর্গাকার</string>
+    <string name="wide">চওড়া</string>
+    <string name="tall">লম্বা</string>
+    <string name="type">ধরন</string>
+    <string name="photo">ফটো</string>
+    <string name="clipart">ক্লিপ আর্ট</string>
+    <string name="line">রেখাচিত্র</string>
+    <string name="gif">অ্যানিমেটেড</string>
+    <string name="time">সময়</string>
+    <string name="day">গত এক দিন</string>
+    <string name="week">গত এক সপ্তাহ</string>
+    <string name="month">গত এক মাস</string>
+    <string name="year">গত এক বছর</string>
+    <string name="format">ফরম্যাট</string>
+    <string name="rights">ব্যবহারের অধিকার</string>
+    <string name="commercial">বাণিজ্যিক ও অন্যান্য লাইসেন্স</string>
+    <string name="rights_note">ব্যবহারের আগে ছবির নিজস্ব পাতায় লাইসেন্স দেখে নিন।</string>
+    <string name="hold_hint">ডাউনলোড করতে ছবি চেপে ধরে রাখুন</string>
+    <string name="grab">এই পাতা থেকে ডাউনলোড</string>
+    <string name="folder">ডাউনলোড ফোল্ডার</string>
+    <string name="folder_default">ডিফল্ট ফোল্ডার ব্যবহার করুন</string>
+    <string name="network">যেভাবে ডাউনলোড হবে</string>
+    <string name="net_any">ওয়াই-ফাই বা মোবাইল ডাটা</string>
+    <string name="net_wifi">শুধু ওয়াই-ফাই</string>
+    <string name="net_mobile">শুধু মোবাইল ডাটা</string>
+    <string name="err_wifi">শুধু ওয়াই-ফাই চালু আছে। ওয়াই-ফাইয়ে যুক্ত হোন বা সেটিংসে বদলান।</string>
+    <string name="err_mobile">শুধু মোবাইল ডাটা চালু আছে। ওয়াই-ফাই বন্ধ করুন বা সেটিংসে বদলান।</string>
+    <string name="clear_cache">ক্যাশ মুছুন</string>
+    <string name="cache_done">ক্যাশ মোছা হয়েছে</string>
+    <string name="guide">ব্যবহারের নিয়ম</string>
+    <string name="faq">প্রশ্ন ও উত্তর</string>
+    <string name="about">অ্যাপ সম্পর্কে</string>
+    <string name="version">ভার্সন</string>
+    <string name="made_by">তৈরি করেছেন</string>
+    <string name="contact">যোগাযোগ</string>
+    <string name="official">অফিশিয়াল পাতা</string>
+    <string name="report">সমস্যা জানান</string>
+    <string name="license">লাইসেন্স</string>
+    <string name="update_check">আপডেট দেখুন</string>
+    <string name="update_new">নতুন ভার্সন এসেছে</string>
+    <string name="update_now">আপডেট</string>
+    <string name="later">পরে</string>
+    <string name="latest">আপনার অ্যাপ সর্বশেষ ভার্সনে আছে</string>
+    <string name="open_browser">ব্রাউজারে খুলুন</string>
+    <string-array name="guide_steps">
+        <item>যেকোনো অ্যাপে ভিডিও, ছবি বা গান খুলে Share চাপুন, তারপর লিংক কপি করুন।</item>
+        <item>TapGrab খুলে বড় গোল বাটনে চাপুন। লিংক নিজে থেকেই পেস্ট হবে।</item>
+        <item>পপ-আপের ওপরে ভিডিও, মিউজিক বা ছবি বেছে নিন, তারপর পছন্দের কোয়ালিটিতে চাপুন। সবচেয়ে ভালোটি প্রথমে থাকে।</item>
+        <item>গোল বাটনে বা নোটিফিকেশনে কত শতাংশ হলো দেখুন। ডাউনলোডের সময় অ্যাপ থেকে বের হতে পারবেন।</item>
+        <item>ফাইল পাবেন Download-এর ভেতরে TapGrab ফোল্ডারে, অথবা হোম স্ক্রিনের নিচে ভিডিও, মিউজিক বা ছবিতে চেপে।</item>
+        <item>ছবি খুঁজতে খুঁজুন-এ চাপুন, ছবি বেছে নিন, আর ফিল্টার দিয়ে আকার, রং, অনুপাত, ধরন, সময়, ফরম্যাট ও ব্যবহারের অধিকার ঠিক করুন। ডাউনলোড করতে ছবি চেপে ধরে রাখুন।</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>কোন কোন সাইটে কাজ করে?</item>
+        <item>কিছু ভিডিওতে কম কোয়ালিটি দেখায় কেন?</item>
+        <item>ভিডিওর মান কি নষ্ট হবে?</item>
+        <item>MP3 320 kbps কি আসলের চেয়ে ভালো শোনায়?</item>
+        <item>লিংক কাজ করে না কেন?</item>
+        <item>আমার ফাইল কোথায়?</item>
+        <item>শুধু ওয়াই-ফাই দিয়ে ডাউনলোড করব কীভাবে?</item>
+        <item>কিছু ফিল্টার দেখা যায় না কেন?</item>
+        <item>আপডেট পাব কীভাবে?</item>
+        <item>খুঁজে পাওয়া ছবি কি ব্যবহার করতে পারি?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>বেশিরভাগ পাবলিক ভিডিও ও সোশ্যাল সাইটে। প্রাইভেট বা লগইন লাগে এমন পোস্ট ডাউনলোড হয় না।</item>
+        <item>সাইটে যত কোয়ালিটি আছে, সবচেয়ে কম থেকে সবচেয়ে বেশি, সবই দেখানো হয়। 1080p না দেখালে সাইটেই সেটি নেই।</item>
+        <item>না। সাইট যেভাবে দেয় সেভাবেই ফাইল সেভ হয়, আবার কমপ্রেস করা হয় না।</item>
+        <item>না। ফাইল বড় হয়, শব্দ ভালো হয় না। সেরা শব্দের জন্য আসল মান নিন, প্লেয়ারে দরকার হলে MP3 নিন।</item>
+        <item>পোস্টটি প্রাইভেট বা মুছে ফেলা হতে পারে, কিংবা সাইট আপাতত ডাউনলোড আটকাচ্ছে। ব্রাউজারে খুলুন-এ চাপুন বা পরে চেষ্টা করুন। TapGrab প্রতিদিন ডাউনলোড ইঞ্জিন হালনাগাদ করে।</item>
+        <item>Download/TapGrab-এ, Video, Music ও Image ফোল্ডারে ভাগ করা। সেটিংসে অন্য ফোল্ডার বেছে নিতে পারেন।</item>
+        <item>সেটিংস খুলে যেভাবে ডাউনলোড হবে-তে চেপে শুধু ওয়াই-ফাই বেছে নিন।</item>
+        <item>একেক সার্চ ইঞ্জিনে একেক ফিল্টার থাকে। সবচেয়ে বেশি আছে Google-এ। সার্চ পাতা বা সেটিংস থেকে ইঞ্জিন বদলানো যায়।</item>
+        <item>অফিশিয়াল পাতায় নতুন ভার্সন এলে TapGrab জানাবে। সেটিংসে আপডেট দেখুন-এও চাপতে পারেন।</item>
+        <item>শুধু লাইসেন্স অনুমতি দিলে। ব্যবহারের অধিকার ফিল্টার সাহায্য করে, তবু ছবির নিজস্ব পাতায় লাইসেন্স দেখে নিন।</item>
+    </string-array>
+</resources>

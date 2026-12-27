@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TapGrab</string>
+    <string name="app_name" translatable="false">TapGrab</string>
+    <string name="cc" translatable="false">Creative Commons</string>
     <string name="hint">Copy a link, then tap the circle</string>
     <string name="paste">Paste link and download</string>
     <string name="reading">Reading the link…</string>
@@ -13,16 +14,14 @@
     <string name="video">Video</string>
     <string name="music">Music</string>
     <string name="image">Image</string>
-    <string name="music_sub">Sound only, original quality</string>
-    <string name="image_sub">Photo or cover picture</string>
-    <string name="not_available">Not in this video</string>
     <string name="original">Original</string>
-    <string name="no_link">No link found. Copy a video link first.</string>
-    <string name="err_private">This post is private or needs a login, so it can’t be downloaded.</string>
-    <string name="err_unsupported">This link has nothing TapGrab can download.</string>
-    <string name="err_network">No connection. Check your internet and tap again.</string>
-    <string name="err_generic">The site refused the download. Try again in a while.</string>
-    <string name="err_storage">Couldn’t save the file. Check free space.</string>
+    <string name="smallest">Smallest file</string>
+    <string name="no_link">No link found. Copy a link first.</string>
+    <string name="err_private">This post is private or needs a login.</string>
+    <string name="err_unsupported">Nothing to download in this link.</string>
+    <string name="err_network">No internet connection.</string>
+    <string name="err_generic">The site refused the download. Try again later.</string>
+    <string name="err_storage">Could not save the file. Check free space.</string>
     <string name="empty">Nothing here yet</string>
     <string name="library">Downloads</string>
     <string name="language">Language</string>
@@ -31,4 +30,98 @@
     <string name="delete_ask">Delete this file?</string>
     <string name="no_app">No app can open this file</string>
     <string name="tagline">Any link. One tap. Saved.</string>
+    <string name="settings">Settings</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Search or enter a link</string>
+    <string name="search_engine">Search engine</string>
+    <string name="web">Web</string>
+    <string name="filters">Filters</string>
+    <string name="reset">Reset</string>
+    <string name="apply">Apply</string>
+    <string name="any">Any</string>
+    <string name="size">Size</string>
+    <string name="large">Large</string>
+    <string name="medium">Medium</string>
+    <string name="small">Small</string>
+    <string name="color">Color</string>
+    <string name="full_color">Full color</string>
+    <string name="gray">Black and white</string>
+    <string name="trans">Transparent</string>
+    <string name="shape">Aspect ratio</string>
+    <string name="square">Square</string>
+    <string name="wide">Wide</string>
+    <string name="tall">Tall</string>
+    <string name="type">Type</string>
+    <string name="photo">Photo</string>
+    <string name="clipart">Clip art</string>
+    <string name="line">Line drawing</string>
+    <string name="gif">Animated</string>
+    <string name="time">Time</string>
+    <string name="day">Past day</string>
+    <string name="week">Past week</string>
+    <string name="month">Past month</string>
+    <string name="year">Past year</string>
+    <string name="format">Format</string>
+    <string name="rights">Usage rights</string>
+    <string name="commercial">Commercial and other licenses</string>
+    <string name="rights_note">Check the license on the image’s own page before you use it.</string>
+    <string name="hold_hint">Touch and hold a picture to download it</string>
+    <string name="grab">Download from this page</string>
+    <string name="folder">Download folder</string>
+    <string name="folder_default">Use default folder</string>
+    <string name="network">Download using</string>
+    <string name="net_any">Wi-Fi or mobile data</string>
+    <string name="net_wifi">Wi-Fi only</string>
+    <string name="net_mobile">Mobile data only</string>
+    <string name="err_wifi">Wi-Fi only is on. Connect to Wi-Fi or change it in Settings.</string>
+    <string name="err_mobile">Mobile data only is on. Turn off Wi-Fi or change it in Settings.</string>
+    <string name="clear_cache">Clear cache</string>
+    <string name="cache_done">Cache cleared</string>
+    <string name="guide">How to use</string>
+    <string name="faq">Questions and answers</string>
+    <string name="about">About</string>
+    <string name="version">Version</string>
+    <string name="made_by">Made by</string>
+    <string name="contact">Contact</string>
+    <string name="official">Official page</string>
+    <string name="report">Report a problem</string>
+    <string name="license">License</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_new">A new version is available</string>
+    <string name="update_now">Update</string>
+    <string name="later">Later</string>
+    <string name="latest">You have the latest version</string>
+    <string name="open_browser">Open in browser</string>
+    <string-array name="guide_steps">
+        <item>Open the video, photo or song in any app and tap Share, then Copy link.</item>
+        <item>Open TapGrab and tap the big circle. The link is pasted for you.</item>
+        <item>Pick Video, Music or Image at the top of the pop-up, then tap the quality you want. The best one is first.</item>
+        <item>Watch the percentage in the circle or in your notifications. You can leave the app while it downloads.</item>
+        <item>Find your files in Download, inside the TapGrab folder, or tap Video, Music or Image at the bottom of the home screen.</item>
+        <item>To find pictures, tap Search, choose Image, and use Filters for size, color, shape, type, time, format and usage rights. Touch and hold a picture to download it.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Which sites work?</item>
+        <item>Why do I see fewer qualities on some videos?</item>
+        <item>Will the video lose quality?</item>
+        <item>Does MP3 320 kbps sound better than the original?</item>
+        <item>Why does a link fail?</item>
+        <item>Where are my files?</item>
+        <item>How do I use only Wi-Fi?</item>
+        <item>Some filters are missing. Why?</item>
+        <item>How do I get updates?</item>
+        <item>May I use the pictures I find?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Most public video and social sites. Private posts and posts that need a login cannot be downloaded.</item>
+        <item>TapGrab shows every quality the site offers, from the lowest to the highest. If 1080p is missing, the site does not have it.</item>
+        <item>No. TapGrab saves the file as the site provides it and does not compress it again.</item>
+        <item>No. It makes a bigger file, not a better sound. Choose Original for the best sound, or MP3 if your player needs it.</item>
+        <item>The post may be private or deleted, or the site may be blocking downloads for now. Tap Open in browser, or try again later. TapGrab refreshes its download engine every day.</item>
+        <item>In Download/TapGrab, sorted into Video, Music and Image. You can choose another folder in Settings.</item>
+        <item>Open Settings, tap Download using, and choose Wi-Fi only.</item>
+        <item>Each search engine offers different filters. Google has the most. Change the engine from the search page or Settings.</item>
+        <item>TapGrab tells you when a new version is on the official page. You can also tap Check for updates in Settings.</item>
+        <item>Only if the license allows it. The usage rights filter helps, but always check the license on the picture’s own page.</item>
+    </string-array>
 </resources>

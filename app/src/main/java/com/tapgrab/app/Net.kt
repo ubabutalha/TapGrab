@@ -1,0 +1,24 @@
+package com.tapgrab.app
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+
+/** Applies the "Download using" setting. */
+object Net {
+    val choices = listOf("any" to R.string.net_any, "wifi" to R.string.net_wifi, "mobile" to R.string.net_mobile)
+
+    fun manager(c: Context) = c.getSystemService(ConnectivityManager::class.java)!!
+
+    /** Null when downloading is allowed right now, otherwise the text that explains why not. */
+    fun problem(c: Context, caps: NetworkCapabilities? = manager(c).let { it.getNetworkCapabilities(it.activeNetwork) }): Int? {
+        if (caps == null) return R.string.err_network
+        val wifi = caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
+        val mobile = caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+        return when (Prefs.network(c)) {
+            "wifi" -> if (wifi) null else R.string.err_wifi
+            "mobile" -> if (mobile && !wifi) null else R.string.err_mobile
+            else -> null
+        }
+    }
+}
