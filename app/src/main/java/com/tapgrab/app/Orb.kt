@@ -19,11 +19,11 @@ class Orb(c: Context) : View(c) {
     private val d = resources.displayMetrics.density
     private val disc = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = c.getColor(R.color.coral) }
     private val dark = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = c.getColor(R.color.ground); style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
+        color = c.getColor(R.color.ink); style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
     }
     private val ring = Paint(dark)
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = c.getColor(R.color.ground); textAlign = Paint.Align.CENTER; typeface = Typeface.create("sans-serif-black", Typeface.NORMAL)
+        color = c.getColor(R.color.ink); textAlign = Paint.Align.CENTER; typeface = Typeface.create("sans-serif-black", Typeface.NORMAL)
     }
     private val oval = RectF(); private val path = Path()
     private val turner = ValueAnimator.ofFloat(0f, 360f).apply {

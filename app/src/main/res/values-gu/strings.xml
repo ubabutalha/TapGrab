@@ -76,7 +76,6 @@
     <string name="clear_cache">કૅશ સાફ કરો</string>
     <string name="cache_done">કૅશ સાફ થઈ</string>
     <string name="guide">કેવી રીતે વાપરવું</string>
-    <string name="faq">સવાલ અને જવાબ</string>
     <string name="about">ઍપ વિશે</string>
     <string name="version">વર્ઝન</string>
     <string name="made_by">બનાવનાર</string>
@@ -90,4 +89,83 @@
     <string name="later">પછી</string>
     <string name="latest">તમારી પાસે નવીનતમ વર્ઝન છે</string>
     <string name="open_browser">બ્રાઉઝરમાં ખોલો</string>
+    <string name="audio">ઑડિયો</string>
+    <string name="thumbnail">થંબનેલ</string>
+    <string name="choose">શું ડાઉનલોડ કરવું છે?</string>
+    <string name="cut">કાપો</string>
+    <string name="whole">આખું</string>
+    <string name="start">શરૂઆત</string>
+    <string name="end">અંત</string>
+    <string name="subs">સબટાઇટલ</string>
+    <string name="none">કોઈ નહીં</string>
+    <string name="auto_made">આપોઆપ</string>
+    <string name="when">ક્યારે</string>
+    <string name="now">હમણાં</string>
+    <string name="starts_at">%1$s વાગ્યે શરૂ થશે</string>
+    <string name="queue">ડાઉનલોડ કતાર</string>
+    <string name="waiting">રાહમાં</string>
+    <string name="n_waiting">%1$d રાહમાં</string>
+    <string name="added">કતારમાં ઉમેર્યું</string>
+    <string name="failed">નિષ્ફળ</string>
+    <string name="retry">ફરી પ્રયાસ કરો</string>
+    <string name="remove">દૂર કરો</string>
+    <string name="select_all">બધું પસંદ કરો</string>
+    <string name="download_n">ડાઉનલોડ (%1$d)</string>
+    <string name="best">શ્રેષ્ઠ ગુણવત્તા</string>
+    <string name="ringtone">રિંગટોન બનાવો</string>
+    <string name="ringtone_done">રિંગટોન સેટ થઈ</string>
+    <string name="ringtone_ask">TapGrab ને સિસ્ટમ સેટિંગ બદલવાની મંજૂરી આપી પાછા આવો.</string>
+    <string name="play">ચલાવો</string>
+    <string name="stop">રોકો</string>
+    <string name="clip_ask">કૉપિ કરેલી લિંક ડાઉનલોડ કરવી?</string>
+    <string name="download">ડાઉનલોડ કરો</string>
+    <string name="clip_setting">કૉપિ કરેલી લિંક સૂચવો</string>
+    <string name="on">ચાલુ</string>
+    <string name="off">બંધ</string>
+    <string name="history">શોધ ઇતિહાસ</string>
+    <string name="clear">સાફ કરો</string>
+    <string name="theme">થીમ</string>
+    <string name="system">ફોન પ્રમાણે</string>
+    <string name="light">લાઇટ</string>
+    <string name="dark">ડાર્ક</string>
+    <string name="vault">લૉક ફોલ્ડર</string>
+    <string name="vault_set">પાસવર્ડ પસંદ કરો</string>
+    <string name="vault_repeat">ફરી લખો</string>
+    <string name="vault_enter">પાસવર્ડ લખો</string>
+    <string name="vault_wrong">ખોટો પાસવર્ડ</string>
+    <string name="vault_mismatch">પાસવર્ડ મેળ ખાતા નથી</string>
+    <string name="vault_short">ઓછામાં ઓછા 4 અક્ષર વાપરો</string>
+    <string name="vault_warn">પાસવર્ડ ભૂલી જશો તો આ ફાઇલો ખૂલશે નહીં. ઍપ કાઢવાથી તે ભૂંસાઈ જશે.</string>
+    <string name="vault_move">લૉક ફોલ્ડરમાં ખસેડો</string>
+    <string name="vault_out">લૉક ફોલ્ડરમાંથી કાઢો</string>
+    <string name="vault_wait">ઘણા પ્રયાસ થયા. %1$d સેકન્ડ રાહ જુઓ.</string>
+    <string name="err_video">સાઇટે આ વીડિયો આપ્યો નહીં. ફરી પ્રયાસ કરો, અથવા વાઇ-ફાઇ અને મોબાઇલ ડેટા બદલો.</string>
+    <string-array name="guide_steps">
+        <item>લિંક કૉપિ કરો, TapGrab ખોલો અને વર્તુળ પર ટૅપ કરો. અથવા કોઈ પણ ઍપમાં શેર દબાવી TapGrab પસંદ કરો.</item>
+        <item>વીડિયો માટે વીડિયો, ઑડિયો કે થંબનેલ પસંદ કરો, પછી ગુણવત્તા કે ફૉર્મેટ પર ટૅપ કરો.</item>
+        <item>ગુણવત્તા પસંદ કરતાં પહેલાં ભાગ કાપી શકો, સબટાઇટલ ઉમેરી શકો કે સમય ગોઠવી શકો.</item>
+        <item>ડાઉનલોડ દરમિયાન વધુ લિંક ઉમેરો. તે કતારમાં રહેશે.</item>
+        <item>ફાઇલો હોમ સ્ક્રીનની નીચે છે. શેર, રિંગટોન કે લૉક માટે ત્રણ ટપકાં દબાવો.</item>
+        <item>છબીઓ માટે શોધ વાપરો. ડાઉનલોડ માટે છબી દબાવી રાખો.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>કઈ સાઇટ ચાલે છે?</item>
+        <item>કોઈ ગુણવત્તા કેમ નથી?</item>
+        <item>ગુણવત્તા ઘટે છે?</item>
+        <item>કાપેલો ભાગ થોડો વહેલો કેમ શરૂ થાય છે?</item>
+        <item>લિંક કેમ નિષ્ફળ જાય છે?</item>
+        <item>મારી ફાઇલો ક્યાં છે?</item>
+        <item>ગોઠવેલું ડાઉનલોડ મોડું કેમ શરૂ થયું?</item>
+        <item>શું મળેલી છબીઓ વાપરી શકું?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>મોટા ભાગની જાહેર વીડિયો અને સોશિયલ સાઇટ. ખાનગી કે લૉગિનવાળી પોસ્ટ ચાલતી નથી.</item>
+        <item>સાઇટની બધી ગુણવત્તા બતાવાય છે. ન હોય તો સાઇટ પર જ નથી.</item>
+        <item>ના. સાઇટ આપે તેમ જ વીડિયો સેવ થાય છે. 320 kbps MP3 મોટી હોય છે, વધુ સ્પષ્ટ નહીં.</item>
+        <item>ગુણવત્તા જાળવવા તે નજીકની મુખ્ય ફ્રેમથી શરૂ થાય છે; થોડી સેકન્ડ વહેલો હોઈ શકે.</item>
+        <item>સાઇટ હમણાં રોકતી હશે. પછી પ્રયાસ કરો, અથવા વાઇ-ફાઇ અને મોબાઇલ ડેટા બદલો.</item>
+        <item>Download/TapGrab માં, Video, Music અને Image માં. સેટિંગમાં ફોલ્ડર બદલી શકાય.</item>
+        <item>બૅટરી બચાવવા કેટલાક ફોન ઍપને રોકે છે. બૅટરી સેટિંગમાં TapGrab ને બૅકગ્રાઉન્ડમાં ચાલવા દો.</item>
+        <item>ફક્ત લાઇસન્સ મંજૂરી આપે તો. છબીના પેજ પર તપાસો.</item>
+    </string-array>
 </resources>

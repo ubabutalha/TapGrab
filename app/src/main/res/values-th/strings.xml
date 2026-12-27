@@ -76,7 +76,6 @@
     <string name="clear_cache">ล้างแคช</string>
     <string name="cache_done">ล้างแคชแล้ว</string>
     <string name="guide">วิธีใช้</string>
-    <string name="faq">คำถามและคำตอบ</string>
     <string name="about">เกี่ยวกับ</string>
     <string name="version">เวอร์ชัน</string>
     <string name="made_by">จัดทำโดย</string>
@@ -90,4 +89,83 @@
     <string name="later">ภายหลัง</string>
     <string name="latest">คุณใช้เวอร์ชันล่าสุดแล้ว</string>
     <string name="open_browser">เปิดในเบราว์เซอร์</string>
+    <string name="audio">เสียง</string>
+    <string name="thumbnail">ภาพปก</string>
+    <string name="choose">ต้องการดาวน์โหลดอะไร</string>
+    <string name="cut">ตัด</string>
+    <string name="whole">ทั้งหมด</string>
+    <string name="start">เริ่ม</string>
+    <string name="end">จบ</string>
+    <string name="subs">คำบรรยาย</string>
+    <string name="none">ไม่มี</string>
+    <string name="auto_made">อัตโนมัติ</string>
+    <string name="when">เมื่อไร</string>
+    <string name="now">ตอนนี้</string>
+    <string name="starts_at">เริ่มเวลา %1$s</string>
+    <string name="queue">คิวดาวน์โหลด</string>
+    <string name="waiting">กำลังรอ</string>
+    <string name="n_waiting">รออยู่ %1$d รายการ</string>
+    <string name="added">เพิ่มในคิวแล้ว</string>
+    <string name="failed">ไม่สำเร็จ</string>
+    <string name="retry">ลองอีกครั้ง</string>
+    <string name="remove">นำออก</string>
+    <string name="select_all">เลือกทั้งหมด</string>
+    <string name="download_n">ดาวน์โหลด (%1$d)</string>
+    <string name="best">คุณภาพดีที่สุด</string>
+    <string name="ringtone">ตั้งเป็นเสียงเรียกเข้า</string>
+    <string name="ringtone_done">ตั้งเสียงเรียกเข้าแล้ว</string>
+    <string name="ringtone_ask">อนุญาตให้ TapGrab เปลี่ยนการตั้งค่าระบบ แล้วกลับมา</string>
+    <string name="play">เล่น</string>
+    <string name="stop">หยุด</string>
+    <string name="clip_ask">ดาวน์โหลดลิงก์ที่คัดลอกไว้ไหม</string>
+    <string name="download">ดาวน์โหลด</string>
+    <string name="clip_setting">แนะนำลิงก์ที่คัดลอก</string>
+    <string name="on">เปิด</string>
+    <string name="off">ปิด</string>
+    <string name="history">ประวัติการค้นหา</string>
+    <string name="clear">ล้าง</string>
+    <string name="theme">ธีม</string>
+    <string name="system">ตามโทรศัพท์</string>
+    <string name="light">สว่าง</string>
+    <string name="dark">มืด</string>
+    <string name="vault">โฟลเดอร์ล็อก</string>
+    <string name="vault_set">ตั้งรหัสผ่าน</string>
+    <string name="vault_repeat">ใส่อีกครั้ง</string>
+    <string name="vault_enter">ใส่รหัสผ่าน</string>
+    <string name="vault_wrong">รหัสผ่านไม่ถูกต้อง</string>
+    <string name="vault_mismatch">รหัสผ่านไม่ตรงกัน</string>
+    <string name="vault_short">ใช้อย่างน้อย 4 ตัวอักษร</string>
+    <string name="vault_warn">หากลืมรหัสผ่านจะเปิดไฟล์เหล่านี้ไม่ได้ การถอนการติดตั้งแอปจะลบไฟล์</string>
+    <string name="vault_move">ย้ายไปโฟลเดอร์ล็อก</string>
+    <string name="vault_out">นำออกจากโฟลเดอร์ล็อก</string>
+    <string name="vault_wait">ลองหลายครั้งเกินไป รอ %1$d วินาที</string>
+    <string name="err_video">เว็บไซต์ไม่ส่งวิดีโอนี้ ลองอีกครั้ง หรือสลับระหว่าง Wi-Fi กับเน็ตมือถือ</string>
+    <string-array name="guide_steps">
+        <item>คัดลอกลิงก์ เปิด TapGrab แล้วแตะวงกลม หรือแตะแชร์ในแอปใดก็ได้แล้วเลือก TapGrab</item>
+        <item>สำหรับวิดีโอ เลือกวิดีโอ เสียง หรือภาพปก แล้วแตะคุณภาพหรือรูปแบบ</item>
+        <item>ก่อนแตะคุณภาพ คุณตัดบางส่วน เพิ่มคำบรรยาย หรือตั้งเวลาเริ่มได้</item>
+        <item>เพิ่มลิงก์อื่นระหว่างดาวน์โหลดได้ ลิงก์จะรอในคิว</item>
+        <item>ไฟล์อยู่ด้านล่างของหน้าแรก แตะจุดสามจุดเพื่อแชร์ ทำเสียงเรียกเข้า หรือล็อก</item>
+        <item>ใช้ค้นหาเพื่อหาภาพ แตะภาพค้างไว้เพื่อดาวน์โหลด</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>ใช้ได้กับเว็บไซต์ใด</item>
+        <item>ทำไมไม่มีบางคุณภาพ</item>
+        <item>คุณภาพลดลงไหม</item>
+        <item>ทำไมส่วนที่ตัดเริ่มก่อนเล็กน้อย</item>
+        <item>ทำไมลิงก์ใช้ไม่ได้</item>
+        <item>ไฟล์อยู่ที่ไหน</item>
+        <item>ทำไมดาวน์โหลดตามเวลาเริ่มช้า</item>
+        <item>ใช้ภาพที่ค้นเจอได้ไหม</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>เว็บวิดีโอและโซเชียลสาธารณะส่วนใหญ่ โพสต์ส่วนตัวหรือที่ต้องเข้าสู่ระบบใช้ไม่ได้</item>
+        <item>TapGrab แสดงทุกคุณภาพที่เว็บมี หากไม่มีแสดงว่าเว็บไม่มี</item>
+        <item>ไม่ วิดีโอบันทึกตามที่เว็บให้มา MP3 320 kbps ใหญ่กว่าแต่ไม่ได้ชัดกว่า</item>
+        <item>เพื่อรักษาคุณภาพ จะเริ่มที่เฟรมหลักใกล้ที่สุด อาจเร็วกว่าไม่กี่วินาที</item>
+        <item>เว็บอาจบล็อกชั่วคราว ลองใหม่ภายหลัง หรือสลับ Wi-Fi กับเน็ตมือถือ</item>
+        <item>ใน Download/TapGrab แยกเป็น Video, Music และ Image เปลี่ยนโฟลเดอร์ได้ในการตั้งค่า</item>
+        <item>บางเครื่องหน่วงแอปเพื่อประหยัดแบตเตอรี่ อนุญาตให้ TapGrab ทำงานเบื้องหลังในการตั้งค่าแบตเตอรี่</item>
+        <item>ได้เฉพาะเมื่อใบอนุญาตอนุญาต ตรวจสอบที่หน้าต้นทางของภาพ</item>
+    </string-array>
 </resources>

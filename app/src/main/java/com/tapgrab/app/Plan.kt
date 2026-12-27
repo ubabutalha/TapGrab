@@ -3,6 +3,7 @@ package com.tapgrab.app
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URLDecoder
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -16,14 +17,34 @@ data class Quality(val label: String, val width: Int, val height: Int, val fast:
 /** A picture address; 0 means the size is unknown. */
 data class Pic(val url: String, val w: Int = 0, val h: Int = 0)
 
-/** [images] holds one list per picture in the post, each from the biggest copy to the smallest. */
-data class Media(
-    val url: String, val title: String, val qualities: List<Quality>, val hasAudio: Boolean,
-    val audioDetail: String, val images: List<List<Pic>>, val referer: String? = null, val described: Boolean = false,
-)
+/** A subtitle language the video offers; [auto] ones were made by the site. */
+data class Sub(val code: String, val name: String, val auto: Boolean)
 
-/** What the person picked. [format] is the file type to make, or "" to keep the original. */
-data class Choice(val kind: Kind, val width: Int = 0, val height: Int = 0, val format: String = "", val kbps: Int = 0, val smallest: Boolean = false, val from: Int = 0)
+/**
+ * What one link holds. [images] has one list per picture, each from the biggest copy to the smallest.
+ * [info] names the saved description that lets a download start without reading the page again.
+ */
+data class Media(
+    val url: String, val title: String, val qualities: List<Quality> = emptyList(), val hasAudio: Boolean = false,
+    val audioDetail: String = "", val images: List<List<Pic>> = emptyList(), val referer: String? = null,
+    val seconds: Int = 0, val subs: List<Sub> = emptyList(), val info: String? = null,
+) {
+    val isVideo get() = qualities.isNotEmpty()
+}
+
+/** A playlist: its videos are only named here and read one by one when they download. */
+data class Listing(val title: String, val items: List<Item>) { data class Item(val url: String, val title: String, val seconds: Int) }
+
+/**
+ * What the person picked. [format] is the file type to make, or "" to keep the original.
+ * [cap] limits the quality when the exact sizes are not known yet, as in playlists. [end] 0 means no cut.
+ */
+data class Choice(
+    val kind: Kind, val width: Int = 0, val height: Int = 0, val format: String = "", val kbps: Int = 0, val smallest: Boolean = false,
+    val from: Int = 0, val cap: Int = 0, val start: Int = 0, val end: Int = 0, val sub: String = "",
+) {
+    val isCut get() = end > start
+}
 
 /** Turns the engine's description of a link into the choices shown in the pop-up. */
 object Plan {
@@ -61,7 +82,23 @@ object Plan {
         }.filter { it.isNotEmpty() }
         val title = root.text("title") ?: entries.firstNotNullOfOrNull { it.text("title") } ?: "TapGrab"
         val detail = best?.let { listOfNotNull(it.text("ext")?.uppercase(), it.optInt("abr").takeIf { n -> n > 0 }?.let { n -> "$n kbps" }).joinToString(" · ") }.orEmpty()
-        return Media(url, title, if (videos.isEmpty()) emptyList() else qualities(frames), sounds.isNotEmpty(), detail, images, described = true)
+        return Media(url, title, if (videos.isEmpty()) emptyList() else qualities(frames), sounds.isNotEmpty(), detail, images,
+            seconds = seconds.toInt(), subs = if (entries.size == 1) subtitles(entries[0]) else emptyList())
+    }
+
+    /** A playlist of separate pages, or null when the link is one post. */
+    fun listing(root: JSONObject): Listing? {
+        val items = root.optJSONArray("entries")?.objects().orEmpty().filter { it.optString("_type").startsWith("url") }
+            .mapNotNull { e -> (e.text("webpage_url") ?: e.text("url"))?.takeIf { it.startsWith("http") }?.let { Listing.Item(it, e.text("title") ?: it, e.optDouble("duration", 0.0).let { d -> if (d.isNaN()) 0 else d.toInt() }) } }
+        return if (items.isEmpty()) null else Listing(root.text("title") ?: "TapGrab", items)
+    }
+
+    private fun subtitles(e: JSONObject): List<Sub> {
+        fun name(code: String) = Locale.forLanguageTag(code.removeSuffix("-orig")).let { l -> l.getDisplayName(l).ifEmpty { code } }
+        val made = e.optJSONObject("subtitles")?.keys()?.asSequence().orEmpty().filter { it != "live_chat" }.map { Sub(it, name(it), false) }.toList()
+        val auto = e.optJSONObject("automatic_captions")?.keys()?.asSequence().orEmpty().filter { c -> made.none { it.code == c } }.map { Sub(it, name(it), true) }.toList()
+        // The language that is really spoken comes first; the rest are machine translations of it.
+        return made.sortedBy { it.name } + auto.sortedWith(compareBy({ !it.code.endsWith("-orig") }, { it.name }))
     }
 
     /** Every quality the site offers, highest first. */
@@ -79,13 +116,37 @@ object Plan {
         return "bv*$cap+ba/b$cap/bv*+ba/b"
     }
 
-    fun options(ch: Choice): List<Pair<String, String?>> = if (ch.kind == Kind.MUSIC) buildList {
-        // "best" only takes the sound out of the video; it does not compress it again.
-        add("-f" to if (ch.smallest) "wa/w" else if (ch.format.isEmpty() || ch.format == "m4a") "ba[ext=m4a]/ba/b" else "ba/b")
-        add("-x" to null)
-        add("--audio-format" to ch.format.ifEmpty { "best" })
-        if (ch.kbps > 0) add("--audio-quality" to "${ch.kbps}K")
-    } else listOf("-f" to videoFormat(ch.width, ch.height), "-S" to SORT, "--merge-output-format" to "mp4")
+    fun options(ch: Choice, sub: Sub? = null): List<Pair<String, String?>> = buildList {
+        if (ch.kind == Kind.MUSIC) {
+            // "best" only takes the sound out of the video; it does not compress it again.
+            add("-f" to if (ch.smallest) "wa/w" else if (ch.format.isEmpty() || ch.format == "m4a") "ba[ext=m4a]/ba/b" else "ba/b")
+            add("-x" to null)
+            add("--audio-format" to ch.format.ifEmpty { "best" })
+            if (ch.kbps > 0) add("--audio-quality" to "${ch.kbps}K")
+        } else {
+            add("-f" to videoFormat(ch.width, ch.height))
+            add("-S" to if (ch.cap > 0) SORT.replaceFirst("res", "res:${ch.cap}") else SORT)
+            add("--merge-output-format" to "mp4")
+            if (ch.sub.isNotEmpty() && !ch.isCut) {
+                add("--write-subs" to null); add("--write-auto-subs" to null); add("--sub-langs" to ch.sub)
+                add("--convert-subs" to "srt"); add("--embed-subs" to null)
+            }
+        }
+        if (ch.isCut) add("--download-sections" to "*${ch.start}-${ch.end}")
+    }
+
+    /** "1:30", "90" or "1:02:03", in any script's digits, to seconds. */
+    fun seconds(text: String): Int? {
+        val parts = text.trim().split(':', '.', '：').map { p -> p.map { Character.digit(it, 10) } }
+        if (parts.size > 3 || parts.any { p -> p.isEmpty() || p.size > 5 || p.any { it < 0 } }) return null
+        return parts.fold(0) { total, p -> total * 60 + p.fold(0) { n, d -> n * 10 + d } }
+    }
+    fun clock(s: Int) = if (s >= 3600) "%d:%02d:%02d".format(Locale.ROOT, s / 3600, s / 60 % 60, s % 60) else "%d:%02d".format(Locale.ROOT, s / 60, s % 60)
+
+    fun isYouTube(url: String) = Regex("""^https?://([\w-]+\.)*(youtube\.com|youtu\.be|youtube-nocookie\.com)/""", RegexOption.IGNORE_CASE).containsMatchIn(url)
+
+    /** True when a web page says it is about a video, so its picture is only a cover. */
+    fun isVideoPage(html: String) = Regex("""<meta\s[^>]*(og:video|twitter:player|content=["']video)""", RegexOption.IGNORE_CASE).containsMatchIn(html)
 
     private val link = Regex("""https?://[^\s<>"']+""", RegexOption.IGNORE_CASE)
     fun findLink(text: CharSequence?): String? = text?.let { link.find(it)?.value?.trimEnd('.', ',', ')', ';', '।') }

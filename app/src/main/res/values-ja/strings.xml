@@ -76,7 +76,6 @@
     <string name="clear_cache">キャッシュを削除</string>
     <string name="cache_done">キャッシュを削除しました</string>
     <string name="guide">使い方</string>
-    <string name="faq">よくある質問</string>
     <string name="about">このアプリについて</string>
     <string name="version">バージョン</string>
     <string name="made_by">作者</string>
@@ -90,4 +89,83 @@
     <string name="later">後で</string>
     <string name="latest">最新バージョンです</string>
     <string name="open_browser">ブラウザで開く</string>
+    <string name="audio">音声</string>
+    <string name="thumbnail">サムネイル</string>
+    <string name="choose">何をダウンロードしますか？</string>
+    <string name="cut">切り取り</string>
+    <string name="whole">全体</string>
+    <string name="start">開始</string>
+    <string name="end">終了</string>
+    <string name="subs">字幕</string>
+    <string name="none">なし</string>
+    <string name="auto_made">自動</string>
+    <string name="when">開始時刻</string>
+    <string name="now">今すぐ</string>
+    <string name="starts_at">%1$s に開始</string>
+    <string name="queue">ダウンロード待ち</string>
+    <string name="waiting">待機中</string>
+    <string name="n_waiting">待機中 %1$d 件</string>
+    <string name="added">待ちに追加しました</string>
+    <string name="failed">失敗</string>
+    <string name="retry">再試行</string>
+    <string name="remove">取り除く</string>
+    <string name="select_all">すべて選択</string>
+    <string name="download_n">ダウンロード (%1$d)</string>
+    <string name="best">最高画質</string>
+    <string name="ringtone">着信音に設定</string>
+    <string name="ringtone_done">着信音を設定しました</string>
+    <string name="ringtone_ask">TapGrab にシステム設定の変更を許可してから戻ってください。</string>
+    <string name="play">再生</string>
+    <string name="stop">停止</string>
+    <string name="clip_ask">コピーしたリンクをダウンロードしますか？</string>
+    <string name="download">ダウンロード</string>
+    <string name="clip_setting">コピーしたリンクを提案</string>
+    <string name="on">オン</string>
+    <string name="off">オフ</string>
+    <string name="history">検索履歴</string>
+    <string name="clear">消去</string>
+    <string name="theme">テーマ</string>
+    <string name="system">端末に合わせる</string>
+    <string name="light">ライト</string>
+    <string name="dark">ダーク</string>
+    <string name="vault">ロックフォルダ</string>
+    <string name="vault_set">パスワードを決めてください</string>
+    <string name="vault_repeat">もう一度入力</string>
+    <string name="vault_enter">パスワードを入力</string>
+    <string name="vault_wrong">パスワードが違います</string>
+    <string name="vault_mismatch">パスワードが一致しません</string>
+    <string name="vault_short">4文字以上にしてください</string>
+    <string name="vault_warn">パスワードを忘れるとファイルを開けません。アプリを削除するとファイルも消えます。</string>
+    <string name="vault_move">ロックフォルダに移動</string>
+    <string name="vault_out">ロックフォルダから出す</string>
+    <string name="vault_wait">試行回数が多すぎます。%1$d 秒お待ちください。</string>
+    <string name="err_video">サイトが動画を提供しませんでした。もう一度試すか、Wi-Fi とモバイルデータを切り替えてください。</string>
+    <string-array name="guide_steps">
+        <item>リンクをコピーし、TapGrab を開いて丸いボタンをタップ。または他のアプリの共有から TapGrab を選びます。</item>
+        <item>動画の場合は動画、音声、サムネイルを選び、画質や形式をタップします。</item>
+        <item>画質をタップする前に、一部の切り取り、字幕、開始時刻を設定できます。</item>
+        <item>ダウンロード中もリンクを追加できます。順番に待機します。</item>
+        <item>ファイルはホーム画面の下にあります。3つの点から共有、着信音、ロックができます。</item>
+        <item>検索で画像を探せます。画像を長押しするとダウンロードします。</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>どのサイトで使えますか？</item>
+        <item>画質が足りないのはなぜ？</item>
+        <item>画質は落ちますか？</item>
+        <item>切り取りが少し早く始まるのは？</item>
+        <item>リンクが失敗するのは？</item>
+        <item>ファイルはどこ？</item>
+        <item>時刻指定が遅れたのは？</item>
+        <item>見つけた画像を使えますか？</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>公開されている動画やSNSのほとんどです。非公開やログインが必要な投稿は使えません。</item>
+        <item>サイトにある画質はすべて表示します。ないものはサイトにもありません。</item>
+        <item>いいえ。動画はサイトのまま保存します。320 kbps の MP3 は大きくなるだけで音は良くなりません。</item>
+        <item>品質を保つため、近くのキーフレームから始まります。数秒早くなることがあります。</item>
+        <item>サイトが一時的に止めている可能性があります。後で試すか、Wi-Fi とモバイルデータを切り替えてください。</item>
+        <item>Download/TapGrab の Video、Music、Image にあります。設定でフォルダを変更できます。</item>
+        <item>電池節約のためアプリを遅らせる端末があります。電池設定で TapGrab のバックグラウンド動作を許可してください。</item>
+        <item>ライセンスが許す場合だけです。画像の元ページで確認してください。</item>
+    </string-array>
 </resources>

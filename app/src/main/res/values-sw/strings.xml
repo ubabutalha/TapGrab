@@ -76,7 +76,6 @@
     <string name="clear_cache">Futa akiba</string>
     <string name="cache_done">Akiba imefutwa</string>
     <string name="guide">Jinsi ya kutumia</string>
-    <string name="faq">Maswali na majibu</string>
     <string name="about">Kuhusu</string>
     <string name="version">Toleo</string>
     <string name="made_by">Imetengenezwa na</string>
@@ -90,4 +89,83 @@
     <string name="later">Baadaye</string>
     <string name="latest">Una toleo jipya zaidi</string>
     <string name="open_browser">Fungua kwenye kivinjari</string>
+    <string name="audio">Sauti</string>
+    <string name="thumbnail">Picha ndogo</string>
+    <string name="choose">Unataka kupakua nini?</string>
+    <string name="cut">Kata</string>
+    <string name="whole">Yote</string>
+    <string name="start">Mwanzo</string>
+    <string name="end">Mwisho</string>
+    <string name="subs">Manukuu</string>
+    <string name="none">Hakuna</string>
+    <string name="auto_made">otomatiki</string>
+    <string name="when">Lini</string>
+    <string name="now">Sasa</string>
+    <string name="starts_at">Itaanza saa %1$s</string>
+    <string name="queue">Foleni ya upakuaji</string>
+    <string name="waiting">Inasubiri</string>
+    <string name="n_waiting">%1$d zinasubiri</string>
+    <string name="added">Imeongezwa kwenye foleni</string>
+    <string name="failed">Imeshindwa</string>
+    <string name="retry">Jaribu tena</string>
+    <string name="remove">Ondoa</string>
+    <string name="select_all">Chagua zote</string>
+    <string name="download_n">Pakua (%1$d)</string>
+    <string name="best">Ubora bora zaidi</string>
+    <string name="ringtone">Weka kama mlio wa simu</string>
+    <string name="ringtone_done">Mlio umewekwa</string>
+    <string name="ringtone_ask">Ruhusu TapGrab kubadilisha mipangilio ya mfumo, kisha urudi.</string>
+    <string name="play">Cheza</string>
+    <string name="stop">Simamisha</string>
+    <string name="clip_ask">Upakue kiungo ulichonakili?</string>
+    <string name="download">Pakua</string>
+    <string name="clip_setting">Pendekeza viungo vilivyonakiliwa</string>
+    <string name="on">Washa</string>
+    <string name="off">Zima</string>
+    <string name="history">Historia ya utafutaji</string>
+    <string name="clear">Futa yote</string>
+    <string name="theme">Mandhari</string>
+    <string name="system">Kama simu</string>
+    <string name="light">Angavu</string>
+    <string name="dark">Giza</string>
+    <string name="vault">Folda iliyofungwa</string>
+    <string name="vault_set">Chagua nenosiri</string>
+    <string name="vault_repeat">Weka tena</string>
+    <string name="vault_enter">Weka nenosiri lako</string>
+    <string name="vault_wrong">Nenosiri si sahihi</string>
+    <string name="vault_mismatch">Manenosiri hayalingani</string>
+    <string name="vault_short">Tumia angalau herufi 4</string>
+    <string name="vault_warn">Ukisahau nenosiri, faili hizi hazitafunguka. Kuondoa programu kutazifuta.</string>
+    <string name="vault_move">Hamishia folda iliyofungwa</string>
+    <string name="vault_out">Toa kwenye folda iliyofungwa</string>
+    <string name="vault_wait">Umejaribu mara nyingi. Subiri sekunde %1$d.</string>
+    <string name="err_video">Tovuti haikutoa video hii. Jaribu tena, au badilisha kati ya Wi-Fi na data ya simu.</string>
+    <string-array name="guide_steps">
+        <item>Nakili kiungo, fungua TapGrab na uguse duara. Au gusa Shiriki kwenye programu yoyote na uchague TapGrab.</item>
+        <item>Kwa video, chagua Video, Sauti au Picha ndogo, kisha uguse ubora au muundo.</item>
+        <item>Kabla ya kugusa ubora, unaweza kukata sehemu, kuongeza manukuu au kuweka muda.</item>
+        <item>Ongeza viungo zaidi wakati wa kupakua. Vitasubiri kwenye foleni.</item>
+        <item>Faili ziko chini ya skrini ya kwanza. Gusa nukta tatu kushiriki, kuweka mlio au kufunga.</item>
+        <item>Tumia Tafuta kupata picha. Gusa na ushikilie picha kuipakua.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Tovuti gani zinafanya kazi?</item>
+        <item>Kwa nini ubora fulani haupo?</item>
+        <item>Je, ubora hupungua?</item>
+        <item>Kwa nini kipande huanza mapema kidogo?</item>
+        <item>Kwa nini kiungo kinashindwa?</item>
+        <item>Faili zangu ziko wapi?</item>
+        <item>Kwa nini upakuaji wa muda ulichelewa?</item>
+        <item>Naweza kutumia picha ninazopata?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Tovuti nyingi za umma za video na kijamii. Machapisho ya faragha au yanayohitaji kuingia hayafanyi kazi.</item>
+        <item>TapGrab huonyesha ubora wote wa tovuti. Usipoonekana, tovuti haina.</item>
+        <item>Hapana. Video huhifadhiwa kama tovuti inavyotoa. MP3 ya 320 kbps ni kubwa zaidi, si safi zaidi.</item>
+        <item>Ili kulinda ubora, huanza kwenye fremu kuu ya karibu, labda sekunde chache mapema.</item>
+        <item>Huenda tovuti inazuia kwa sasa. Jaribu baadaye, au badilisha kati ya Wi-Fi na data ya simu.</item>
+        <item>Kwenye Download/TapGrab, ndani ya Video, Music na Image. Badilisha folda kwenye Mipangilio.</item>
+        <item>Simu nyingine huchelewesha programu kuokoa betri. Ruhusu TapGrab ifanye kazi chinichini kwenye mipangilio ya betri.</item>
+        <item>Ikiwa tu leseni inaruhusu. Angalia kwenye ukurasa wa picha.</item>
+    </string-array>
 </resources>

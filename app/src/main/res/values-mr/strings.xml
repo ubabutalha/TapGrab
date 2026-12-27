@@ -76,7 +76,6 @@
     <string name="clear_cache">कॅशे साफ करा</string>
     <string name="cache_done">कॅशे साफ झाली</string>
     <string name="guide">कसे वापरावे</string>
-    <string name="faq">प्रश्न आणि उत्तरे</string>
     <string name="about">ॲपबद्दल</string>
     <string name="version">आवृत्ती</string>
     <string name="made_by">निर्माता</string>
@@ -90,4 +89,83 @@
     <string name="later">नंतर</string>
     <string name="latest">तुमच्याकडे नवीनतम आवृत्ती आहे</string>
     <string name="open_browser">ब्राउझरमध्ये उघडा</string>
+    <string name="audio">ऑडिओ</string>
+    <string name="thumbnail">थंबनेल</string>
+    <string name="choose">काय डाउनलोड करायचे आहे?</string>
+    <string name="cut">कापा</string>
+    <string name="whole">पूर्ण</string>
+    <string name="start">सुरुवात</string>
+    <string name="end">शेवट</string>
+    <string name="subs">सबटायटल</string>
+    <string name="none">नाही</string>
+    <string name="auto_made">आपोआप</string>
+    <string name="when">कधी</string>
+    <string name="now">आता</string>
+    <string name="starts_at">%1$s वाजता सुरू होईल</string>
+    <string name="queue">डाउनलोड रांग</string>
+    <string name="waiting">प्रतीक्षेत</string>
+    <string name="n_waiting">%1$d प्रतीक्षेत</string>
+    <string name="added">रांगेत जोडले</string>
+    <string name="failed">झाले नाही</string>
+    <string name="retry">पुन्हा प्रयत्न करा</string>
+    <string name="remove">काढा</string>
+    <string name="select_all">सर्व निवडा</string>
+    <string name="download_n">डाउनलोड (%1$d)</string>
+    <string name="best">सर्वोत्तम दर्जा</string>
+    <string name="ringtone">रिंगटोन करा</string>
+    <string name="ringtone_done">रिंगटोन लावली</string>
+    <string name="ringtone_ask">TapGrab ला सिस्टम सेटिंग्ज बदलण्याची परवानगी द्या आणि परत या.</string>
+    <string name="play">चालवा</string>
+    <string name="stop">थांबवा</string>
+    <string name="clip_ask">कॉपी केलेली लिंक डाउनलोड करायची?</string>
+    <string name="download">डाउनलोड करा</string>
+    <string name="clip_setting">कॉपी केलेल्या लिंक सुचवा</string>
+    <string name="on">चालू</string>
+    <string name="off">बंद</string>
+    <string name="history">शोध इतिहास</string>
+    <string name="clear">साफ करा</string>
+    <string name="theme">थीम</string>
+    <string name="system">फोनप्रमाणे</string>
+    <string name="light">लाइट</string>
+    <string name="dark">डार्क</string>
+    <string name="vault">लॉक फोल्डर</string>
+    <string name="vault_set">पासवर्ड निवडा</string>
+    <string name="vault_repeat">पुन्हा टाका</string>
+    <string name="vault_enter">पासवर्ड टाका</string>
+    <string name="vault_wrong">चुकीचा पासवर्ड</string>
+    <string name="vault_mismatch">पासवर्ड जुळत नाहीत</string>
+    <string name="vault_short">किमान 4 अक्षरे वापरा</string>
+    <string name="vault_warn">पासवर्ड विसरल्यास या फाइल उघडणार नाहीत. ॲप काढल्यास त्या मिटतील.</string>
+    <string name="vault_move">लॉक फोल्डरमध्ये हलवा</string>
+    <string name="vault_out">लॉक फोल्डरमधून काढा</string>
+    <string name="vault_wait">खूप प्रयत्न झाले. %1$d सेकंद थांबा.</string>
+    <string name="err_video">साइटने हा व्हिडिओ दिला नाही. पुन्हा प्रयत्न करा, किंवा वाय-फाय आणि मोबाइल डेटा बदला.</string>
+    <string-array name="guide_steps">
+        <item>लिंक कॉपी करा, TapGrab उघडा आणि वर्तुळावर टॅप करा. किंवा कोणत्याही ॲपमध्ये शेअर दाबून TapGrab निवडा.</item>
+        <item>व्हिडिओसाठी व्हिडिओ, ऑडिओ किंवा थंबनेल निवडा, मग दर्जा किंवा फॉरमॅटवर टॅप करा.</item>
+        <item>दर्जा निवडण्यापूर्वी भाग कापता, सबटायटल जोडता किंवा वेळ ठरवता येते.</item>
+        <item>एक डाउनलोड होत असताना आणखी लिंक जोडा. त्या रांगेत थांबतील.</item>
+        <item>फाइल होम स्क्रीनच्या खाली आहेत. शेअर, रिंगटोन किंवा लॉकसाठी तीन ठिपके दाबा.</item>
+        <item>चित्रांसाठी शोध वापरा. डाउनलोडसाठी चित्र दाबून धरा.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>कोणत्या साइट चालतात?</item>
+        <item>एखादा दर्जा का नाही?</item>
+        <item>दर्जा कमी होतो का?</item>
+        <item>कापलेला भाग थोडा आधी का सुरू होतो?</item>
+        <item>लिंक का चालत नाही?</item>
+        <item>माझ्या फाइल कुठे आहेत?</item>
+        <item>ठरवलेले डाउनलोड उशिरा का सुरू झाले?</item>
+        <item>सापडलेली चित्रे वापरू शकतो का?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>बहुतेक सार्वजनिक व्हिडिओ आणि सोशल साइट. खासगी किंवा लॉगिन लागणाऱ्या पोस्ट चालत नाहीत.</item>
+        <item>साइटवरील सर्व दर्जे दाखवले जातात. नसेल तर साइटवरच नाही.</item>
+        <item>नाही. साइट देते तसाच व्हिडिओ सेव्ह होतो. 320 kbps MP3 मोठी असते, अधिक स्पष्ट नाही.</item>
+        <item>दर्जा राखण्यासाठी तो जवळच्या मुख्य फ्रेमपासून सुरू होतो; काही सेकंद आधी असू शकतो.</item>
+        <item>साइट सध्या अडवत असेल. नंतर प्रयत्न करा, किंवा वाय-फाय आणि मोबाइल डेटा बदला.</item>
+        <item>Download/TapGrab मध्ये, Video, Music आणि Image मध्ये. सेटिंग्जमध्ये फोल्डर बदलता येतो.</item>
+        <item>बॅटरी वाचवण्यासाठी काही फोन ॲप थांबवतात. बॅटरी सेटिंग्जमध्ये TapGrab ला पार्श्वभूमीत चालू द्या.</item>
+        <item>फक्त परवाना परवानगी देत असेल तर. चित्राच्या पानावर तपासा.</item>
+    </string-array>
 </resources>

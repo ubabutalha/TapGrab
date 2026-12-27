@@ -76,7 +76,6 @@
     <string name="clear_cache">캐시 지우기</string>
     <string name="cache_done">캐시를 지웠습니다</string>
     <string name="guide">사용 방법</string>
-    <string name="faq">질문과 답변</string>
     <string name="about">앱 정보</string>
     <string name="version">버전</string>
     <string name="made_by">만든 사람</string>
@@ -90,4 +89,83 @@
     <string name="later">나중에</string>
     <string name="latest">최신 버전입니다</string>
     <string name="open_browser">브라우저에서 열기</string>
+    <string name="audio">오디오</string>
+    <string name="thumbnail">썸네일</string>
+    <string name="choose">무엇을 다운로드할까요?</string>
+    <string name="cut">자르기</string>
+    <string name="whole">전체</string>
+    <string name="start">시작</string>
+    <string name="end">끝</string>
+    <string name="subs">자막</string>
+    <string name="none">없음</string>
+    <string name="auto_made">자동</string>
+    <string name="when">언제</string>
+    <string name="now">지금</string>
+    <string name="starts_at">%1$s에 시작</string>
+    <string name="queue">다운로드 대기열</string>
+    <string name="waiting">대기 중</string>
+    <string name="n_waiting">%1$d개 대기 중</string>
+    <string name="added">대기열에 추가됨</string>
+    <string name="failed">실패</string>
+    <string name="retry">다시 시도</string>
+    <string name="remove">제거</string>
+    <string name="select_all">모두 선택</string>
+    <string name="download_n">다운로드 (%1$d)</string>
+    <string name="best">최고 품질</string>
+    <string name="ringtone">벨소리로 설정</string>
+    <string name="ringtone_done">벨소리를 설정했습니다</string>
+    <string name="ringtone_ask">TapGrab이 시스템 설정을 바꾸도록 허용한 뒤 돌아오세요.</string>
+    <string name="play">재생</string>
+    <string name="stop">정지</string>
+    <string name="clip_ask">복사한 링크를 다운로드할까요?</string>
+    <string name="download">다운로드</string>
+    <string name="clip_setting">복사한 링크 제안</string>
+    <string name="on">켬</string>
+    <string name="off">끔</string>
+    <string name="history">검색 기록</string>
+    <string name="clear">지우기</string>
+    <string name="theme">테마</string>
+    <string name="system">휴대전화와 같게</string>
+    <string name="light">밝게</string>
+    <string name="dark">어둡게</string>
+    <string name="vault">잠긴 폴더</string>
+    <string name="vault_set">비밀번호를 정하세요</string>
+    <string name="vault_repeat">다시 입력하세요</string>
+    <string name="vault_enter">비밀번호를 입력하세요</string>
+    <string name="vault_wrong">비밀번호가 틀렸습니다</string>
+    <string name="vault_mismatch">비밀번호가 서로 다릅니다</string>
+    <string name="vault_short">4자 이상 입력하세요</string>
+    <string name="vault_warn">비밀번호를 잊으면 파일을 열 수 없습니다. 앱을 삭제하면 파일도 삭제됩니다.</string>
+    <string name="vault_move">잠긴 폴더로 이동</string>
+    <string name="vault_out">잠긴 폴더에서 꺼내기</string>
+    <string name="vault_wait">시도가 너무 많습니다. %1$d초 기다리세요.</string>
+    <string name="err_video">사이트가 이 동영상을 제공하지 않았습니다. 다시 시도하거나 Wi-Fi와 모바일 데이터를 바꿔 보세요.</string>
+    <string-array name="guide_steps">
+        <item>링크를 복사하고 TapGrab을 열어 원을 누르세요. 또는 다른 앱에서 공유를 누르고 TapGrab을 선택하세요.</item>
+        <item>동영상이면 동영상, 오디오, 썸네일 중에서 고른 뒤 품질이나 형식을 누르세요.</item>
+        <item>품질을 누르기 전에 일부 자르기, 자막, 시작 시간을 정할 수 있습니다.</item>
+        <item>다운로드 중에도 링크를 더 추가하세요. 대기열에서 기다립니다.</item>
+        <item>파일은 홈 화면 아래에 있습니다. 점 세 개를 눌러 공유, 벨소리, 잠금을 하세요.</item>
+        <item>검색으로 이미지를 찾고, 길게 눌러 다운로드하세요.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>어떤 사이트에서 되나요?</item>
+        <item>왜 어떤 품질이 없나요?</item>
+        <item>품질이 떨어지나요?</item>
+        <item>왜 자른 부분이 조금 일찍 시작하나요?</item>
+        <item>왜 링크가 실패하나요?</item>
+        <item>파일은 어디에 있나요?</item>
+        <item>예약 다운로드가 왜 늦었나요?</item>
+        <item>찾은 이미지를 써도 되나요?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>대부분의 공개 동영상 및 소셜 사이트입니다. 비공개나 로그인이 필요한 게시물은 안 됩니다.</item>
+        <item>사이트가 제공하는 품질을 모두 보여 줍니다. 없으면 사이트에도 없습니다.</item>
+        <item>아니요. 사이트가 주는 그대로 저장합니다. 320 kbps MP3는 더 클 뿐 더 선명하지 않습니다.</item>
+        <item>품질을 지키려고 가까운 키 프레임에서 시작해 몇 초 이를 수 있습니다.</item>
+        <item>사이트가 잠시 막고 있을 수 있습니다. 나중에 하거나 Wi-Fi와 모바일 데이터를 바꿔 보세요.</item>
+        <item>Download/TapGrab의 Video, Music, Image에 있습니다. 설정에서 폴더를 바꿀 수 있습니다.</item>
+        <item>배터리를 아끼려고 앱을 늦추는 기기가 있습니다. 배터리 설정에서 TapGrab의 백그라운드 실행을 허용하세요.</item>
+        <item>라이선스가 허용할 때만 됩니다. 이미지 원본 페이지에서 확인하세요.</item>
+    </string-array>
 </resources>

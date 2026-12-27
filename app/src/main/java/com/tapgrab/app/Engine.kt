@@ -22,27 +22,36 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.UUID
 
 class GrabError(val textId: Int) : Exception()
 
-sealed interface State {
-    data object Idle : State
-    data class Reading(val firstTime: Boolean) : State
-    data class Downloading(val percent: Int) : State
-    data object Saving : State
-    data class Done(val kind: Kind, val uri: android.net.Uri, val place: String) : State
-    data class Failed(val message: Int, val link: String? = null) : State
+/** What the big circle on the home screen shows when nothing is running. */
+sealed interface Notice {
+    data class Done(val kind: Kind, val uri: android.net.Uri, val place: String) : Notice
+    data class Failed(val message: Int, val link: String? = null) : Notice
 }
+/** A link is being read; [firstTime] also unpacks the engine, which takes longer. */
+class Reading(val firstTime: Boolean)
 
 object Engine {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    val state = MutableStateFlow<State>(State.Idle)
-    val busy get() = state.value.let { it is State.Reading || it is State.Downloading || it is State.Saving }
+    val reading = MutableStateFlow<Reading?>(null)
+    val notice = MutableStateFlow<Notice?>(null)
+    val busy get() = reading.value != null || Queue.running != null
     private val setup = Mutex()
     private var ready = false
     private const val DAY = 24 * 3600 * 1000L
+    /** Version of the yt-dlp file in res/raw. */
+    private const val BUNDLED = "2026.12.12"
     private fun prefs(c: Context) = c.getSharedPreferences("engine", Context.MODE_PRIVATE)
-    private fun infoFile(c: Context) = File(c.cacheDir, "info.json")
+    private fun infoFile(c: Context, name: String) = File(c.cacheDir, "info/$name.json")
+
+    /**
+     * YouTube changes what it gives to which kind of player. When the usual way returns no video,
+     * the others are tried in turn before giving up.
+     */
+    private fun ways(url: String): List<String?> = if (Plan.isYouTube(url)) listOf(null, "web_embedded,default", "tv,web_embedded", "visionos,android_vr") else listOf(null)
 
     fun isFirstTime(c: Context) = prefs(c).getLong("updated", 0) == 0L
 
@@ -50,48 +59,71 @@ object Engine {
 
     /** Unpacks the engine, and refreshes it daily because sites change often. */
     private suspend fun prepare(c: Context, forceUpdate: Boolean = false) = setup.withLock {
+        val app = c.applicationContext
         if (!ready) {
-            YoutubeDL.init(c.applicationContext)
-            FFmpeg.init(c.applicationContext)
+            // A phone that could not refresh its engine still gets the newer one that came with this app.
+            if (prefs(c).getString("bundled", null) != BUNDLED) {
+                val installed = runCatching { YoutubeDL.version(app) }.getOrNull()
+                if (installed == null || installed < BUNDLED) File(app.noBackupFilesDir, "${YoutubeDL.baseName}/${YoutubeDL.ytdlpDirName}/${YoutubeDL.ytdlpBin}").delete()
+                prefs(c).edit().putString("bundled", BUNDLED).apply()
+            }
+            YoutubeDL.init(app)
+            FFmpeg.init(app)
             ready = true
         }
         val age = System.currentTimeMillis() - prefs(c).getLong("updated", 0)
         if ((age > DAY || (forceUpdate && age > 600_000)) && Net.problem(c) == null) {
-            runCatching { YoutubeDL.updateYoutubeDL(c.applicationContext, YoutubeDL.UpdateChannel.STABLE) }
+            runCatching { YoutubeDL.updateYoutubeDL(app, YoutubeDL.UpdateChannel.STABLE) }
                 .onSuccess { prefs(c).edit().putLong("updated", System.currentTimeMillis()).apply() }
         }
     }
 
-    suspend fun inspect(c: Context, url: String): Media {
+    /** Finds out what a link holds: a [Media] or a [Listing]. */
+    suspend fun inspect(c: Context, url: String): Any {
         prepare(c)
         if (Regex("""\.(jpe?g|png|webp|gif|avif|bmp)(\?|$)""", RegexOption.IGNORE_CASE).containsMatchIn(url)) return picture(url, null)
-        return try {
-            try { ask(c, url) } catch (e: Exception) {
-                if (stopped(e) || e is GrabError) throw e
-                prepare(c, forceUpdate = true)
-                ask(c, url)
+        var problem: Exception = GrabError(R.string.err_generic)
+        ways(url).forEachIndexed { i, way ->
+            for (again in 0..(if (i == 0) 1 else 0)) {
+                try { return ask(c, url, way) } catch (e: Exception) {
+                    if (stopped(e)) throw e
+                    // The first answer names the real reason; later ways often fail with side effects.
+                    if (i == 0) problem = e
+                    if (final(e)) throw GrabError(explain(e))
+                }
+                if (i == 0 && again == 0) prepare(c, forceUpdate = true)
             }
-        } catch (e: Exception) {
-            if (stopped(e)) throw e
-            page(url) ?: throw GrabError(explain(e))
         }
+        return (if (Plan.isYouTube(url)) null else page(url)) ?: throw GrabError(explain(problem))
     }
 
     private fun stopped(e: Exception) = e is YoutubeDL.CanceledException || e is InterruptedException
+    /** Trying again cannot change these. */
+    private fun final(e: Exception) = listOf("private video", "members-only", "has been removed", "confirm your age").any { it in e.message.orEmpty().lowercase() }
 
     fun picture(url: String, referer: String?) =
         Media(url, if (url.startsWith("data:")) "Image" else url.substringBefore('?').trimEnd('/').substringAfterLast('/').substringBeforeLast('.').ifEmpty { "Image" },
-            emptyList(), false, "", listOf(Plan.bigger(url).map { Pic(it) }), referer)
+            images = listOf(Plan.bigger(url).map { Pic(it) }), referer = referer)
 
-    private fun ask(c: Context, url: String): Media {
-        val r = YoutubeDLRequest(url)
-        r.addOption("-J").addOption("--no-playlist").addOption("--ignore-no-formats-error")
-        r.addOption("--playlist-items", "1:20").addOption("--socket-timeout", "20")
-        val json = YoutubeDL.execute(r, "inspect").out.trim().lines().last { it.startsWith("{") }
-        val media = Plan.read(url, JSONObject(json))
-        if (media.qualities.isEmpty() && !media.hasAudio && media.images.isEmpty()) throw GrabError(R.string.err_unsupported)
-        infoFile(c).writeText(json)
-        return media
+    private fun YoutubeDLRequest.way(way: String?) = apply { if (way != null) addOption("--extractor-args", "youtube:player_client=$way") }
+
+    private fun ask(c: Context, url: String, way: String?): Any {
+        val r = YoutubeDLRequest(url).way(way)
+        r.addOption("-J").addOption("--no-playlist").addOption("--flat-playlist").addOption("--ignore-no-formats-error")
+        r.addOption("--playlist-items", "1:500").addOption("--socket-timeout", "20")
+        val answer = YoutubeDL.execute(r, "inspect")
+        val json = answer.out.trim().lines().last { it.startsWith("{") }
+        val root = JSONObject(json)
+        Plan.listing(root)?.let { return it }
+        val media = Plan.read(url, root)
+        if (!media.isVideo && !media.hasAudio) {
+            // A video page without a video: never pass its cover off as the result.
+            if (Plan.isYouTube(url) || media.seconds > 0) throw Exception(answer.err.ifBlank { "" } + " [no formats shared]")
+            if (media.images.isEmpty()) throw GrabError(R.string.err_unsupported)
+        }
+        val name = UUID.randomUUID().toString()
+        infoFile(c, name).apply { parentFile!!.mkdirs(); parentFile!!.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > DAY / 4 }?.forEach { it.delete() }; writeText(json) }
+        return media.copy(info = name)
     }
 
     /** Photo posts: read the picture the page itself announces. */
@@ -101,37 +133,49 @@ object Engine {
             val html = inputStream.use { String(it.upTo(3_000_000)) }
             val pics = Plan.pageImages(html).map { Pic(it) }
             val title = Regex("""<title[^>]*>([^<]+)""", RegexOption.IGNORE_CASE).find(html)?.groupValues?.get(1)?.trim()?.ifEmpty { null } ?: "Photo"
-            if (pics.isEmpty()) null else Media(url, title, emptyList(), false, "", listOf(pics), url)
+            if (pics.isEmpty() || Plan.isVideoPage(html)) null else Media(url, title, images = listOf(pics), referer = url)
         }
     }.getOrNull()
 
-    fun download(c: Context, m: Media, ch: Choice, into: File, progress: (Int) -> Unit): List<File> {
-        // Starting from the description we already have skips reading the page a second time.
-        val info = infoFile(c)
-        if (m.described && info.exists()) {
+    suspend fun download(c: Context, m: Media, ch: Choice, into: File, progress: (Int) -> Unit): List<File> {
+        prepare(c)
+        var problem: Exception? = null
+        fun attempt(choice: Choice, r: YoutubeDLRequest): List<File>? {
+            into.listFiles()?.forEach { it.deleteRecursively() }
             try {
-                run(YoutubeDLRequest(emptyList<String>()).addOption("--load-info-json", info.absolutePath), ch, into, progress)
+                run(r, choice, into, progress)
                 results(into).let { if (it.isNotEmpty()) return it }
-            } catch (e: YoutubeDL.CanceledException) { throw e }
-            catch (e: Exception) { if (Net.problem(c) != null) throw e }
-            into.listFiles()?.forEach { it.delete() }
+            } catch (e: Exception) {
+                if (stopped(e)) throw e
+                if (problem == null) problem = e
+                if (final(e) || Net.problem(c) != null || "no space left" in e.message.orEmpty().lowercase()) throw e
+            }
+            return null
         }
-        run(YoutubeDLRequest(m.url), ch, into, progress)
-        return results(into)
+        // Starting from the description we already have skips reading the page a second time.
+        val info = m.info?.let { infoFile(c, it) }?.takeIf { it.exists() && System.currentTimeMillis() - it.lastModified() < DAY / 6 }
+        if (info != null) attempt(ch, YoutubeDLRequest(emptyList<String>()).addOption("--load-info-json", info.absolutePath))?.let { return it }
+        for (way in ways(m.url)) attempt(ch, YoutubeDLRequest(m.url).way(way))?.let { return it }
+        // A video without its subtitles is better than no video.
+        if (ch.sub.isNotEmpty()) attempt(ch.copy(sub = ""), YoutubeDLRequest(m.url))?.let { return it }
+        throw problem ?: GrabError(R.string.err_generic)
     }
 
-    private fun results(dir: File) = dir.listFiles()?.filter { it.isFile && it.length() > 0 && it.extension !in listOf("part", "ytdl", "temp") }.orEmpty()
+    /** The main file comes first, a subtitle file after it. */
+    private fun results(dir: File) = dir.listFiles()?.filter { it.isFile && it.length() > 0 && it.extension !in listOf("part", "ytdl", "temp") }.orEmpty().sortedBy { it.extension == "srt" }
 
     private fun run(r: YoutubeDLRequest, ch: Choice, into: File, progress: (Int) -> Unit) {
         r.addOption("--no-playlist").addOption("--no-mtime").addOption("--windows-filenames")
         r.addOption("--playlist-items", "1:20").addOption("--socket-timeout", "20").addOption("--retries", "10")
         r.addOption("--concurrent-fragments", "8").addOption("--buffer-size", "64K")
-        r.addOption("-o", "${into.absolutePath}/%(title).80B [%(id).20B].%(ext)s")
+        r.addOption("-o", "${into.absolutePath}/%(title).80B [%(id).20B]${if (ch.isCut) " ${ch.start}-${ch.end}" else ""}.%(ext)s")
         for ((k, v) in Plan.options(ch)) if (v == null) r.addOption(k) else r.addOption(k, v)
         var shown = 0
+        // While cutting, the site sends no percentage.
+        if (ch.isCut) progress(-1)
         YoutubeDL.execute(r, "download") { p, _, _ ->
             val now = p.toInt().coerceIn(0, 100)
-            if (now > shown) { shown = now; progress(now) }
+            if (now > shown && !ch.isCut) { shown = now; progress(now) }
         }
     }
 
@@ -161,7 +205,23 @@ object Engine {
         return out
     }
 
-    fun cancel() { YoutubeDL.destroyProcessById("inspect"); YoutubeDL.destroyProcessById("download") }
+    /** Makes an MP3 of one part of a saved file, with a soft ending. */
+    suspend fun ringtone(c: Context, from: File, to: File, start: Int, end: Int) {
+        prepare(c)
+        val bin = c.applicationInfo.nativeLibraryDir
+        val base = File(c.noBackupFilesDir, "${YoutubeDL.baseName}/packages")
+        val length = end - start
+        val p = ProcessBuilder("$bin/libffmpeg.so", "-v", "error", "-y", "-ss", "$start", "-t", "$length", "-i", from.path, "-vn",
+            "-af", "afade=t=out:st=${maxOf(0, length - 1)}:d=1", "-c:a", "libmp3lame", "-b:a", "192k", to.path).redirectErrorStream(true)
+        p.environment()["LD_LIBRARY_PATH"] = "$base/python/usr/lib:$base/ffmpeg/usr/lib"
+        val run = p.start()
+        run.outputStream.close()
+        run.inputStream.use { it.readBytes() }
+        if (run.waitFor() != 0 || to.length() == 0L) throw GrabError(R.string.err_storage)
+    }
+
+    fun stopReading() { YoutubeDL.destroyProcessById("inspect") }
+    fun stopDownload() { YoutubeDL.destroyProcessById("download") }
 
     fun open(url: String, referer: String?) = (URL(url.replaceFirst("http://", "https://")).openConnection() as HttpURLConnection).apply {
         connectTimeout = 15000; readTimeout = 20000
@@ -197,7 +257,8 @@ object Engine {
         if (e is GrabError) return e.textId
         val m = e.message.orEmpty().lowercase()
         return when {
-            listOf("private", "log in", "login", "sign in", "cookies", "registered users").any { it in m } -> R.string.err_private
+            listOf("not a bot", "no formats shared", "needs to be reloaded", "requested format is not available", "http error 403", "http error 429").any { it in m } -> R.string.err_video
+            listOf("private", "members-only", "confirm your age", "log in", "login", "sign in", "cookies", "registered users").any { it in m } -> R.string.err_private
             listOf("unsupported url", "no video", "is not a valid url").any { it in m } -> R.string.err_unsupported
             "no space left" in m -> R.string.err_storage
             listOf("resolve host", "failed to resolve", "name resolution", "no address associated", "network is unreachable", "timed out").any { it in m } -> R.string.err_network

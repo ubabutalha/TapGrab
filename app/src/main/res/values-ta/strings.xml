@@ -76,7 +76,6 @@
     <string name="clear_cache">கேஷை அழி</string>
     <string name="cache_done">கேஷ் அழிக்கப்பட்டது</string>
     <string name="guide">பயன்படுத்தும் முறை</string>
-    <string name="faq">கேள்வி பதில்</string>
     <string name="about">அறிமுகம்</string>
     <string name="version">பதிப்பு</string>
     <string name="made_by">உருவாக்கியவர்</string>
@@ -90,4 +89,83 @@
     <string name="later">பிறகு</string>
     <string name="latest">சமீபத்திய பதிப்பே உள்ளது</string>
     <string name="open_browser">உலாவியில் திற</string>
+    <string name="audio">ஆடியோ</string>
+    <string name="thumbnail">சிறுபடம்</string>
+    <string name="choose">எதைப் பதிவிறக்க வேண்டும்?</string>
+    <string name="cut">வெட்டு</string>
+    <string name="whole">முழுவதும்</string>
+    <string name="start">தொடக்கம்</string>
+    <string name="end">முடிவு</string>
+    <string name="subs">வசனங்கள்</string>
+    <string name="none">இல்லை</string>
+    <string name="auto_made">தானியங்கி</string>
+    <string name="when">எப்போது</string>
+    <string name="now">இப்போது</string>
+    <string name="starts_at">%1$s மணிக்குத் தொடங்கும்</string>
+    <string name="queue">பதிவிறக்க வரிசை</string>
+    <string name="waiting">காத்திருக்கிறது</string>
+    <string name="n_waiting">%1$d காத்திருக்கின்றன</string>
+    <string name="added">வரிசையில் சேர்க்கப்பட்டது</string>
+    <string name="failed">தோல்வி</string>
+    <string name="retry">மீண்டும் முயல்</string>
+    <string name="remove">அகற்று</string>
+    <string name="select_all">அனைத்தையும் தேர்வுசெய்</string>
+    <string name="download_n">பதிவிறக்கு (%1$d)</string>
+    <string name="best">சிறந்த தரம்</string>
+    <string name="ringtone">ரிங்டோனாக அமை</string>
+    <string name="ringtone_done">ரிங்டோன் அமைக்கப்பட்டது</string>
+    <string name="ringtone_ask">TapGrab அமைப்புகளை மாற்ற அனுமதித்து, திரும்பி வாருங்கள்.</string>
+    <string name="play">இயக்கு</string>
+    <string name="stop">நிறுத்து</string>
+    <string name="clip_ask">நகலெடுத்த இணைப்பைப் பதிவிறக்கவா?</string>
+    <string name="download">பதிவிறக்கு</string>
+    <string name="clip_setting">நகலெடுத்த இணைப்பைப் பரிந்துரை</string>
+    <string name="on">ஆன்</string>
+    <string name="off">ஆஃப்</string>
+    <string name="history">தேடல் வரலாறு</string>
+    <string name="clear">அழி</string>
+    <string name="theme">தீம்</string>
+    <string name="system">ஃபோனைப் போல</string>
+    <string name="light">வெளிர்</string>
+    <string name="dark">இருள்</string>
+    <string name="vault">பூட்டிய கோப்புறை</string>
+    <string name="vault_set">கடவுச்சொல்லைத் தேர்வுசெய்க</string>
+    <string name="vault_repeat">மீண்டும் உள்ளிடுக</string>
+    <string name="vault_enter">கடவுச்சொல்லை உள்ளிடுக</string>
+    <string name="vault_wrong">தவறான கடவுச்சொல்</string>
+    <string name="vault_mismatch">கடவுச்சொற்கள் பொருந்தவில்லை</string>
+    <string name="vault_short">குறைந்தது 4 எழுத்துகள் தேவை</string>
+    <string name="vault_warn">கடவுச்சொல்லை மறந்தால் இக்கோப்புகளைத் திறக்க முடியாது. ஆப்பை நீக்கினால் இவை அழிந்துவிடும்.</string>
+    <string name="vault_move">பூட்டிய கோப்புறைக்கு நகர்த்து</string>
+    <string name="vault_out">பூட்டிய கோப்புறையிலிருந்து எடு</string>
+    <string name="vault_wait">அதிக முயற்சிகள். %1$d விநாடி காத்திருங்கள்.</string>
+    <string name="err_video">தளம் இந்த வீடியோவைத் தரவில்லை. மீண்டும் முயலவும், அல்லது வைஃபை, மொபைல் டேட்டாவை மாற்றவும்.</string>
+    <string-array name="guide_steps">
+        <item>இணைப்பை நகலெடுத்து, TapGrab திறந்து வட்டத்தைத் தட்டவும். அல்லது எந்த ஆப்பிலும் பகிர் தட்டி TapGrab தேர்வுசெய்யவும்.</item>
+        <item>வீடியோவிற்கு வீடியோ, ஆடியோ அல்லது சிறுபடம் தேர்ந்து, தரம் அல்லது வடிவத்தைத் தட்டவும்.</item>
+        <item>தரத்தைத் தட்டும் முன் ஒரு பகுதியை வெட்டலாம், வசனம் சேர்க்கலாம், நேரம் அமைக்கலாம்.</item>
+        <item>பதிவிறக்கும்போதே மேலும் இணைப்புகளைச் சேர்க்கவும். அவை வரிசையில் காத்திருக்கும்.</item>
+        <item>கோப்புகள் முகப்புத் திரையின் கீழே உள்ளன. பகிர, ரிங்டோன் அமைக்க, பூட்ட மூன்று புள்ளிகளைத் தட்டவும்.</item>
+        <item>படங்களைத் தேட தேடலைப் பயன்படுத்தவும். பதிவிறக்க படத்தை அழுத்திப் பிடிக்கவும்.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>எந்தத் தளங்கள் செயல்படும்?</item>
+        <item>ஒரு தரம் ஏன் இல்லை?</item>
+        <item>தரம் குறையுமா?</item>
+        <item>வெட்டிய பகுதி ஏன் சற்று முன்பே தொடங்குகிறது?</item>
+        <item>இணைப்பு ஏன் தோல்வியடைகிறது?</item>
+        <item>என் கோப்புகள் எங்கே?</item>
+        <item>நேரம் அமைத்த பதிவிறக்கம் ஏன் தாமதமானது?</item>
+        <item>கண்ட படங்களைப் பயன்படுத்தலாமா?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>பெரும்பாலான பொது வீடியோ, சமூகத் தளங்கள். தனிப்பட்ட அல்லது உள்நுழைவு தேவைப்படும் பதிவுகள் செயல்படாது.</item>
+        <item>தளத்தில் உள்ள எல்லா தரங்களும் காட்டப்படும். இல்லாதது தளத்திலும் இல்லை.</item>
+        <item>இல்லை. தளம் தருவது போலவே சேமிக்கப்படும். 320 kbps MP3 பெரியது மட்டுமே, தெளிவானது அல்ல.</item>
+        <item>தரத்தைக் காக்க அருகிலுள்ள முக்கிய பிரேமிலிருந்து தொடங்கும்; சில விநாடி முன்பாக இருக்கலாம்.</item>
+        <item>தளம் தற்போது தடுக்கலாம். பிறகு முயலவும், அல்லது வைஃபை, மொபைல் டேட்டாவை மாற்றவும்.</item>
+        <item>Download/TapGrab இல் Video, Music, Image கோப்புறைகளில். அமைப்புகளில் கோப்புறையை மாற்றலாம்.</item>
+        <item>சில ஃபோன்கள் பேட்டரிக்காக ஆப்களைத் தாமதிக்கும். பேட்டரி அமைப்பில் TapGrab பின்னணியில் இயங்க அனுமதிக்கவும்.</item>
+        <item>உரிமம் அனுமதித்தால் மட்டுமே. படத்தின் பக்கத்தில் சரிபார்க்கவும்.</item>
+    </string-array>
 </resources>

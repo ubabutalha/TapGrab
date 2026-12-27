@@ -76,7 +76,6 @@
     <string name="clear_cache">Önbelleği temizle</string>
     <string name="cache_done">Önbellek temizlendi</string>
     <string name="guide">Nasıl kullanılır</string>
-    <string name="faq">Sorular ve cevaplar</string>
     <string name="about">Hakkında</string>
     <string name="version">Sürüm</string>
     <string name="made_by">Yapan</string>
@@ -90,4 +89,83 @@
     <string name="later">Sonra</string>
     <string name="latest">En son sürümü kullanıyorsun</string>
     <string name="open_browser">Tarayıcıda aç</string>
+    <string name="audio">Ses</string>
+    <string name="thumbnail">Küçük resim</string>
+    <string name="choose">Ne indirmek istiyorsun?</string>
+    <string name="cut">Kes</string>
+    <string name="whole">Tamamı</string>
+    <string name="start">Başlangıç</string>
+    <string name="end">Bitiş</string>
+    <string name="subs">Altyazı</string>
+    <string name="none">Yok</string>
+    <string name="auto_made">otomatik</string>
+    <string name="when">Ne zaman</string>
+    <string name="now">Şimdi</string>
+    <string name="starts_at">Başlangıç: %1$s</string>
+    <string name="queue">İndirme sırası</string>
+    <string name="waiting">Bekliyor</string>
+    <string name="n_waiting">%1$d bekliyor</string>
+    <string name="added">Sıraya eklendi</string>
+    <string name="failed">Başarısız</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="remove">Kaldır</string>
+    <string name="select_all">Tümünü seç</string>
+    <string name="download_n">İndir (%1$d)</string>
+    <string name="best">En iyi kalite</string>
+    <string name="ringtone">Zil sesi yap</string>
+    <string name="ringtone_done">Zil sesi ayarlandı</string>
+    <string name="ringtone_ask">TapGrab’in sistem ayarlarını değiştirmesine izin ver, sonra geri dön.</string>
+    <string name="play">Oynat</string>
+    <string name="stop">Durdur</string>
+    <string name="clip_ask">Kopyalanan bağlantı indirilsin mi?</string>
+    <string name="download">İndir</string>
+    <string name="clip_setting">Kopyalanan bağlantıları öner</string>
+    <string name="on">Açık</string>
+    <string name="off">Kapalı</string>
+    <string name="history">Arama geçmişi</string>
+    <string name="clear">Temizle</string>
+    <string name="theme">Tema</string>
+    <string name="system">Telefonla aynı</string>
+    <string name="light">Açık renk</string>
+    <string name="dark">Koyu</string>
+    <string name="vault">Kilitli klasör</string>
+    <string name="vault_set">Bir parola seç</string>
+    <string name="vault_repeat">Tekrar gir</string>
+    <string name="vault_enter">Parolanı gir</string>
+    <string name="vault_wrong">Yanlış parola</string>
+    <string name="vault_mismatch">Parolalar eşleşmiyor</string>
+    <string name="vault_short">En az 4 karakter kullan</string>
+    <string name="vault_warn">Parolayı unutursan bu dosyalar açılamaz. Uygulamayı kaldırmak onları siler.</string>
+    <string name="vault_move">Kilitli klasöre taşı</string>
+    <string name="vault_out">Kilitli klasörden çıkar</string>
+    <string name="vault_wait">Çok fazla deneme. %1$d saniye bekle.</string>
+    <string name="err_video">Site bu videoyu vermedi. Tekrar dene ya da Wi-Fi ile mobil veri arasında geçiş yap.</string>
+    <string-array name="guide_steps">
+        <item>Bağlantıyı kopyala, TapGrab’i aç ve daireye dokun. Ya da herhangi bir uygulamada Paylaş’a basıp TapGrab’i seç.</item>
+        <item>Video için Video, Ses veya Küçük resim seç, sonra kaliteye ya da biçime dokun.</item>
+        <item>Kaliteye dokunmadan önce bir bölüm kesebilir, altyazı ekleyebilir veya saat ayarlayabilirsin.</item>
+        <item>İndirme sürerken başka bağlantılar ekle. Sırada beklerler.</item>
+        <item>Dosyaların ana ekranın altında. Paylaşmak, zil sesi yapmak veya kilitlemek için üç noktaya dokun.</item>
+        <item>Görsel bulmak için Ara’yı kullan. İndirmek için görsele basılı tut.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Hangi siteler çalışıyor?</item>
+        <item>Neden bir kalite yok?</item>
+        <item>Kalite düşer mi?</item>
+        <item>Kesit neden biraz erken başlıyor?</item>
+        <item>Bağlantı neden çalışmıyor?</item>
+        <item>Dosyalarım nerede?</item>
+        <item>Zamanlı indirme neden geç başladı?</item>
+        <item>Bulduğum görselleri kullanabilir miyim?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Herkese açık çoğu video ve sosyal medya sitesi. Gizli veya giriş isteyen gönderiler çalışmaz.</item>
+        <item>TapGrab sitedeki tüm kaliteleri gösterir. Eksikse sitede yoktur.</item>
+        <item>Hayır. Videolar sitenin verdiği gibi kaydedilir. 320 kbps MP3 daha büyüktür, daha net değildir.</item>
+        <item>Kaliteyi korumak için en yakın ana kareden başlar; birkaç saniye erken olabilir.</item>
+        <item>Site şu an indirmeyi engelliyor olabilir. Sonra dene ya da Wi-Fi ile mobil veri arasında geçiş yap.</item>
+        <item>Download/TapGrab içinde Video, Music ve Image klasörlerinde. Klasörü Ayarlar’dan değiştirebilirsin.</item>
+        <item>Bazı telefonlar pil için uygulamaları geciktirir. Pil ayarlarında TapGrab’in arka planda çalışmasına izin ver.</item>
+        <item>Yalnızca lisans izin veriyorsa. Görselin kendi sayfasında kontrol et.</item>
+    </string-array>
 </resources>

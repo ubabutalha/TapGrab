@@ -9,7 +9,7 @@ class TapGrabApp : Application() {
     override fun onCreate() {
         super.onCreate()
         // WebView starts helper processes of this app; only the main one needs the engine.
-        if (getProcessName() == packageName) Engine.warmUp(this)
+        if (getProcessName() == packageName) { Queue.load(this); Engine.warmUp(this) }
     }
 }
 
@@ -61,6 +61,8 @@ object Lang {
         val locale = Locale.forLanguageTag(current(c))
         cfg.setLocale(locale)
         cfg.setLayoutDirection(locale)
+        val night = when (Prefs.theme(c)) { "dark" -> Configuration.UI_MODE_NIGHT_YES; "light" -> Configuration.UI_MODE_NIGHT_NO; else -> 0 }
+        if (night != 0) cfg.uiMode = cfg.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or night
         return c.createConfigurationContext(cfg)
     }
 }
@@ -68,6 +70,10 @@ object Lang {
 object Prefs {
     fun of(c: Context) = c.getSharedPreferences("tapgrab", Context.MODE_PRIVATE)!!
     fun network(c: Context) = of(c).getString("network", "any")!!
+    fun theme(c: Context) = of(c).getString("theme", "dark")!!
+    fun suggestsCopied(c: Context) = of(c).getBoolean("clipboard", true)
+    /** Changes when the screens must be drawn again. */
+    fun look(c: Context) = Lang.current(c) + theme(c)
     fun engine(c: Context) = SearchEngine.entries.firstOrNull { it.name == of(c).getString("engine", null) } ?: SearchEngine.GOOGLE
     fun put(c: Context, key: String, value: String?) = of(c).edit().putString(key, value).apply()
 }

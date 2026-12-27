@@ -76,7 +76,6 @@
     <string name="clear_cache">Cache leeren</string>
     <string name="cache_done">Cache geleert</string>
     <string name="guide">Anleitung</string>
-    <string name="faq">Fragen und Antworten</string>
     <string name="about">Über die App</string>
     <string name="version">Version</string>
     <string name="made_by">Erstellt von</string>
@@ -90,4 +89,83 @@
     <string name="later">Später</string>
     <string name="latest">Du hast die neueste Version</string>
     <string name="open_browser">Im Browser öffnen</string>
+    <string name="audio">Audio</string>
+    <string name="thumbnail">Vorschaubild</string>
+    <string name="choose">Was möchtest du herunterladen?</string>
+    <string name="cut">Schneiden</string>
+    <string name="whole">Ganze Länge</string>
+    <string name="start">Anfang</string>
+    <string name="end">Ende</string>
+    <string name="subs">Untertitel</string>
+    <string name="none">Keine</string>
+    <string name="auto_made">automatisch</string>
+    <string name="when">Wann</string>
+    <string name="now">Jetzt</string>
+    <string name="starts_at">Startet um %1$s</string>
+    <string name="queue">Warteschlange</string>
+    <string name="waiting">Wartet</string>
+    <string name="n_waiting">%1$d in der Warteschlange</string>
+    <string name="added">Zur Warteschlange hinzugefügt</string>
+    <string name="failed">Fehlgeschlagen</string>
+    <string name="retry">Nochmal versuchen</string>
+    <string name="remove">Entfernen</string>
+    <string name="select_all">Alle auswählen</string>
+    <string name="download_n">Herunterladen (%1$d)</string>
+    <string name="best">Beste Qualität</string>
+    <string name="ringtone">Als Klingelton festlegen</string>
+    <string name="ringtone_done">Klingelton festgelegt</string>
+    <string name="ringtone_ask">Erlaube TapGrab, Systemeinstellungen zu ändern, und komm dann zurück.</string>
+    <string name="play">Abspielen</string>
+    <string name="stop">Stopp</string>
+    <string name="clip_ask">Kopierten Link herunterladen?</string>
+    <string name="download">Herunterladen</string>
+    <string name="clip_setting">Kopierte Links vorschlagen</string>
+    <string name="on">An</string>
+    <string name="off">Aus</string>
+    <string name="history">Suchverlauf</string>
+    <string name="clear">Löschen</string>
+    <string name="theme">Design</string>
+    <string name="system">Wie das Telefon</string>
+    <string name="light">Hell</string>
+    <string name="dark">Dunkel</string>
+    <string name="vault">Gesperrter Ordner</string>
+    <string name="vault_set">Wähle ein Passwort</string>
+    <string name="vault_repeat">Nochmal eingeben</string>
+    <string name="vault_enter">Passwort eingeben</string>
+    <string name="vault_wrong">Falsches Passwort</string>
+    <string name="vault_mismatch">Die Passwörter stimmen nicht überein</string>
+    <string name="vault_short">Mindestens 4 Zeichen verwenden</string>
+    <string name="vault_warn">Ohne das Passwort lassen sich diese Dateien nicht öffnen. Beim Deinstallieren der App werden sie gelöscht.</string>
+    <string name="vault_move">In gesperrten Ordner verschieben</string>
+    <string name="vault_out">Aus gesperrtem Ordner holen</string>
+    <string name="vault_wait">Zu viele Versuche. Warte %1$d Sekunden.</string>
+    <string name="err_video">Die Seite hat dieses Video nicht geliefert. Versuche es nochmal oder wechsle zwischen WLAN und mobilen Daten.</string>
+    <string-array name="guide_steps">
+        <item>Kopiere einen Link, öffne TapGrab und tippe auf den Kreis. Oder tippe in einer App auf Teilen und wähle TapGrab.</item>
+        <item>Wähle bei Videos Video, Audio oder Vorschaubild und tippe dann auf Qualität oder Format.</item>
+        <item>Vor der Qualität kannst du einen Teil schneiden, Untertitel wählen oder eine Startzeit festlegen.</item>
+        <item>Füge während eines Downloads weitere Links hinzu. Sie warten in der Warteschlange.</item>
+        <item>Deine Dateien findest du unten auf der Startseite. Über die drei Punkte kannst du teilen, Klingeltöne machen oder sperren.</item>
+        <item>Mit der Suche findest du Bilder. Halte ein Bild gedrückt, um es herunterzuladen.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Welche Seiten funktionieren?</item>
+        <item>Warum fehlt eine Qualität?</item>
+        <item>Geht Qualität verloren?</item>
+        <item>Warum beginnt ein Ausschnitt etwas früher?</item>
+        <item>Warum klappt ein Link nicht?</item>
+        <item>Wo sind meine Dateien?</item>
+        <item>Warum startete ein geplanter Download später?</item>
+        <item>Darf ich gefundene Bilder verwenden?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Die meisten öffentlichen Video- und Social-Media-Seiten. Private Beiträge oder solche mit Anmeldung nicht.</item>
+        <item>TapGrab zeigt alles, was die Seite anbietet. Fehlt eine Qualität, hat die Seite sie nicht.</item>
+        <item>Nein. Videos werden so gespeichert, wie die Seite sie liefert. Eine MP3 mit 320 kbps ist größer, nicht klarer.</item>
+        <item>Damit die Qualität bleibt, beginnt er am nächsten Schlüsselbild, manchmal ein paar Sekunden früher.</item>
+        <item>Die Seite blockiert Downloads vielleicht gerade. Versuche es später oder wechsle zwischen WLAN und mobilen Daten.</item>
+        <item>In Download/TapGrab, sortiert in Video, Music und Image. Den Ordner änderst du in den Einstellungen.</item>
+        <item>Manche Telefone bremsen Apps, um Akku zu sparen. Erlaube TapGrab in den Akku-Einstellungen den Hintergrundbetrieb.</item>
+        <item>Nur wenn die Lizenz es erlaubt. Prüfe sie auf der Seite des Bildes.</item>
+    </string-array>
 </resources>

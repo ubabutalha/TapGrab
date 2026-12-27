@@ -76,7 +76,6 @@
     <string name="clear_cache">Cache wissen</string>
     <string name="cache_done">Cache gewist</string>
     <string name="guide">Zo werkt het</string>
-    <string name="faq">Vragen en antwoorden</string>
     <string name="about">Over</string>
     <string name="version">Versie</string>
     <string name="made_by">Gemaakt door</string>
@@ -90,4 +89,83 @@
     <string name="later">Later</string>
     <string name="latest">Je hebt de nieuwste versie</string>
     <string name="open_browser">Openen in browser</string>
+    <string name="audio">Audio</string>
+    <string name="thumbnail">Miniatuur</string>
+    <string name="choose">Wat wil je downloaden?</string>
+    <string name="cut">Knippen</string>
+    <string name="whole">Volledig</string>
+    <string name="start">Begin</string>
+    <string name="end">Einde</string>
+    <string name="subs">Ondertitels</string>
+    <string name="none">Geen</string>
+    <string name="auto_made">automatisch</string>
+    <string name="when">Wanneer</string>
+    <string name="now">Nu</string>
+    <string name="starts_at">Begint om %1$s</string>
+    <string name="queue">Downloadwachtrij</string>
+    <string name="waiting">Wacht</string>
+    <string name="n_waiting">%1$d in de wachtrij</string>
+    <string name="added">Toegevoegd aan de wachtrij</string>
+    <string name="failed">Mislukt</string>
+    <string name="retry">Opnieuw</string>
+    <string name="remove">Weghalen</string>
+    <string name="select_all">Alles selecteren</string>
+    <string name="download_n">Downloaden (%1$d)</string>
+    <string name="best">Beste kwaliteit</string>
+    <string name="ringtone">Instellen als beltoon</string>
+    <string name="ringtone_done">Beltoon ingesteld</string>
+    <string name="ringtone_ask">Sta TapGrab toe systeeminstellingen te wijzigen en kom dan terug.</string>
+    <string name="play">Afspelen</string>
+    <string name="stop">Stop</string>
+    <string name="clip_ask">Gekopieerde link downloaden?</string>
+    <string name="download">Downloaden</string>
+    <string name="clip_setting">Gekopieerde links voorstellen</string>
+    <string name="on">Aan</string>
+    <string name="off">Uit</string>
+    <string name="history">Zoekgeschiedenis</string>
+    <string name="clear">Wissen</string>
+    <string name="theme">Thema</string>
+    <string name="system">Zoals telefoon</string>
+    <string name="light">Licht</string>
+    <string name="dark">Donker</string>
+    <string name="vault">Vergrendelde map</string>
+    <string name="vault_set">Kies een wachtwoord</string>
+    <string name="vault_repeat">Voer het opnieuw in</string>
+    <string name="vault_enter">Voer je wachtwoord in</string>
+    <string name="vault_wrong">Verkeerd wachtwoord</string>
+    <string name="vault_mismatch">De wachtwoorden verschillen</string>
+    <string name="vault_short">Gebruik minstens 4 tekens</string>
+    <string name="vault_warn">Zonder wachtwoord kun je deze bestanden niet openen. Als je de app verwijdert, worden ze gewist.</string>
+    <string name="vault_move">Naar vergrendelde map</string>
+    <string name="vault_out">Uit vergrendelde map halen</string>
+    <string name="vault_wait">Te veel pogingen. Wacht %1$d seconden.</string>
+    <string name="err_video">De site gaf deze video niet. Probeer opnieuw of wissel tussen wifi en mobiele data.</string>
+    <string-array name="guide_steps">
+        <item>Kopieer een link, open TapGrab en tik op de cirkel. Of tik in een app op Delen en kies TapGrab.</item>
+        <item>Kies bij een video Video, Audio of Miniatuur en tik dan op een kwaliteit of indeling.</item>
+        <item>Voordat je een kwaliteit kiest, kun je een deel knippen, ondertitels toevoegen of een tijd instellen.</item>
+        <item>Voeg tijdens een download meer links toe. Ze wachten in de wachtrij.</item>
+        <item>Je bestanden staan onderaan het startscherm. Tik op de drie puntjes om te delen, een beltoon te maken of te vergrendelen.</item>
+        <item>Zoek afbeeldingen met Zoeken. Houd een afbeelding ingedrukt om te downloaden.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Welke sites werken?</item>
+        <item>Waarom ontbreekt een kwaliteit?</item>
+        <item>Gaat er kwaliteit verloren?</item>
+        <item>Waarom begint een fragment iets eerder?</item>
+        <item>Waarom mislukt een link?</item>
+        <item>Waar zijn mijn bestanden?</item>
+        <item>Waarom begon een geplande download later?</item>
+        <item>Mag ik gevonden afbeeldingen gebruiken?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>De meeste openbare video- en sociale sites. Privéberichten of berichten met inloggen niet.</item>
+        <item>TapGrab toont alles wat de site heeft. Ontbreekt er een, dan heeft de site die niet.</item>
+        <item>Nee. Video’s worden bewaard zoals de site ze geeft. Een MP3 van 320 kbps is groter, niet helderder.</item>
+        <item>Om de kwaliteit te houden begint het bij het dichtstbijzijnde sleutelbeeld, soms enkele seconden eerder.</item>
+        <item>De site blokkeert downloads misschien tijdelijk. Probeer later of wissel tussen wifi en mobiele data.</item>
+        <item>In Download/TapGrab, in Video, Music en Image. De map wijzig je in Instellingen.</item>
+        <item>Sommige telefoons vertragen apps om de batterij te sparen. Sta TapGrab op de achtergrond toe in de batterij-instellingen.</item>
+        <item>Alleen als de licentie het toestaat. Controleer die op de pagina van de afbeelding.</item>
+    </string-array>
 </resources>

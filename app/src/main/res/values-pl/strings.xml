@@ -76,7 +76,6 @@
     <string name="clear_cache">Wyczyść pamięć podręczną</string>
     <string name="cache_done">Wyczyszczono</string>
     <string name="guide">Jak używać</string>
-    <string name="faq">Pytania i odpowiedzi</string>
     <string name="about">O aplikacji</string>
     <string name="version">Wersja</string>
     <string name="made_by">Autor</string>
@@ -90,4 +89,83 @@
     <string name="later">Później</string>
     <string name="latest">Masz najnowszą wersję</string>
     <string name="open_browser">Otwórz w przeglądarce</string>
+    <string name="audio">Dźwięk</string>
+    <string name="thumbnail">Miniatura</string>
+    <string name="choose">Co chcesz pobrać?</string>
+    <string name="cut">Wytnij</string>
+    <string name="whole">Całość</string>
+    <string name="start">Początek</string>
+    <string name="end">Koniec</string>
+    <string name="subs">Napisy</string>
+    <string name="none">Brak</string>
+    <string name="auto_made">automatyczne</string>
+    <string name="when">Kiedy</string>
+    <string name="now">Teraz</string>
+    <string name="starts_at">Start o %1$s</string>
+    <string name="queue">Kolejka pobierania</string>
+    <string name="waiting">Oczekuje</string>
+    <string name="n_waiting">Oczekuje: %1$d</string>
+    <string name="added">Dodano do kolejki</string>
+    <string name="failed">Nie udało się</string>
+    <string name="retry">Spróbuj ponownie</string>
+    <string name="remove">Usuń z listy</string>
+    <string name="select_all">Zaznacz wszystko</string>
+    <string name="download_n">Pobierz (%1$d)</string>
+    <string name="best">Najlepsza jakość</string>
+    <string name="ringtone">Ustaw jako dzwonek</string>
+    <string name="ringtone_done">Dzwonek ustawiony</string>
+    <string name="ringtone_ask">Zezwól TapGrab na zmianę ustawień systemu, a potem wróć.</string>
+    <string name="play">Odtwórz</string>
+    <string name="stop">Zatrzymaj</string>
+    <string name="clip_ask">Pobrać skopiowany link?</string>
+    <string name="download">Pobierz</string>
+    <string name="clip_setting">Proponuj skopiowane linki</string>
+    <string name="on">Wł.</string>
+    <string name="off">Wył.</string>
+    <string name="history">Historia wyszukiwania</string>
+    <string name="clear">Wyczyść</string>
+    <string name="theme">Motyw</string>
+    <string name="system">Jak w telefonie</string>
+    <string name="light">Jasny</string>
+    <string name="dark">Ciemny</string>
+    <string name="vault">Zablokowany folder</string>
+    <string name="vault_set">Wybierz hasło</string>
+    <string name="vault_repeat">Wpisz ponownie</string>
+    <string name="vault_enter">Wpisz hasło</string>
+    <string name="vault_wrong">Błędne hasło</string>
+    <string name="vault_mismatch">Hasła się różnią</string>
+    <string name="vault_short">Użyj co najmniej 4 znaków</string>
+    <string name="vault_warn">Bez hasła tych plików nie da się otworzyć. Odinstalowanie aplikacji je usunie.</string>
+    <string name="vault_move">Przenieś do zablokowanego folderu</string>
+    <string name="vault_out">Wyjmij z zablokowanego folderu</string>
+    <string name="vault_wait">Za dużo prób. Poczekaj %1$d s.</string>
+    <string name="err_video">Strona nie udostępniła tego filmu. Spróbuj ponownie albo przełącz Wi-Fi i dane komórkowe.</string>
+    <string-array name="guide_steps">
+        <item>Skopiuj link, otwórz TapGrab i dotknij koła. Albo dotknij Udostępnij w dowolnej aplikacji i wybierz TapGrab.</item>
+        <item>Dla filmu wybierz Wideo, Dźwięk lub Miniaturę, a potem jakość lub format.</item>
+        <item>Przed wyborem jakości możesz wyciąć fragment, dodać napisy lub ustawić godzinę.</item>
+        <item>Dodawaj kolejne linki podczas pobierania. Poczekają w kolejce.</item>
+        <item>Pliki są na dole ekranu głównego. Dotknij trzech kropek, by udostępnić, zrobić dzwonek lub zablokować.</item>
+        <item>Obrazy znajdziesz przez Szukaj. Przytrzymaj obraz, aby go pobrać.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Które strony działają?</item>
+        <item>Dlaczego brakuje jakości?</item>
+        <item>Czy spada jakość?</item>
+        <item>Dlaczego fragment zaczyna się trochę wcześniej?</item>
+        <item>Dlaczego link nie działa?</item>
+        <item>Gdzie są moje pliki?</item>
+        <item>Dlaczego zaplanowane pobieranie się spóźniło?</item>
+        <item>Czy mogę używać znalezionych obrazów?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Większość publicznych stron wideo i społecznościowych. Prywatne lub wymagające logowania nie działają.</item>
+        <item>TapGrab pokazuje wszystko, co ma strona. Jeśli czegoś brak, strona tego nie ma.</item>
+        <item>Nie. Filmy są zapisywane tak, jak daje je strona. MP3 320 kbps jest większe, nie czystsze.</item>
+        <item>Aby zachować jakość, cięcie zaczyna się od najbliższej klatki kluczowej, czasem kilka sekund wcześniej.</item>
+        <item>Strona może chwilowo blokować pobieranie. Spróbuj później albo przełącz Wi-Fi i dane komórkowe.</item>
+        <item>W Download/TapGrab, w Video, Music i Image. Folder zmienisz w Ustawieniach.</item>
+        <item>Niektóre telefony opóźniają aplikacje dla baterii. Zezwól TapGrab na działanie w tle w ustawieniach baterii.</item>
+        <item>Tylko jeśli pozwala licencja. Sprawdź ją na stronie obrazu.</item>
+    </string-array>
 </resources>

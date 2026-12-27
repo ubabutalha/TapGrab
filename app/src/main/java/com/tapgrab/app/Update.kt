@@ -52,12 +52,13 @@ object Update {
         }
     }
 
+    /** The button in Settings: a newer version downloads right away and opens the installer. */
     fun checkNow(a: Activity, scope: CoroutineScope) {
         scope.launch {
             val r = withContext(Dispatchers.IO) { runCatching { latest() } }
             val found = r.getOrNull()
             if (r.isFailure) a.toast(R.string.err_network)
-            else if (found != null && newer(found.version, About.version(a))) offer(a, scope, found)
+            else if (found != null && newer(found.version, About.version(a))) install(a, scope, found)
             else a.toast(R.string.latest)
         }
     }
@@ -71,7 +72,7 @@ object Update {
     private fun install(a: Activity, scope: CoroutineScope, r: Release) {
         Net.problem(a)?.let { a.toast(it); return }
         val bar = ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100; setPadding(a.dp(24), a.dp(16), a.dp(24), a.dp(8)) }
-        var job: Job? = null
+        var job: kotlinx.coroutines.Job? = null
         val dialog = AlertDialog.Builder(a).setTitle(R.string.downloading).setView(bar).setCancelable(false).setNegativeButton(R.string.cancel) { _, _ -> job?.cancel() }.show()
         job = scope.launch {
             try {

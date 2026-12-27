@@ -3,15 +3,16 @@ package com.tapgrab.app
 import android.Manifest
 import android.app.Activity
 import android.app.Dialog
+import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.text.TextUtils
-import android.text.format.Formatter
 import android.view.Gravity
 import android.view.View
+import android.view.textclassifier.TextClassifier
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.animation.BounceInterpolator
@@ -19,36 +20,46 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import com.yausername.youtubedl_android.YoutubeDL
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : Activity() {
     private val ui = MainScope()
     private lateinit var orb: Orb
     private lateinit var status: TextView
-    private lateinit var action: TextView
+    private lateinit var actions: LinearLayout
+    private lateinit var copied: LinearLayout
     private val counts = mutableMapOf<Kind, TextView>()
     private var popup: Dialog? = null
-    private var shownLanguage = "en"
+    private var look = ""
 
     override fun attachBaseContext(b: Context) = super.attachBaseContext(Lang.wrap(b))
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        shownLanguage = Lang.current(this)
+        look = Prefs.look(this)
         edgeToEdge()
         val root = FrameLayout(this)
         root.addView(home(), MATCH_PARENT, MATCH_PARENT)
         setContentView(root)
         showSplashOnce(root)
-        ui.launch { Engine.state.collect(::render) }
+        ui.launch { combine(Engine.reading, Queue.jobs, Engine.notice) { r, j, n -> Triple(r, j, n) }.collect { render(it.first, it.second, it.third) } }
         if (b == null) { takeShared(intent); Update.checkQuietly(this, ui) }
+        // Downloads that were cut off when the app was closed go on now.
+        if (Queue.due() != null) DownloadService.start(this)
     }
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); takeShared(i) }
     override fun onResume() {
         super.onResume()
-        if (shownLanguage != Lang.current(this)) recreate() else refreshCounts()
+        if (look != Prefs.look(this)) recreate() else refreshCounts()
     }
     override fun onDestroy() { popup?.dismiss(); ui.cancel(); super.onDestroy() }
 
@@ -69,9 +80,12 @@ class MainActivity : Activity() {
         page.addView(orb, dp(240), dp(240))
         status = label("", 17f).apply { gravity = Gravity.CENTER; maxLines = 4; accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
         page.addView(status, size(MATCH_PARENT, WRAP_CONTENT).apply { setMargins(dp(36), dp(24), dp(36), 0) })
-        action = label("", 16f, R.color.coral, true).apply { gravity = Gravity.CENTER; background = bare(); setPadding(dp(24), 0, dp(24), 0) }
-        page.addView(action, WRAP_CONTENT, dp(48))
+        actions = row().apply { gravity = Gravity.CENTER }
+        page.addView(actions, size(MATCH_PARENT, dp(48)).apply { setMargins(dp(12), 0, dp(12), 0) })
         page.addView(View(this), size(1, 0, 1f))
+
+        copied = row().apply { background = box(R.color.raised, 20); setPadding(dp(18), dp(8), dp(4), dp(8)); visibility = View.GONE }
+        page.addView(copied, size(MATCH_PARENT, WRAP_CONTENT).apply { setMargins(dp(20), 0, dp(20), dp(12)) })
 
         val find = row().apply {
             background = box(R.color.raised, 26); setPadding(dp(18), 0, dp(18), 0)
@@ -106,41 +120,57 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun render(s: State) {
-        action.visibility = View.INVISIBLE; action.setOnClickListener(null)
-        when (s) {
-            State.Idle -> { orb.show(Orb.Face.ARROW); status.setText(R.string.hint) }
-            is State.Reading -> { orb.show(Orb.Face.BUSY); status.setText(if (s.firstTime) R.string.preparing else R.string.reading); offer(R.string.cancel) { stopReading() } }
-            is State.Downloading -> { orb.show(Orb.Face.PERCENT, s.percent); status.setText(R.string.downloading); offer(R.string.cancel) { DownloadService.cancel() } }
-            State.Saving -> { orb.show(Orb.Face.BUSY); status.setText(R.string.saving) }
-            is State.Done -> {
-                orb.show(Orb.Face.TICK); status.text = getString(R.string.saved_to, s.place); refreshCounts()
-                offer(R.string.open) { openFile(s.uri, contentResolver.getType(s.uri) ?: "*/*") }
+    fun render(reading: Reading?, jobs: List<Job>, notice: Notice?) {
+        actions.removeAllViews()
+        val job = jobs.firstOrNull { it.step == Job.Step.RUNNING }
+        val waiting = jobs.count { it.step == Job.Step.WAITING }
+        when {
+            reading != null -> { orb.show(Orb.Face.BUSY); status.setText(if (reading.firstTime) R.string.preparing else R.string.reading); offer(R.string.cancel) { stopReading() } }
+            job != null -> {
+                if (job.percent in 0..99) orb.show(Orb.Face.PERCENT, job.percent) else orb.show(Orb.Face.BUSY)
+                val text = getString(if (job.percent >= 100) R.string.saving else R.string.downloading)
+                status.text = if (waiting > 0) "$text · ${getString(R.string.n_waiting, waiting)}" else text
+                offer(R.string.cancel) { DownloadService.cancel() }
+                offer(R.string.queue) { openQueue() }
             }
-            is State.Failed -> {
-                orb.show(Orb.Face.ARROW); status.setText(s.message)
-                if (s.message == R.string.err_wifi || s.message == R.string.err_mobile) offer(R.string.settings) { startActivity(Intent(this, SettingsActivity::class.java)) }
-                else if (s.link?.startsWith("http") == true && s.message != R.string.err_network) offer(R.string.open_browser) { startActivity(Intent(this, SearchActivity::class.java).putExtra("url", s.link)) }
+            notice is Notice.Done -> {
+                orb.show(Orb.Face.TICK); status.text = getString(R.string.saved_to, notice.place)
+                offer(R.string.open) { openFile(notice.uri, contentResolver.getType(notice.uri) ?: "*/*") }
             }
+            notice is Notice.Failed -> {
+                orb.show(Orb.Face.ARROW); status.setText(notice.message)
+                if (notice.message == R.string.err_wifi || notice.message == R.string.err_mobile) offer(R.string.settings) { startActivity(Intent(this, SettingsActivity::class.java)) }
+                else if (notice.link?.startsWith("http") == true && notice.message != R.string.err_network) {
+                    if (notice.message == R.string.err_video || notice.message == R.string.err_generic) offer(R.string.retry) { read(notice.link) }
+                    offer(R.string.open_browser) { startActivity(Intent(this, SearchActivity::class.java).putExtra("url", notice.link)) }
+                }
+            }
+            else -> { orb.show(Orb.Face.ARROW); status.setText(R.string.hint); if (waiting > 0) offer(R.string.queue) { openQueue() } }
         }
+        if (notice is Notice.Done && notice !== counted) { counted = notice; refreshCounts() }
     }
+    private var counted: Notice? = null
 
-    private fun offer(text: Int, run: () -> Unit) { action.setText(text); action.visibility = View.VISIBLE; action.setOnClickListener { run() } }
+    private fun openQueue() = startActivity(Intent(this, QueueActivity::class.java))
+    private fun offer(text: Int, run: () -> Unit) = actions.addView(label(getString(text), 16f, R.color.link, true).apply {
+        gravity = Gravity.CENTER; background = bare(); maxLines = 1; setPadding(dp(18), 0, dp(18), 0); setOnClickListener { run() }
+    }, size(WRAP_CONTENT, MATCH_PARENT))
 
     // ---------- Tap → paste → choose → download ----------
 
-    private var reading: Job? = null
+    private var reading: kotlinx.coroutines.Job? = null
 
     private fun tapped() {
-        if (Engine.busy) return
+        if (Engine.reading.value != null) return
+        copied.visibility = View.GONE
         val clip = getSystemService(ClipboardManager::class.java).primaryClip
         val link = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.let { Plan.findLink(it.coerceToText(this)) }
-        if (link == null) Engine.state.value = State.Failed(R.string.no_link) else read(link)
+        if (link == null) Engine.notice.value = Notice.Failed(R.string.no_link) else read(link)
     }
 
     /** Links from the Share button of another app, and pages or pictures from our own search screen. */
     private fun takeShared(i: Intent?) {
-        if (i == null || Engine.busy) return
+        if (i == null || Engine.reading.value != null) return
         val picture = i.getStringExtra("picture")
         if (picture != null) { if (allowed()) choose(Engine.picture(picture, i.getStringExtra("referer"))) }
         else if (i.action == Intent.ACTION_SEND) Plan.findLink(i.getStringExtra(Intent.EXTRA_TEXT))?.let(::read)
@@ -148,84 +178,70 @@ class MainActivity : Activity() {
 
     private fun allowed(): Boolean {
         val problem = Net.problem(this) ?: return true
-        Engine.state.value = State.Failed(problem)
+        Engine.notice.value = Notice.Failed(problem)
         return false
     }
 
     private fun read(link: String) {
         if (!allowed()) return
+        Prefs.put(this, "lastLink", link)
         askForNotifications()
-        Engine.state.value = State.Reading(Engine.isFirstTime(this))
+        Engine.notice.value = null
+        Engine.reading.value = Reading(Engine.isFirstTime(this))
         reading = ui.launch {
             try {
-                val media = withContext(Dispatchers.IO) { Engine.inspect(applicationContext, link) }
-                Engine.state.value = State.Idle
-                choose(media)
+                val found = withContext(Dispatchers.IO) { Engine.inspect(applicationContext, link) }
+                Engine.reading.value = null
+                if (found is Listing) { PlaylistActivity.listing = found; startActivity(Intent(this@MainActivity, PlaylistActivity::class.java)) } else choose(found as Media)
             } catch (e: CancellationException) { throw e }
-            catch (e: YoutubeDL.CanceledException) { Engine.state.value = State.Idle }
-            catch (e: Exception) { Engine.state.value = State.Failed(Engine.explain(e), link) }
+            catch (e: YoutubeDL.CanceledException) { }
+            catch (e: Exception) { Engine.notice.value = Notice.Failed(Engine.explain(e), link) }
+            finally { Engine.reading.value = null }
         }
-        reading!!.invokeOnCompletion { if (it is CancellationException) Engine.state.value = State.Idle }
     }
 
     private fun askForNotifications() { if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1) }
 
-    private fun stopReading() { reading?.cancel(); Engine.cancel(); Engine.state.value = State.Idle }
+    private fun stopReading() { reading?.cancel(); Engine.stopReading(); Engine.reading.value = null }
 
-    fun choose(m: Media, open: Kind? = null) {
-        val kinds = buildList {
-            if (m.qualities.isNotEmpty()) add(Kind.VIDEO)
-            if (m.hasAudio) add(Kind.MUSIC)
-            if (m.images.isNotEmpty()) add(Kind.IMAGE)
-        }
-        if (kinds.isEmpty()) { Engine.state.value = State.Failed(R.string.err_unsupported, m.url); return }
-        val body = column().apply { setPadding(dp(20), dp(24), dp(20), dp(24)) }
-        val dialog = sheet(body)
-        fun fill(kind: Kind) {
-            body.removeAllViews()
-            body.addView(label(m.title, 16f, R.color.ground).atStart().apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END },
-                size(MATCH_PARENT, WRAP_CONTENT).apply { setMargins(dp(4), 0, dp(4), dp(14)) })
-            val tabs = row()
-            for (k in kinds) tabs.addView(pill(getString(k.title()), k == kind) { fill(k) }, size(0, dp(44), 1f).apply { setMargins(dp(3), 0, dp(3), 0) })
-            body.addView(tabs, size(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(6) })
-            rows(m, kind).forEachIndexed { i, (name, detail, choice) ->
-                body.addView(option(kind, name, detail, i == 0) { dialog.dismiss(); askForNotifications(); DownloadService.start(this, m, choice) },
-                    size(MATCH_PARENT, dp(52)).apply { topMargin = dp(8) })
-            }
-        }
-        fill(open ?: kinds.first())
-        popup = dialog
-        dialog.show()
+    fun choose(m: Media) {
+        popup = Chooser(this, m) { choice, at ->
+            val busy = Queue.running != null
+            Queue.add(this, m, choice, at)
+            if (at > 0) Toast.makeText(this, getString(R.string.starts_at, clockTime(at)), Toast.LENGTH_LONG).show() else if (busy) toast(R.string.added)
+        }.show()
     }
 
-    /** Name, detail and result of each line in the pop-up; the first line is always the best one. */
-    private fun rows(m: Media, kind: Kind): List<Triple<String, String, Choice>> = when (kind) {
-        Kind.VIDEO -> m.qualities.map { q ->
-            val detail = listOfNotNull(if (q.width > 0) "${q.width} × ${q.height}" else null, if (q.fast) "60 fps" else null, if (q.bytes > 0) "≈ " + Formatter.formatShortFileSize(this, q.bytes) else null)
-            Triple(q.label.ifEmpty { getString(R.string.original) }, detail.joinToString(" · "), Choice(kind, q.width, q.height))
-        }
-        Kind.MUSIC -> listOf(Triple(getString(R.string.original), m.audioDetail, Choice(kind))) +
-            Plan.MP3.map { Triple("MP3", "$it kbps", Choice(kind, format = "mp3", kbps = it)) } +
-            Triple("M4A", "", Choice(kind, format = "m4a")) + Triple("WAV", "", Choice(kind, format = "wav")) +
-            Triple(getString(R.string.smallest), "", Choice(kind, smallest = true))
-        Kind.IMAGE -> {
-            val copies = m.images.first()
-            val sizes = if (m.images.size > 1) emptyList() else copies.withIndex().filter { it.value.w > 0 }.distinctBy { it.value.w to it.value.h }.sortedByDescending { it.value.w }
-            val detail = if (m.images.size > 1) "× ${m.images.size}" else sizes.firstOrNull()?.value?.let { "${it.w} × ${it.h}" }.orEmpty()
-            listOf(Triple(getString(R.string.original), detail, Choice(kind))) +
-                listOf("jpg", "png", "webp").map { Triple(it.uppercase(), detail, Choice(kind, format = it)) } +
-                sizes.drop(1).take(4).map { (i, p) -> Triple("${p.w} × ${p.h}", "", Choice(kind, from = i)) }
-        }
+    // ---------- Copied links ----------
+
+    /** The clipboard can only be read while this screen has the focus. */
+    override fun onWindowFocusChanged(on: Boolean) { super.onWindowFocusChanged(on); if (on) lookAtClipboard() }
+
+    private fun lookAtClipboard() {
+        if (!Prefs.suggestsCopied(this) || Engine.reading.value != null) return
+        val board = getSystemService(ClipboardManager::class.java)
+        val about = board.primaryClipDescription ?: return
+        val prefs = Prefs.of(this)
+        // Each copy is looked at once, so Android's "pasted" note does not keep coming back.
+        if (about.timestamp == prefs.getLong("seenCopy", 0) || !about.hasMimeType("text/*")) return
+        prefs.edit().putLong("seenCopy", about.timestamp).apply()
+        // Android can tell that a text has no link in it without us reading it.
+        if (Build.VERSION.SDK_INT >= 31 && about.classificationStatus == ClipDescription.CLASSIFICATION_COMPLETE && about.getConfidenceScore(TextClassifier.TYPE_URL) == 0f) return
+        val link = board.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.let { Plan.findLink(it.coerceToText(this)) } ?: return
+        if (link != prefs.getString("lastLink", null)) suggest(link)
     }
 
-    private fun option(k: Kind, name: String, detail: String, best: Boolean, run: () -> Unit) = row().apply {
-        background = box(if (best) R.color.coral else R.color.ground, 16)
-        setPadding(dp(18), 0, dp(18), 0)
-        val ink = if (best) R.color.ground else R.color.cream
-        addView(icon(k.icon(), ink), dp(22), dp(22))
-        addView(label(name, 17f, ink, true).atStart().apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }, size(0, WRAP_CONTENT, 1f).apply { marginStart = dp(14) })
-        addView(label(detail, 13f, ink).apply { maxLines = 1 })
-        setOnClickListener { run() }
+    fun suggest(link: String) {
+        copied.removeAllViews()
+        val words = column()
+        words.addView(label(getString(R.string.clip_ask), 15f).atStart())
+        words.addView(label(link.substringAfter("://"), 13f, R.color.muted).atStart().apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END })
+        copied.addView(words, size(0, WRAP_CONTENT, 1f))
+        copied.addView(label(getString(R.string.download), 15f, R.color.link, true).apply {
+            gravity = Gravity.CENTER; background = bare(); setPadding(dp(14), 0, dp(14), 0); setOnClickListener { copied.visibility = View.GONE; read(link) }
+        }, size(WRAP_CONTENT, dp(48)))
+        copied.addView(icon(R.drawable.ic_close, R.color.muted).apply { background = bare(); contentDescription = getString(R.string.remove); setOnClickListener { copied.visibility = View.GONE } }, dp(48), dp(48))
+        copied.visibility = View.VISIBLE
     }
 
     // ---------- Splash ----------
@@ -237,8 +253,8 @@ class MainActivity : Activity() {
         prefs.edit().putBoolean("welcomed", true).apply()
         val splash = column().apply { gravity = Gravity.CENTER; setBackgroundColor(getColor(R.color.coral)); isClickable = true }
         val mark = ImageView(this).apply { setImageResource(R.drawable.ic_mark) }
-        val name = label("TapGrab", 48f, R.color.ground, true).apply { gravity = Gravity.CENTER }
-        val tag = label(getString(R.string.tagline), 17f, R.color.ground).apply { gravity = Gravity.CENTER; setPadding(dp(32), dp(6), dp(32), 0) }
+        val name = label("TapGrab", 48f, R.color.ink, true).apply { gravity = Gravity.CENTER }
+        val tag = label(getString(R.string.tagline), 17f, R.color.ink).apply { gravity = Gravity.CENTER; setPadding(dp(32), dp(6), dp(32), 0) }
         splash.addView(mark, dp(200), dp(200))
         splash.addView(name, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)); splash.addView(tag, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         root.addView(splash, MATCH_PARENT, MATCH_PARENT)

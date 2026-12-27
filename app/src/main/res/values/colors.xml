@@ -1,9 +1,14 @@
 <resources>
+    <!-- Dark theme, the default. The light one is in values-notnight. -->
     <color name="ground">#10302B</color>
     <color name="raised">#1B453E</color>
     <color name="line">#2F5F56</color>
-    <color name="coral">#FF6F4E</color>
     <color name="cream">#FFF4E3</color>
+    <color name="link">#FF6F4E</color>
     <color name="muted">#A9C4BB</color>
+    <!-- The same in both themes -->
+    <color name="coral">#FF6F4E</color>
+    <color name="ink">#10302B</color>
+    <color name="paper">#FFF4E3</color>
     <color name="sand">#F0E0C6</color>
 </resources>

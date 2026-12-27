@@ -30,7 +30,7 @@ object Store {
     fun save(c: Context, file: File, kind: Kind): Pair<Uri, String> {
         val ext = file.extension.lowercase()
         val mime = when (ext) {
-            "mkv" -> "video/x-matroska"; "m4a" -> "audio/mp4"; "opus", "ogg" -> "audio/ogg"; "flac" -> "audio/flac"
+            "mkv" -> "video/x-matroska"; "m4a" -> "audio/mp4"; "opus", "ogg" -> "audio/ogg"; "flac" -> "audio/flac"; "srt" -> "application/x-subrip"
             else -> MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "application/octet-stream"
         }
         val tree = tree(c)
@@ -91,7 +91,7 @@ object Store {
         val chosen = history(c).filter { it.optString("kind") == kind.name }
             .map { Saved(Uri.parse(it.getString("uri")), it.getString("name"), it.getString("mime"), it.getLong("size"), it.getLong("time")) }
             .filter { exists(c, it.uri) }
-        return (standard + chosen).sortedByDescending { it.seconds }
+        return (standard + chosen).filter { !it.name.endsWith(".srt") }.sortedByDescending { it.seconds }
     }
 
     private fun exists(c: Context, uri: Uri) = runCatching {

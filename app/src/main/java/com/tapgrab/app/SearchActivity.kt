@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.InputType
+import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -26,8 +27,10 @@ import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
+import android.widget.ScrollView
 import android.widget.TextView
 import org.json.JSONArray
+import org.json.JSONObject
 
 /** Search the web, narrow pictures down with filters, and send what is found to the downloader. */
 class SearchActivity : Activity() {
@@ -35,7 +38,8 @@ class SearchActivity : Activity() {
     private lateinit var box: EditText
     private lateinit var tools: LinearLayout
     private lateinit var grab: TextView
-    private lateinit var hint: TextView
+    private lateinit var past: LinearLayout
+    private lateinit var pastPage: ScrollView
     private lateinit var progress: ProgressBar
     private var mode = Mode.IMAGES
     private var query = ""
@@ -56,6 +60,8 @@ class SearchActivity : Activity() {
             hint = getString(R.string.search_hint); setSingleLine(); imeOptions = EditorInfo.IME_ACTION_SEARCH
             inputType = InputType.TYPE_CLASS_TEXT; textAlignment = View.TEXT_ALIGNMENT_VIEW_START
             setOnEditorActionListener { _, _, _ -> go(); true }
+            setOnFocusChangeListener { _, on -> if (on) showPast() }
+            setOnClickListener { showPast() }
         }
         field.addView(box, size(0, MATCH_PARENT, 1f))
         field.addView(icon(R.drawable.ic_search).apply { background = bare(); contentDescription = getString(R.string.search); setOnClickListener { go() } }, dp(48), dp(48))
@@ -76,7 +82,7 @@ class SearchActivity : Activity() {
             webViewClient = object : WebViewClient() {
                 // Stay in the browser: ignore links that try to open other apps.
                 override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest) = r.url.scheme !in listOf("http", "https")
-                override fun doUpdateVisitedHistory(v: WebView, url: String, reload: Boolean) { grab.visibility = View.VISIBLE }
+                override fun doUpdateVisitedHistory(v: WebView, url: String, reload: Boolean) { if (pastPage.visibility != View.VISIBLE) grab.visibility = View.VISIBLE }
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onProgressChanged(v: WebView, p: Int) { val bar = this@SearchActivity.progress; bar.progress = p; bar.visibility = if (p < 100) View.VISIBLE else View.INVISIBLE }
@@ -84,9 +90,10 @@ class SearchActivity : Activity() {
             setOnLongClickListener { held() }
         }
         stage.addView(web, MATCH_PARENT, MATCH_PARENT)
-        hint = label(getString(R.string.hold_hint), 16f, R.color.muted).apply { gravity = Gravity.CENTER; setPadding(dp(40), 0, dp(40), 0) }
-        stage.addView(hint, MATCH_PARENT, MATCH_PARENT)
-        grab = label(getString(R.string.grab), 16f, R.color.ground, true).apply {
+        past = column().apply { setPadding(dp(8), dp(4), dp(8), dp(24)) }
+        pastPage = ScrollView(this).apply { setBackgroundColor(getColor(R.color.ground)); isFillViewport = true; addView(past) }
+        stage.addView(pastPage, MATCH_PARENT, MATCH_PARENT)
+        grab = label(getString(R.string.grab), 16f, R.color.ink, true).apply {
             background = box(R.color.coral, 26); elevation = dp(6).toFloat(); gravity = Gravity.CENTER; setPadding(dp(24), 0, dp(24), 0)
             visibility = View.GONE; setOnClickListener { grabPage() }
         }
@@ -94,6 +101,7 @@ class SearchActivity : Activity() {
         page.addView(stage, size(MATCH_PARENT, 0, 1f))
         setContentView(page)
         drawTools()
+        showPast()
         val url = intent.getStringExtra("url")
         if (url != null) open(url) else box.requestFocus()
     }
@@ -101,9 +109,9 @@ class SearchActivity : Activity() {
     override fun onDestroy() { web.destroy(); super.onDestroy() }
 
     @Deprecated("Deprecated in Java")
-    override fun onBackPressed() { if (web.canGoBack()) web.goBack() else @Suppress("DEPRECATION") super.onBackPressed() }
+    override fun onBackPressed() { if (pastPage.visibility == View.VISIBLE && web.url != null) hidePast() else if (web.canGoBack()) web.goBack() else @Suppress("DEPRECATION") super.onBackPressed() }
 
-    private fun chip(text: String, on: Boolean, tap: () -> Unit) = label(text, 14f, if (on) R.color.ground else R.color.cream).apply {
+    private fun chip(text: String, on: Boolean, tap: () -> Unit) = label(text, 14f, if (on) R.color.ink else R.color.cream).apply {
         gravity = Gravity.CENTER; setPadding(dp(16), 0, dp(16), 0); background = box(if (on) R.color.coral else R.color.raised, 20); setOnClickListener { tap() }
     }
 
@@ -124,15 +132,46 @@ class SearchActivity : Activity() {
         if (text.isEmpty()) return
         getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(box.windowToken, 0)
         val link = Plan.findLink(text) ?: text.takeIf { Regex("""^[\w-]+(\.[\w-]+)+(/\S*)?$""").matches(it) }?.let { "https://$it" }
+        SearchHistory.add(this, text, if (link != null) Mode.WEB else mode)
         if (link != null) open(link) else { query = text; search() }
     }
+
+    // ---------- Search history ----------
+
+    fun showPast() {
+        past.removeAllViews()
+        val list = SearchHistory.all(this)
+        if (list.isEmpty()) past.addView(label(getString(R.string.hold_hint), 16f, R.color.muted).apply { gravity = Gravity.CENTER; setPadding(dp(32), dp(48), dp(32), 0) }, size(MATCH_PARENT, WRAP_CONTENT))
+        else {
+            val head = row().apply { setPadding(dp(16), 0, dp(4), 0) }
+            head.addView(label(getString(R.string.history), 14f, R.color.muted, true).atStart(), size(0, WRAP_CONTENT, 1f))
+            head.addView(label(getString(R.string.clear), 15f, R.color.link, true).apply {
+                gravity = Gravity.CENTER; background = bare(); setPadding(dp(16), 0, dp(16), 0); setOnClickListener { SearchHistory.clear(this@SearchActivity); showPast() }
+            }, WRAP_CONTENT, dp(48))
+            past.addView(head)
+        }
+        for (e in list) {
+            val line = row().apply {
+                background = bare(); setPadding(dp(16), 0, 0, 0)
+                setOnClickListener { mode = e.mode; box.setText(e.text); box.setSelection(box.length()); drawTools(); go() }
+            }
+            line.addView(icon(when (e.mode) { Mode.IMAGES -> R.drawable.ic_image; Mode.VIDEOS -> R.drawable.ic_video; Mode.WEB -> R.drawable.ic_globe }, R.color.muted), dp(22), dp(22))
+            line.addView(label(e.text, 16f).atStart().apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }, size(0, WRAP_CONTENT, 1f).apply { marginStart = dp(16) })
+            line.addView(icon(R.drawable.ic_close, R.color.muted).apply { background = bare(); contentDescription = getString(R.string.remove); setOnClickListener { SearchHistory.remove(this@SearchActivity, e); showPast() } }, dp(48), dp(48))
+            past.addView(line, size(MATCH_PARENT, dp(52)))
+        }
+        pastPage.visibility = View.VISIBLE
+        grab.visibility = View.GONE
+    }
+
+    private fun hidePast() { pastPage.visibility = View.GONE; box.clearFocus(); grab.visibility = View.VISIBLE }
 
     private fun search() { if (query.isNotEmpty()) open(Prefs.engine(this).address(query, mode, chosen)) }
 
     private fun open(url: String) {
         val problem = Net.problem(this)
         if (problem != null) { toast(problem); return }
-        hint.visibility = View.GONE; web.visibility = View.VISIBLE; web.setBackgroundColor(-1)
+        pastPage.visibility = View.GONE; box.clearFocus(); web.visibility = View.VISIBLE; web.setBackgroundColor(-1)
         web.loadUrl(url)
     }
 
@@ -144,13 +183,13 @@ class SearchActivity : Activity() {
         fun fill() {
             body.removeAllViews()
             val head = row()
-            head.addView(label(getString(R.string.filters), 22f, R.color.ground, true).atStart(), size(0, WRAP_CONTENT, 1f))
-            head.addView(label(getString(R.string.reset), 15f, R.color.ground, true).apply {
+            head.addView(label(getString(R.string.filters), 22f, R.color.ink, true).atStart(), size(0, WRAP_CONTENT, 1f))
+            head.addView(label(getString(R.string.reset), 15f, R.color.ink, true).apply {
                 gravity = Gravity.CENTER; background = box(R.color.sand, 20); setPadding(dp(16), 0, dp(16), 0); setOnClickListener { chosen.clear(); fill() }
             }, WRAP_CONTENT, dp(40))
             body.addView(head)
             for (f in Prefs.engine(this).available()) {
-                body.addView(label(getString(f.title), 14f, R.color.ground, true).atStart(), size(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(14); bottomMargin = dp(6) })
+                body.addView(label(getString(f.title), 14f, R.color.ink, true).atStart(), size(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(14); bottomMargin = dp(6) })
                 val line = row()
                 fun add(v: View, w: Int = WRAP_CONTENT) = line.addView(v, size(w, dp(40)).apply { marginEnd = dp(8) })
                 add(pill(getString(R.string.any), f.id !in chosen) { chosen.remove(f.id); fill() })
@@ -162,8 +201,8 @@ class SearchActivity : Activity() {
                 }
                 body.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(line) })
             }
-            body.addView(label(getString(R.string.rights_note), 13f, R.color.ground).atStart(), size(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(16) })
-            body.addView(label(getString(R.string.apply), 17f, R.color.ground, true).apply {
+            body.addView(label(getString(R.string.rights_note), 13f, R.color.ink).atStart(), size(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(16) })
+            body.addView(label(getString(R.string.apply), 17f, R.color.ink, true).apply {
                 gravity = Gravity.CENTER; background = box(R.color.coral, 16); setOnClickListener { dialog.dismiss() }
             }, size(MATCH_PARENT, dp(52)).apply { topMargin = dp(14) })
         }
@@ -220,4 +259,17 @@ class SearchActivity : Activity() {
 fun Activity.pickEngine(done: () -> Unit) = SearchEngine.entries.let { all ->
     AlertDialog.Builder(this).setTitle(R.string.search_engine)
         .setSingleChoiceItems(all.map { it.title }.toTypedArray(), all.indexOf(Prefs.engine(this))) { d, i -> d.dismiss(); Prefs.put(this, "engine", all[i].name); done() }.show()
+}
+
+/** Every search, newest first, until the person clears it. */
+object SearchHistory {
+    data class Entry(val text: String, val mode: Mode)
+    private const val KEY = "searches"
+    fun all(c: Context): List<Entry> = runCatching {
+        JSONArray(Prefs.of(c).getString(KEY, "[]")).let { a -> (0 until a.length()).map { a.getJSONObject(it) }.map { Entry(it.getString("q"), Mode.valueOf(it.getString("m"))) } }
+    }.getOrDefault(emptyList())
+    private fun save(c: Context, list: List<Entry>) = Prefs.put(c, KEY, JSONArray(list.map { JSONObject().put("q", it.text).put("m", it.mode.name) }).toString())
+    fun add(c: Context, text: String, mode: Mode) = Entry(text, mode).let { e -> save(c, (listOf(e) + (all(c) - e)).take(300)) }
+    fun remove(c: Context, e: Entry) = save(c, all(c) - e)
+    fun clear(c: Context) = Prefs.put(c, KEY, null)
 }

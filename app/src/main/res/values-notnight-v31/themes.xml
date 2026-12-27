@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.TapGrab" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:colorAccent">@color/coral</item>
+        <item name="android:colorBackgroundFloating">@color/raised</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- Android 12+ always shows a launch frame. Keep it blank so only our own first-run splash is seen. -->
+        <item name="android:windowSplashScreenBackground">@color/ink</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/blank</item>
+    </style>
+</resources>

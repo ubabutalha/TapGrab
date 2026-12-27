@@ -76,7 +76,6 @@
     <string name="clear_cache">Xóa bộ nhớ đệm</string>
     <string name="cache_done">Đã xóa bộ nhớ đệm</string>
     <string name="guide">Cách dùng</string>
-    <string name="faq">Hỏi và đáp</string>
     <string name="about">Giới thiệu</string>
     <string name="version">Phiên bản</string>
     <string name="made_by">Tác giả</string>
@@ -90,4 +89,83 @@
     <string name="later">Để sau</string>
     <string name="latest">Bạn đang dùng bản mới nhất</string>
     <string name="open_browser">Mở trong trình duyệt</string>
+    <string name="audio">Âm thanh</string>
+    <string name="thumbnail">Ảnh thu nhỏ</string>
+    <string name="choose">Bạn muốn tải gì?</string>
+    <string name="cut">Cắt</string>
+    <string name="whole">Toàn bộ</string>
+    <string name="start">Bắt đầu</string>
+    <string name="end">Kết thúc</string>
+    <string name="subs">Phụ đề</string>
+    <string name="none">Không</string>
+    <string name="auto_made">tự động</string>
+    <string name="when">Khi nào</string>
+    <string name="now">Bây giờ</string>
+    <string name="starts_at">Bắt đầu lúc %1$s</string>
+    <string name="queue">Hàng đợi tải</string>
+    <string name="waiting">Đang chờ</string>
+    <string name="n_waiting">%1$d đang chờ</string>
+    <string name="added">Đã thêm vào hàng đợi</string>
+    <string name="failed">Thất bại</string>
+    <string name="retry">Thử lại</string>
+    <string name="remove">Bỏ</string>
+    <string name="select_all">Chọn tất cả</string>
+    <string name="download_n">Tải xuống (%1$d)</string>
+    <string name="best">Chất lượng tốt nhất</string>
+    <string name="ringtone">Đặt làm nhạc chuông</string>
+    <string name="ringtone_done">Đã đặt nhạc chuông</string>
+    <string name="ringtone_ask">Cho phép TapGrab thay đổi cài đặt hệ thống rồi quay lại.</string>
+    <string name="play">Phát</string>
+    <string name="stop">Dừng</string>
+    <string name="clip_ask">Tải liên kết đã sao chép?</string>
+    <string name="download">Tải xuống</string>
+    <string name="clip_setting">Gợi ý liên kết đã sao chép</string>
+    <string name="on">Bật</string>
+    <string name="off">Tắt</string>
+    <string name="history">Lịch sử tìm kiếm</string>
+    <string name="clear">Xóa hết</string>
+    <string name="theme">Giao diện</string>
+    <string name="system">Giống điện thoại</string>
+    <string name="light">Sáng</string>
+    <string name="dark">Tối</string>
+    <string name="vault">Thư mục khóa</string>
+    <string name="vault_set">Chọn mật khẩu</string>
+    <string name="vault_repeat">Nhập lại</string>
+    <string name="vault_enter">Nhập mật khẩu</string>
+    <string name="vault_wrong">Sai mật khẩu</string>
+    <string name="vault_mismatch">Mật khẩu không khớp</string>
+    <string name="vault_short">Dùng ít nhất 4 ký tự</string>
+    <string name="vault_warn">Nếu quên mật khẩu, các tệp này không thể mở. Gỡ ứng dụng sẽ xóa chúng.</string>
+    <string name="vault_move">Chuyển vào thư mục khóa</string>
+    <string name="vault_out">Đưa ra khỏi thư mục khóa</string>
+    <string name="vault_wait">Thử quá nhiều lần. Hãy chờ %1$d giây.</string>
+    <string name="err_video">Trang web không cung cấp video này. Thử lại hoặc đổi giữa Wi-Fi và dữ liệu di động.</string>
+    <string-array name="guide_steps">
+        <item>Sao chép liên kết, mở TapGrab và chạm vào vòng tròn. Hoặc bấm Chia sẻ trong ứng dụng bất kỳ và chọn TapGrab.</item>
+        <item>Với video, chọn Video, Âm thanh hoặc Ảnh thu nhỏ, rồi chạm vào chất lượng hoặc định dạng.</item>
+        <item>Trước khi chọn chất lượng, bạn có thể cắt một đoạn, thêm phụ đề hoặc hẹn giờ.</item>
+        <item>Thêm liên kết khác khi đang tải. Chúng sẽ chờ trong hàng đợi.</item>
+        <item>Tệp nằm ở cuối màn hình chính. Chạm ba chấm để chia sẻ, làm nhạc chuông hoặc khóa.</item>
+        <item>Dùng Tìm kiếm để tìm ảnh. Nhấn giữ ảnh để tải xuống.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Những trang nào dùng được?</item>
+        <item>Vì sao thiếu một chất lượng?</item>
+        <item>Tệp có giảm chất lượng không?</item>
+        <item>Vì sao đoạn cắt bắt đầu sớm hơn?</item>
+        <item>Vì sao liên kết lỗi?</item>
+        <item>Tệp của tôi ở đâu?</item>
+        <item>Vì sao tải hẹn giờ bị trễ?</item>
+        <item>Tôi có được dùng ảnh tìm thấy không?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Hầu hết trang video và mạng xã hội công khai. Bài riêng tư hoặc cần đăng nhập thì không.</item>
+        <item>TapGrab hiện mọi chất lượng mà trang có. Nếu thiếu, trang đó không có.</item>
+        <item>Không. Video được lưu đúng như trang cung cấp. MP3 320 kbps chỉ nặng hơn, không hay hơn.</item>
+        <item>Để giữ chất lượng, đoạn cắt bắt đầu ở khung hình chính gần nhất, có thể sớm vài giây.</item>
+        <item>Trang có thể đang chặn tải. Thử lại sau hoặc đổi giữa Wi-Fi và dữ liệu di động.</item>
+        <item>Trong Download/TapGrab, chia thành Video, Music và Image. Có thể đổi thư mục trong Cài đặt.</item>
+        <item>Một số điện thoại trì hoãn ứng dụng để tiết kiệm pin. Cho phép TapGrab chạy nền trong cài đặt pin.</item>
+        <item>Chỉ khi giấy phép cho phép. Hãy xem trên trang gốc của ảnh.</item>
+    </string-array>
 </resources>

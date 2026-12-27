@@ -32,7 +32,9 @@ class LibraryActivity : Activity() {
         edgeToEdge()
         kind = Kind.valueOf(intent.getStringExtra("kind") ?: "VIDEO")
         val page = column().apply { padForBars() }
-        page.addView(titleBar(getString(R.string.library)))
+        page.addView(titleBar(getString(R.string.library), icon(R.drawable.ic_lock).apply {
+            background = bare(); contentDescription = getString(R.string.vault); setOnClickListener { startActivity(Intent(this@LibraryActivity, VaultActivity::class.java)) }
+        }))
         val bar = row()
         for (k in Kind.entries) {
             val t = label(getString(k.title()), 15f).apply { gravity = Gravity.CENTER; setOnClickListener { kind = k; load() } }
@@ -47,13 +49,12 @@ class LibraryActivity : Activity() {
         body.addView(empty, MATCH_PARENT, MATCH_PARENT)
         page.addView(body, size(MATCH_PARENT, 0, 1f))
         setContentView(page)
-        load()
     }
 
     private fun load() {
         for ((k, t) in tabs) {
             t.background = box(if (k == kind) R.color.coral else R.color.raised, 16)
-            t.setTextColor(getColor(if (k == kind) R.color.ground else R.color.cream))
+            t.setTextColor(getColor(if (k == kind) R.color.ink else R.color.cream))
         }
         ui.launch { show(withContext(Dispatchers.IO) { Store.list(this@LibraryActivity, kind) }) }
     }
@@ -62,6 +63,22 @@ class LibraryActivity : Activity() {
         items = found
         empty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
         adapter.notifyDataSetChanged()
+    }
+
+    override fun onResume() { super.onResume(); load() }
+
+    private fun menu(s: Saved) {
+        val lines = buildList<Pair<Int, () -> Unit>> {
+            add(R.string.open to { openFile(s.uri, s.mime) })
+            add(R.string.share to { startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType(s.mime).putExtra(Intent.EXTRA_STREAM, s.uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), null)) })
+            if (kind != Kind.IMAGE) add(R.string.ringtone to { startActivity(Intent(this@LibraryActivity, RingtoneActivity::class.java).setData(s.uri).putExtra("name", s.name)) })
+            add(R.string.vault_move to { VaultActivity.moving = s to kind; startActivity(Intent(this@LibraryActivity, VaultActivity::class.java)) })
+            add(R.string.delete to {
+                AlertDialog.Builder(this@LibraryActivity).setMessage(R.string.delete_ask).setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(R.string.delete) { _, _ -> Store.delete(this@LibraryActivity, s); load() }.show()
+            })
+        }
+        AlertDialog.Builder(this).setTitle(s.name).setItems(lines.map { getString(it.first) }.toTypedArray()) { _, i -> lines[i].second() }.show()
     }
 
     /** Size, then the day and the exact time the file was downloaded. */
@@ -82,18 +99,9 @@ class LibraryActivity : Activity() {
             words.addView(label(s.name, 15f).atStart().apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END })
             words.addView(label(facts(s), 13f, R.color.muted).atStart())
             r.addView(words, size(0, WRAP_CONTENT, 1f).apply { marginStart = dp(14); marginEnd = dp(4) })
-            r.addView(icon(R.drawable.ic_share, R.color.muted).apply {
-                background = bare(); contentDescription = getString(R.string.share)
-                setOnClickListener {
-                    startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType(s.mime).putExtra(Intent.EXTRA_STREAM, s.uri)
-                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), null))
-                }
-            }, dp(48), dp(48))
+            r.addView(icon(R.drawable.ic_more, R.color.muted).apply { background = bare(); contentDescription = getString(R.string.settings); setOnClickListener { menu(s) } }, dp(48), dp(48))
             r.setOnClickListener { openFile(s.uri, s.mime) }
-            r.setOnLongClickListener {
-                AlertDialog.Builder(this@LibraryActivity).setMessage(R.string.delete_ask).setNegativeButton(R.string.cancel, null)
-                    .setPositiveButton(R.string.delete) { _, _ -> Store.delete(this@LibraryActivity, s); load() }.show(); true
-            }
+            r.setOnLongClickListener { menu(s); true }
             if (kind != Kind.MUSIC) ui.launch {
                 val bmp = withContext(Dispatchers.IO) { runCatching { contentResolver.loadThumbnail(s.uri, Size(336, 240), null) }.getOrNull() }
                 if (bmp != null) { thumb.imageTintList = null; thumb.scaleType = ImageView.ScaleType.CENTER_CROP; thumb.setImageBitmap(bmp) }

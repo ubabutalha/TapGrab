@@ -33,14 +33,14 @@ object About {
 class SettingsActivity : Activity() {
     private val ui = MainScope()
     private lateinit var list: LinearLayout
-    private var shownLanguage = "en"
+    private var look = ""
 
     override fun attachBaseContext(b: Context) = super.attachBaseContext(Lang.wrap(b))
     override fun onDestroy() { ui.cancel(); super.onDestroy() }
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        shownLanguage = Lang.current(this)
+        look = Prefs.look(this)
         edgeToEdge()
         val page = column().apply { padForBars() }
         page.addView(titleBar(getString(R.string.settings)))
@@ -49,15 +49,21 @@ class SettingsActivity : Activity() {
         setContentView(page)
     }
 
-    override fun onResume() { super.onResume(); if (shownLanguage != Lang.current(this)) recreate() else draw() }
+    override fun onResume() { super.onResume(); if (look != Prefs.look(this)) recreate() else draw() }
 
     private fun draw() {
         list.removeAllViews()
         group(
+            Item(R.drawable.ic_queue, R.string.queue, Queue.jobs.value.count { it.open }.let { if (it > 0) getString(R.string.n_waiting, it) else "" }) { go(QueueActivity::class.java) },
+            Item(R.drawable.ic_lock, R.string.vault) { go(VaultActivity::class.java) },
+        )
+        group(
             Item(R.drawable.ic_globe, R.string.language, Lang.all.first { it.code == Lang.current(this) }.name) { go(LanguageActivity::class.java) },
+            Item(R.drawable.ic_theme, R.string.theme, getString(themes.first { it.first == Prefs.theme(this) }.second)) { pick(R.string.theme, themes, Prefs.theme(this)) { Prefs.put(this, "theme", it); recreate() } },
             Item(R.drawable.ic_folder, R.string.folder, Store.folderName(this)) { pickFolder() },
-            Item(R.drawable.ic_network, R.string.network, getString(Net.choices.first { it.first == Prefs.network(this) }.second)) { pickNetwork() },
+            Item(R.drawable.ic_network, R.string.network, getString(Net.choices.first { it.first == Prefs.network(this) }.second)) { pick(R.string.network, Net.choices, Prefs.network(this)) { Prefs.put(this, "network", it); draw() } },
             Item(R.drawable.ic_search, R.string.search_engine, Prefs.engine(this).title) { pickEngine { draw() } },
+            Item(R.drawable.ic_clip, R.string.clip_setting, getString(if (Prefs.suggestsCopied(this)) R.string.on else R.string.off)) { Prefs.of(this).edit().putBoolean("clipboard", !Prefs.suggestsCopied(this)).apply(); draw() },
             Item(R.drawable.ic_trash, R.string.clear_cache, Formatter.formatShortFileSize(this, Store.cacheSize(this))) { clearCache() },
         )
         group(
@@ -67,6 +73,8 @@ class SettingsActivity : Activity() {
             Item(R.drawable.ic_info, R.string.about, About.AUTHOR) { info("about") },
         )
     }
+
+    private val themes = listOf("dark" to R.string.dark, "light" to R.string.light, "system" to R.string.system)
 
     private class Item(val icon: Int, val title: Int, val detail: String = "", val tap: () -> Unit)
 
@@ -87,11 +95,9 @@ class SettingsActivity : Activity() {
     private fun go(a: Class<*>) = startActivity(Intent(this, a))
     private fun info(page: String) = startActivity(Intent(this, InfoActivity::class.java).putExtra("page", page))
 
-    private fun pickNetwork() {
-        AlertDialog.Builder(this).setTitle(R.string.network)
-            .setSingleChoiceItems(Net.choices.map { getString(it.second) }.toTypedArray(), Net.choices.indexOfFirst { it.first == Prefs.network(this) }) { d, i ->
-                d.dismiss(); Prefs.put(this, "network", Net.choices[i].first); draw()
-            }.show()
+    private fun pick(title: Int, choices: List<Pair<String, Int>>, now: String, use: (String) -> Unit) {
+        AlertDialog.Builder(this).setTitle(title)
+            .setSingleChoiceItems(choices.map { getString(it.second) }.toTypedArray(), choices.indexOfFirst { it.first == now }) { d, i -> d.dismiss(); use(choices[i].first) }.show()
     }
 
     // ---------- Folder ----------
@@ -145,7 +151,7 @@ class LanguageActivity : Activity() {
                 return row().apply {
                     setPadding(dp(24), dp(10), dp(24), dp(10)); minimumHeight = dp(60)
                     val words = column()
-                    words.addView(label(l.name, 17f, if (on) R.color.coral else R.color.cream).atStart())
+                    words.addView(label(l.name, 17f, if (on) R.color.link else R.color.cream).atStart())
                     if (l.name != l.english) words.addView(label(l.english, 13f, R.color.muted).atStart())
                     addView(words, size(0, WRAP_CONTENT, 1f))
                     if (on) addView(icon(R.drawable.ic_check, R.color.coral), dp(24), dp(24))
@@ -188,7 +194,7 @@ class InfoActivity : Activity() {
 
     private fun guide(body: LinearLayout) = resources.getStringArray(R.array.guide_steps).forEachIndexed { i, step ->
         val line = row().apply { gravity = Gravity.TOP; isBaselineAligned = false }
-        line.addView(label("${i + 1}", 26f, R.color.coral, true).atStart(), dp(36), WRAP_CONTENT)
+        line.addView(label("${i + 1}", 26f, R.color.link, true).atStart(), dp(36), WRAP_CONTENT)
         line.addView(label(step, 16f).atStart().apply { setLineSpacing(0f, 1.2f) }, size(0, WRAP_CONTENT, 1f).apply { topMargin = dp(5) })
         body.addView(line, size(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(20) })
     }
@@ -217,7 +223,7 @@ class InfoActivity : Activity() {
         body.addView(column().apply {
             background = box(R.color.raised, 16); setPadding(dp(18), dp(12), dp(18), dp(12))
             addView(label(getString(title), 13f, R.color.muted).atStart())
-            addView(label(value, 16f, if (link != null) R.color.coral else R.color.cream).atStart())
+            addView(label(value, 16f, if (link != null) R.color.link else R.color.cream).atStart())
             if (link != null) setOnClickListener { openLink(link) }
         }, size(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(8) })
     }

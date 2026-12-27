@@ -76,7 +76,6 @@
     <string name="clear_cache">Kosongkan cache</string>
     <string name="cache_done">Cache dikosongkan</string>
     <string name="guide">Cara guna</string>
-    <string name="faq">Soalan dan jawapan</string>
     <string name="about">Perihal</string>
     <string name="version">Versi</string>
     <string name="made_by">Dibuat oleh</string>
@@ -90,4 +89,83 @@
     <string name="later">Nanti</string>
     <string name="latest">Anda mempunyai versi terkini</string>
     <string name="open_browser">Buka dalam pelayar</string>
+    <string name="audio">Audio</string>
+    <string name="thumbnail">Imej kecil</string>
+    <string name="choose">Apa yang anda mahu muat turun?</string>
+    <string name="cut">Potong</string>
+    <string name="whole">Penuh</string>
+    <string name="start">Mula</string>
+    <string name="end">Tamat</string>
+    <string name="subs">Sari kata</string>
+    <string name="none">Tiada</string>
+    <string name="auto_made">automatik</string>
+    <string name="when">Bila</string>
+    <string name="now">Sekarang</string>
+    <string name="starts_at">Mula pada %1$s</string>
+    <string name="queue">Giliran muat turun</string>
+    <string name="waiting">Menunggu</string>
+    <string name="n_waiting">%1$d menunggu</string>
+    <string name="added">Ditambah ke giliran</string>
+    <string name="failed">Gagal</string>
+    <string name="retry">Cuba lagi</string>
+    <string name="remove">Buang</string>
+    <string name="select_all">Pilih semua</string>
+    <string name="download_n">Muat turun (%1$d)</string>
+    <string name="best">Kualiti terbaik</string>
+    <string name="ringtone">Jadikan nada dering</string>
+    <string name="ringtone_done">Nada dering ditetapkan</string>
+    <string name="ringtone_ask">Benarkan TapGrab mengubah tetapan sistem, kemudian kembali.</string>
+    <string name="play">Main</string>
+    <string name="stop">Henti</string>
+    <string name="clip_ask">Muat turun pautan yang disalin?</string>
+    <string name="download">Muat turun</string>
+    <string name="clip_setting">Cadangkan pautan yang disalin</string>
+    <string name="on">Hidup</string>
+    <string name="off">Mati</string>
+    <string name="history">Sejarah carian</string>
+    <string name="clear">Kosongkan</string>
+    <string name="theme">Tema</string>
+    <string name="system">Ikut telefon</string>
+    <string name="light">Cerah</string>
+    <string name="dark">Gelap</string>
+    <string name="vault">Folder berkunci</string>
+    <string name="vault_set">Pilih kata laluan</string>
+    <string name="vault_repeat">Masukkan sekali lagi</string>
+    <string name="vault_enter">Masukkan kata laluan</string>
+    <string name="vault_wrong">Kata laluan salah</string>
+    <string name="vault_mismatch">Kata laluan tidak sepadan</string>
+    <string name="vault_short">Guna sekurang-kurangnya 4 aksara</string>
+    <string name="vault_warn">Jika terlupa kata laluan, fail ini tidak boleh dibuka. Menyahpasang aplikasi akan memadamnya.</string>
+    <string name="vault_move">Alih ke folder berkunci</string>
+    <string name="vault_out">Keluarkan dari folder berkunci</string>
+    <string name="vault_wait">Terlalu banyak percubaan. Tunggu %1$d saat.</string>
+    <string name="err_video">Laman tidak memberikan video ini. Cuba lagi, atau tukar antara Wi-Fi dan data mudah alih.</string>
+    <string-array name="guide_steps">
+        <item>Salin pautan, buka TapGrab dan ketik bulatan. Atau ketik Kongsi dalam mana-mana aplikasi dan pilih TapGrab.</item>
+        <item>Untuk video, pilih Video, Audio atau Imej kecil, kemudian ketik kualiti atau format.</item>
+        <item>Sebelum mengetik kualiti, anda boleh memotong bahagian, menambah sari kata atau menetapkan masa.</item>
+        <item>Tambah pautan lain semasa memuat turun. Semuanya menunggu dalam giliran.</item>
+        <item>Fail ada di bawah skrin utama. Ketik tiga titik untuk berkongsi, membuat nada dering atau mengunci.</item>
+        <item>Guna Cari untuk mencari imej. Tekan lama imej untuk memuat turun.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Laman mana yang berfungsi?</item>
+        <item>Mengapa sesuatu kualiti tiada?</item>
+        <item>Adakah kualiti berkurang?</item>
+        <item>Mengapa potongan bermula awal sedikit?</item>
+        <item>Mengapa pautan gagal?</item>
+        <item>Di mana fail saya?</item>
+        <item>Mengapa muat turun berjadual lewat?</item>
+        <item>Bolehkah saya guna imej yang dijumpai?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Kebanyakan laman video dan sosial awam. Siaran peribadi atau yang perlu log masuk tidak berfungsi.</item>
+        <item>TapGrab menunjukkan semua yang ada di laman. Jika tiada, laman itu tidak memilikinya.</item>
+        <item>Tidak. Video disimpan seperti yang diberi laman. MP3 320 kbps lebih besar, bukan lebih jelas.</item>
+        <item>Untuk mengekalkan kualiti, ia bermula di bingkai utama terdekat, mungkin beberapa saat lebih awal.</item>
+        <item>Laman mungkin menyekat buat masa ini. Cuba nanti, atau tukar antara Wi-Fi dan data mudah alih.</item>
+        <item>Di Download/TapGrab, dalam Video, Music dan Image. Folder boleh ditukar dalam Tetapan.</item>
+        <item>Sesetengah telefon melambatkan aplikasi untuk jimat bateri. Benarkan TapGrab berjalan di latar belakang dalam tetapan bateri.</item>
+        <item>Hanya jika lesen membenarkan. Semak di halaman imej.</item>
+    </string-array>
 </resources>

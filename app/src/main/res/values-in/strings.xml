@@ -76,7 +76,6 @@
     <string name="clear_cache">Hapus cache</string>
     <string name="cache_done">Cache dihapus</string>
     <string name="guide">Cara pakai</string>
-    <string name="faq">Tanya jawab</string>
     <string name="about">Tentang</string>
     <string name="version">Versi</string>
     <string name="made_by">Dibuat oleh</string>
@@ -90,4 +89,83 @@
     <string name="later">Nanti</string>
     <string name="latest">Anda memakai versi terbaru</string>
     <string name="open_browser">Buka di browser</string>
+    <string name="audio">Audio</string>
+    <string name="thumbnail">Gambar mini</string>
+    <string name="choose">Apa yang ingin diunduh?</string>
+    <string name="cut">Potong</string>
+    <string name="whole">Penuh</string>
+    <string name="start">Mulai</string>
+    <string name="end">Akhir</string>
+    <string name="subs">Subtitel</string>
+    <string name="none">Tidak ada</string>
+    <string name="auto_made">otomatis</string>
+    <string name="when">Kapan</string>
+    <string name="now">Sekarang</string>
+    <string name="starts_at">Mulai pukul %1$s</string>
+    <string name="queue">Antrean unduhan</string>
+    <string name="waiting">Menunggu</string>
+    <string name="n_waiting">%1$d menunggu</string>
+    <string name="added">Ditambahkan ke antrean</string>
+    <string name="failed">Gagal</string>
+    <string name="retry">Coba lagi</string>
+    <string name="remove">Hapus</string>
+    <string name="select_all">Pilih semua</string>
+    <string name="download_n">Unduh (%1$d)</string>
+    <string name="best">Kualitas terbaik</string>
+    <string name="ringtone">Jadikan nada dering</string>
+    <string name="ringtone_done">Nada dering dipasang</string>
+    <string name="ringtone_ask">Izinkan TapGrab mengubah setelan sistem, lalu kembali.</string>
+    <string name="play">Putar</string>
+    <string name="stop">Berhenti</string>
+    <string name="clip_ask">Unduh tautan yang disalin?</string>
+    <string name="download">Unduh</string>
+    <string name="clip_setting">Sarankan tautan yang disalin</string>
+    <string name="on">Aktif</string>
+    <string name="off">Nonaktif</string>
+    <string name="history">Riwayat pencarian</string>
+    <string name="clear">Bersihkan</string>
+    <string name="theme">Tema</string>
+    <string name="system">Ikuti ponsel</string>
+    <string name="light">Terang</string>
+    <string name="dark">Gelap</string>
+    <string name="vault">Folder terkunci</string>
+    <string name="vault_set">Buat kata sandi</string>
+    <string name="vault_repeat">Masukkan lagi</string>
+    <string name="vault_enter">Masukkan kata sandi</string>
+    <string name="vault_wrong">Kata sandi salah</string>
+    <string name="vault_mismatch">Kata sandi tidak sama</string>
+    <string name="vault_short">Gunakan minimal 4 karakter</string>
+    <string name="vault_warn">Jika lupa kata sandi, file ini tidak bisa dibuka. Menghapus aplikasi akan menghapusnya.</string>
+    <string name="vault_move">Pindahkan ke folder terkunci</string>
+    <string name="vault_out">Keluarkan dari folder terkunci</string>
+    <string name="vault_wait">Terlalu banyak percobaan. Tunggu %1$d detik.</string>
+    <string name="err_video">Situs tidak memberikan video ini. Coba lagi, atau ganti antara Wi-Fi dan data seluler.</string>
+    <string-array name="guide_steps">
+        <item>Salin tautan, buka TapGrab, lalu ketuk lingkaran. Atau ketuk Bagikan di aplikasi apa pun dan pilih TapGrab.</item>
+        <item>Untuk video, pilih Video, Audio, atau Gambar mini, lalu ketuk kualitas atau format.</item>
+        <item>Sebelum mengetuk kualitas, Anda bisa memotong bagian, menambah subtitel, atau mengatur waktu mulai.</item>
+        <item>Tambahkan tautan lain saat mengunduh. Semuanya menunggu di antrean.</item>
+        <item>File ada di bawah layar utama. Ketuk tiga titik untuk membagikan, membuat nada dering, atau mengunci.</item>
+        <item>Gunakan Cari untuk menemukan gambar. Tekan lama gambar untuk mengunduh.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Situs apa yang didukung?</item>
+        <item>Mengapa ada kualitas yang tidak muncul?</item>
+        <item>Apakah kualitas file turun?</item>
+        <item>Mengapa potongan mulai sedikit lebih awal?</item>
+        <item>Mengapa tautan gagal?</item>
+        <item>Di mana file saya?</item>
+        <item>Mengapa unduhan terjadwal terlambat?</item>
+        <item>Bolehkah saya memakai gambar yang ditemukan?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Sebagian besar situs video dan sosial publik. Postingan privat atau yang perlu login tidak bisa.</item>
+        <item>TapGrab menampilkan semua yang ada di situs. Jika tidak muncul, situs tidak punya.</item>
+        <item>Tidak. Video disimpan sesuai yang diberikan situs. MP3 320 kbps lebih besar dari aslinya, bukan lebih jernih.</item>
+        <item>Agar kualitas tetap, potongan mulai dari bingkai utama terdekat, bisa beberapa detik lebih awal.</item>
+        <item>Situs mungkin sedang memblokir unduhan. Coba nanti, atau ganti antara Wi-Fi dan data seluler.</item>
+        <item>Di Download/TapGrab, dalam Video, Music, dan Image. Folder bisa diganti di Setelan.</item>
+        <item>Beberapa ponsel menunda aplikasi demi baterai. Izinkan TapGrab berjalan di latar belakang di setelan baterai.</item>
+        <item>Hanya jika lisensinya mengizinkan. Periksa di halaman gambar.</item>
+    </string-array>
 </resources>

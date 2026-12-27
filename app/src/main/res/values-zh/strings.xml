@@ -76,7 +76,6 @@
     <string name="clear_cache">清除缓存</string>
     <string name="cache_done">缓存已清除</string>
     <string name="guide">使用方法</string>
-    <string name="faq">常见问题</string>
     <string name="about">关于</string>
     <string name="version">版本</string>
     <string name="made_by">制作者</string>
@@ -90,4 +89,83 @@
     <string name="later">以后</string>
     <string name="latest">已是最新版本</string>
     <string name="open_browser">在浏览器中打开</string>
+    <string name="audio">音频</string>
+    <string name="thumbnail">封面图</string>
+    <string name="choose">您想下载什么？</string>
+    <string name="cut">剪切</string>
+    <string name="whole">完整</string>
+    <string name="start">开始</string>
+    <string name="end">结束</string>
+    <string name="subs">字幕</string>
+    <string name="none">无</string>
+    <string name="auto_made">自动</string>
+    <string name="when">时间</string>
+    <string name="now">现在</string>
+    <string name="starts_at">%1$s 开始</string>
+    <string name="queue">下载队列</string>
+    <string name="waiting">等待中</string>
+    <string name="n_waiting">%1$d 个等待中</string>
+    <string name="added">已加入队列</string>
+    <string name="failed">失败</string>
+    <string name="retry">重试</string>
+    <string name="remove">移除</string>
+    <string name="select_all">全选</string>
+    <string name="download_n">下载 (%1$d)</string>
+    <string name="best">最佳质量</string>
+    <string name="ringtone">设为铃声</string>
+    <string name="ringtone_done">铃声已设置</string>
+    <string name="ringtone_ask">请允许 TapGrab 修改系统设置，然后返回。</string>
+    <string name="play">播放</string>
+    <string name="stop">停止</string>
+    <string name="clip_ask">下载已复制的链接？</string>
+    <string name="download">下载</string>
+    <string name="clip_setting">提示已复制的链接</string>
+    <string name="on">开</string>
+    <string name="off">关</string>
+    <string name="history">搜索记录</string>
+    <string name="clear">清除</string>
+    <string name="theme">主题</string>
+    <string name="system">跟随手机</string>
+    <string name="light">浅色</string>
+    <string name="dark">深色</string>
+    <string name="vault">加密文件夹</string>
+    <string name="vault_set">设置密码</string>
+    <string name="vault_repeat">再次输入</string>
+    <string name="vault_enter">输入密码</string>
+    <string name="vault_wrong">密码错误</string>
+    <string name="vault_mismatch">两次密码不一致</string>
+    <string name="vault_short">至少使用 4 个字符</string>
+    <string name="vault_warn">忘记密码后将无法打开这些文件。卸载应用会删除它们。</string>
+    <string name="vault_move">移到加密文件夹</string>
+    <string name="vault_out">移出加密文件夹</string>
+    <string name="vault_wait">尝试次数过多，请等待 %1$d 秒。</string>
+    <string name="err_video">网站未提供此视频。请重试，或切换 Wi-Fi 和移动数据。</string>
+    <string-array name="guide_steps">
+        <item>复制链接，打开 TapGrab 并点按圆圈。或在任意应用中点“分享”并选择 TapGrab。</item>
+        <item>如果是视频，先选视频、音频或封面图，再点按质量或格式。</item>
+        <item>点按质量之前，可以剪切片段、添加字幕或设置开始时间。</item>
+        <item>下载时可继续添加链接，它们会在队列中等待。</item>
+        <item>文件在主屏幕底部。点按三个点可分享、设为铃声或加密。</item>
+        <item>用搜索查找图片，长按图片即可下载。</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>支持哪些网站？</item>
+        <item>为什么缺少某个质量？</item>
+        <item>文件质量会下降吗？</item>
+        <item>为什么剪切会提前一点开始？</item>
+        <item>为什么链接失败？</item>
+        <item>我的文件在哪里？</item>
+        <item>为什么定时下载开始晚了？</item>
+        <item>可以使用找到的图片吗？</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>大多数公开的视频和社交网站。私密或需要登录的内容不支持。</item>
+        <item>TapGrab 会显示网站提供的所有质量。没有显示说明网站没有。</item>
+        <item>不会。视频按网站提供的原样保存。320 kbps 的 MP3 比原文件大，但不会更清晰。</item>
+        <item>为保持质量，剪切从最近的关键画面开始，可能早几秒。</item>
+        <item>网站可能暂时阻止下载。请稍后再试，或切换 Wi-Fi 和移动数据。</item>
+        <item>在 Download/TapGrab 中，分为 Video、Music 和 Image。可在设置中更改文件夹。</item>
+        <item>有些手机为省电会延迟应用。请在电池设置中允许 TapGrab 在后台运行。</item>
+        <item>仅在许可允许时可以。请在图片原网页查看许可。</item>
+    </string-array>
 </resources>

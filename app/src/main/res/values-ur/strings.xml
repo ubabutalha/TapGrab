@@ -76,7 +76,6 @@
     <string name="clear_cache">کیش صاف کریں</string>
     <string name="cache_done">کیش صاف ہو گیا</string>
     <string name="guide">استعمال کا طریقہ</string>
-    <string name="faq">سوال و جواب</string>
     <string name="about">ایپ کے بارے میں</string>
     <string name="version">ورژن</string>
     <string name="made_by">بنانے والا</string>
@@ -90,4 +89,83 @@
     <string name="later">بعد میں</string>
     <string name="latest">آپ کے پاس تازہ ترین ورژن ہے</string>
     <string name="open_browser">براؤزر میں کھولیں</string>
+    <string name="audio">آڈیو</string>
+    <string name="thumbnail">تھمب نیل</string>
+    <string name="choose">آپ کیا ڈاؤن لوڈ کرنا چاہتے ہیں؟</string>
+    <string name="cut">کاٹیں</string>
+    <string name="whole">مکمل</string>
+    <string name="start">آغاز</string>
+    <string name="end">اختتام</string>
+    <string name="subs">سب ٹائٹل</string>
+    <string name="none">کوئی نہیں</string>
+    <string name="auto_made">خودکار</string>
+    <string name="when">کب</string>
+    <string name="now">ابھی</string>
+    <string name="starts_at">%1$s پر شروع ہوگا</string>
+    <string name="queue">ڈاؤن لوڈ قطار</string>
+    <string name="waiting">انتظار میں</string>
+    <string name="n_waiting">%1$d انتظار میں</string>
+    <string name="added">قطار میں شامل</string>
+    <string name="failed">ناکام</string>
+    <string name="retry">دوبارہ کوشش</string>
+    <string name="remove">ہٹائیں</string>
+    <string name="select_all">سب منتخب کریں</string>
+    <string name="download_n">ڈاؤن لوڈ (%1$d)</string>
+    <string name="best">بہترین معیار</string>
+    <string name="ringtone">رنگ ٹون بنائیں</string>
+    <string name="ringtone_done">رنگ ٹون لگ گئی</string>
+    <string name="ringtone_ask">TapGrab کو سسٹم ترتیبات بدلنے کی اجازت دیں، پھر واپس آئیں۔</string>
+    <string name="play">چلائیں</string>
+    <string name="stop">روکیں</string>
+    <string name="clip_ask">کاپی شدہ لنک ڈاؤن لوڈ کریں؟</string>
+    <string name="download">ڈاؤن لوڈ</string>
+    <string name="clip_setting">کاپی شدہ لنک تجویز کریں</string>
+    <string name="on">آن</string>
+    <string name="off">آف</string>
+    <string name="history">تلاش کی تاریخ</string>
+    <string name="clear">صاف کریں</string>
+    <string name="theme">تھیم</string>
+    <string name="system">فون جیسا</string>
+    <string name="light">روشن</string>
+    <string name="dark">تاریک</string>
+    <string name="vault">مقفل فولڈر</string>
+    <string name="vault_set">پاس ورڈ منتخب کریں</string>
+    <string name="vault_repeat">دوبارہ لکھیں</string>
+    <string name="vault_enter">پاس ورڈ لکھیں</string>
+    <string name="vault_wrong">غلط پاس ورڈ</string>
+    <string name="vault_mismatch">پاس ورڈ ایک جیسے نہیں</string>
+    <string name="vault_short">کم از کم 4 حروف لکھیں</string>
+    <string name="vault_warn">پاس ورڈ بھولنے پر یہ فائلیں نہیں کھلیں گی۔ ایپ ہٹانے پر یہ مٹ جائیں گی۔</string>
+    <string name="vault_move">مقفل فولڈر میں لے جائیں</string>
+    <string name="vault_out">مقفل فولڈر سے نکالیں</string>
+    <string name="vault_wait">بہت زیادہ کوششیں۔ %1$d سیکنڈ رکیں۔</string>
+    <string name="err_video">سائٹ نے یہ ویڈیو نہیں دی۔ دوبارہ کوشش کریں یا وائی فائی اور موبائل ڈیٹا بدلیں۔</string>
+    <string-array name="guide_steps">
+        <item>لنک کاپی کریں، TapGrab کھولیں اور دائرے پر ٹیپ کریں۔ یا کسی ایپ میں شیئر دبا کر TapGrab چنیں۔</item>
+        <item>ویڈیو کے لیے ویڈیو، آڈیو یا تھمب نیل چنیں، پھر معیار یا فارمیٹ پر ٹیپ کریں۔</item>
+        <item>معیار چننے سے پہلے آپ حصہ کاٹ سکتے ہیں، سب ٹائٹل لے سکتے ہیں یا وقت مقرر کر سکتے ہیں۔</item>
+        <item>ایک ڈاؤن لوڈ کے دوران مزید لنک شامل کریں۔ وہ قطار میں رہیں گے۔</item>
+        <item>فائلیں ہوم اسکرین کے نیچے ہیں۔ شیئر، رنگ ٹون یا لاک کے لیے تین نقطے دبائیں۔</item>
+        <item>تصاویر کے لیے تلاش استعمال کریں۔ ڈاؤن لوڈ کے لیے تصویر دبا کر رکھیں۔</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>کون سی سائٹیں چلتی ہیں؟</item>
+        <item>کوئی معیار کیوں نہیں ہے؟</item>
+        <item>کیا فائل کا معیار گھٹتا ہے؟</item>
+        <item>کٹا حصہ تھوڑا پہلے کیوں شروع ہوتا ہے؟</item>
+        <item>لنک کیوں ناکام ہوتا ہے؟</item>
+        <item>میری فائلیں کہاں ہیں؟</item>
+        <item>مقررہ وقت کا ڈاؤن لوڈ دیر سے کیوں شروع ہوا؟</item>
+        <item>کیا میں ملی ہوئی تصاویر استعمال کر سکتا ہوں؟</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>زیادہ تر عوامی ویڈیو اور سوشل سائٹیں۔ نجی یا لاگ اِن والی پوسٹیں نہیں چلتیں۔</item>
+        <item>سائٹ کے تمام معیار دکھائے جاتے ہیں۔ جو نہیں دکھتا وہ سائٹ پر نہیں۔</item>
+        <item>نہیں۔ ویڈیو ویسے ہی محفوظ ہوتی ہے جیسے سائٹ دیتی ہے۔ 320 kbps MP3 اصل سے بڑی ہوتی ہے، صاف نہیں۔</item>
+        <item>معیار برقرار رکھنے کے لیے کٹائی قریبی مرکزی فریم سے شروع ہوتی ہے، جو چند سیکنڈ پہلے ہو سکتا ہے۔</item>
+        <item>شاید سائٹ ابھی ڈاؤن لوڈ روک رہی ہے۔ بعد میں کوشش کریں یا وائی فائی اور موبائل ڈیٹا بدلیں۔</item>
+        <item>Download/TapGrab میں، Video، Music اور Image میں۔ فولڈر ترتیبات میں بدلا جا سکتا ہے۔</item>
+        <item>بیٹری بچانے کے لیے کچھ فون ایپس کو روکتے ہیں۔ بیٹری ترتیبات میں TapGrab کو پس منظر میں چلنے دیں۔</item>
+        <item>صرف اگر لائسنس اجازت دے۔ تصویر کے صفحے پر لائسنس دیکھیں۔</item>
+    </string-array>
 </resources>

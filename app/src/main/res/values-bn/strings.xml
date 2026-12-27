@@ -76,7 +76,6 @@
     <string name="clear_cache">ক্যাশ মুছুন</string>
     <string name="cache_done">ক্যাশ মোছা হয়েছে</string>
     <string name="guide">ব্যবহারের নিয়ম</string>
-    <string name="faq">প্রশ্ন ও উত্তর</string>
     <string name="about">অ্যাপ সম্পর্কে</string>
     <string name="version">ভার্সন</string>
     <string name="made_by">তৈরি করেছেন</string>
@@ -90,36 +89,83 @@
     <string name="later">পরে</string>
     <string name="latest">আপনার অ্যাপ সর্বশেষ ভার্সনে আছে</string>
     <string name="open_browser">ব্রাউজারে খুলুন</string>
+    <string name="audio">অডিও</string>
+    <string name="thumbnail">থাম্বনেইল</string>
+    <string name="choose">কী ডাউনলোড করতে চান?</string>
+    <string name="cut">কাটুন</string>
+    <string name="whole">পুরোটা</string>
+    <string name="start">শুরু</string>
+    <string name="end">শেষ</string>
+    <string name="subs">সাবটাইটেল</string>
+    <string name="none">নেই</string>
+    <string name="auto_made">স্বয়ংক্রিয়</string>
+    <string name="when">কখন</string>
+    <string name="now">এখনই</string>
+    <string name="starts_at">%1$s-এ শুরু হবে</string>
+    <string name="queue">ডাউনলোডের সারি</string>
+    <string name="waiting">অপেক্ষায়</string>
+    <string name="n_waiting">%1$dটি অপেক্ষায়</string>
+    <string name="added">সারিতে যোগ হয়েছে</string>
+    <string name="failed">হয়নি</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+    <string name="remove">সরান</string>
+    <string name="select_all">সব বাছুন</string>
+    <string name="download_n">ডাউনলোড (%1$d)</string>
+    <string name="best">সেরা মান</string>
+    <string name="ringtone">রিংটোন করুন</string>
+    <string name="ringtone_done">রিংটোন বসানো হয়েছে</string>
+    <string name="ringtone_ask">TapGrab-কে সিস্টেম সেটিংস বদলানোর অনুমতি দিয়ে ফিরে আসুন।</string>
+    <string name="play">চালান</string>
+    <string name="stop">থামান</string>
+    <string name="clip_ask">কপি করা লিংকটি নামাবেন?</string>
+    <string name="download">ডাউনলোড</string>
+    <string name="clip_setting">কপি করা লিংক দেখান</string>
+    <string name="on">চালু</string>
+    <string name="off">বন্ধ</string>
+    <string name="history">সার্চ হিস্টোরি</string>
+    <string name="clear">মুছুন</string>
+    <string name="theme">থিম</string>
+    <string name="system">ফোনের মতো</string>
+    <string name="light">লাইট</string>
+    <string name="dark">ডার্ক</string>
+    <string name="vault">লকড ফোল্ডার</string>
+    <string name="vault_set">একটি পাসওয়ার্ড দিন</string>
+    <string name="vault_repeat">আবার লিখুন</string>
+    <string name="vault_enter">পাসওয়ার্ড লিখুন</string>
+    <string name="vault_wrong">ভুল পাসওয়ার্ড</string>
+    <string name="vault_mismatch">পাসওয়ার্ড দুটি মেলেনি</string>
+    <string name="vault_short">অন্তত ৪টি অক্ষর দিন</string>
+    <string name="vault_warn">পাসওয়ার্ড ভুলে গেলে এই ফাইলগুলো আর খোলা যাবে না। অ্যাপ আনইনস্টল করলে এগুলো মুছে যাবে।</string>
+    <string name="vault_move">লকড ফোল্ডারে নিন</string>
+    <string name="vault_out">লকড ফোল্ডার থেকে বের করুন</string>
+    <string name="vault_wait">অনেকবার ভুল হয়েছে। %1$d সেকেন্ড অপেক্ষা করুন।</string>
+    <string name="err_video">সাইটটি ভিডিওটি দেয়নি। আবার চেষ্টা করুন, বা ওয়াই-ফাই ও মোবাইল ডাটা বদলে দেখুন।</string>
     <string-array name="guide_steps">
-        <item>যেকোনো অ্যাপে ভিডিও, ছবি বা গান খুলে Share চাপুন, তারপর লিংক কপি করুন।</item>
-        <item>TapGrab খুলে বড় গোল বাটনে চাপুন। লিংক নিজে থেকেই পেস্ট হবে।</item>
-        <item>পপ-আপের ওপরে ভিডিও, মিউজিক বা ছবি বেছে নিন, তারপর পছন্দের কোয়ালিটিতে চাপুন। সবচেয়ে ভালোটি প্রথমে থাকে।</item>
-        <item>গোল বাটনে বা নোটিফিকেশনে কত শতাংশ হলো দেখুন। ডাউনলোডের সময় অ্যাপ থেকে বের হতে পারবেন।</item>
-        <item>ফাইল পাবেন Download-এর ভেতরে TapGrab ফোল্ডারে, অথবা হোম স্ক্রিনের নিচে ভিডিও, মিউজিক বা ছবিতে চেপে।</item>
-        <item>ছবি খুঁজতে খুঁজুন-এ চাপুন, ছবি বেছে নিন, আর ফিল্টার দিয়ে আকার, রং, অনুপাত, ধরন, সময়, ফরম্যাট ও ব্যবহারের অধিকার ঠিক করুন। ডাউনলোড করতে ছবি চেপে ধরে রাখুন।</item>
+        <item>লিংক কপি করে TapGrab খুলে গোল বাটনে চাপুন। অথবা যেকোনো অ্যাপে Share চেপে TapGrab বাছুন।</item>
+        <item>ভিডিওর লিংক হলে ভিডিও, অডিও বা থাম্বনেইল বাছুন, তারপর কোয়ালিটি বা ফরম্যাটে চাপুন।</item>
+        <item>কোয়ালিটিতে চাপার আগে চাইলে অংশ কাটতে, সাবটাইটেল নিতে বা শুরুর সময় ঠিক করতে পারেন।</item>
+        <item>একটা নামার সময় আরও লিংক দিন। সেগুলো সারিতে অপেক্ষা করবে।</item>
+        <item>ফাইল পাবেন হোম স্ক্রিনের নিচে। শেয়ার, রিংটোন বা লক করতে তিন বিন্দুতে চাপুন।</item>
+        <item>ছবি খুঁজতে সার্চ ব্যবহার করুন। ডাউনলোড করতে ছবি চেপে ধরে রাখুন।</item>
     </string-array>
     <string-array name="faq_questions">
         <item>কোন কোন সাইটে কাজ করে?</item>
-        <item>কিছু ভিডিওতে কম কোয়ালিটি দেখায় কেন?</item>
-        <item>ভিডিওর মান কি নষ্ট হবে?</item>
-        <item>MP3 320 kbps কি আসলের চেয়ে ভালো শোনায়?</item>
+        <item>কোনো কোয়ালিটি নেই কেন?</item>
+        <item>ফাইলের মান কি কমে যায়?</item>
+        <item>কাটা অংশ একটু আগে শুরু হয় কেন?</item>
         <item>লিংক কাজ করে না কেন?</item>
         <item>আমার ফাইল কোথায়?</item>
-        <item>শুধু ওয়াই-ফাই দিয়ে ডাউনলোড করব কীভাবে?</item>
-        <item>কিছু ফিল্টার দেখা যায় না কেন?</item>
-        <item>আপডেট পাব কীভাবে?</item>
+        <item>সময় ধরে দেওয়া ডাউনলোড দেরিতে শুরু হলো কেন?</item>
         <item>খুঁজে পাওয়া ছবি কি ব্যবহার করতে পারি?</item>
     </string-array>
     <string-array name="faq_answers">
-        <item>বেশিরভাগ পাবলিক ভিডিও ও সোশ্যাল সাইটে। প্রাইভেট বা লগইন লাগে এমন পোস্ট ডাউনলোড হয় না।</item>
-        <item>সাইটে যত কোয়ালিটি আছে, সবচেয়ে কম থেকে সবচেয়ে বেশি, সবই দেখানো হয়। 1080p না দেখালে সাইটেই সেটি নেই।</item>
-        <item>না। সাইট যেভাবে দেয় সেভাবেই ফাইল সেভ হয়, আবার কমপ্রেস করা হয় না।</item>
-        <item>না। ফাইল বড় হয়, শব্দ ভালো হয় না। সেরা শব্দের জন্য আসল মান নিন, প্লেয়ারে দরকার হলে MP3 নিন।</item>
-        <item>পোস্টটি প্রাইভেট বা মুছে ফেলা হতে পারে, কিংবা সাইট আপাতত ডাউনলোড আটকাচ্ছে। ব্রাউজারে খুলুন-এ চাপুন বা পরে চেষ্টা করুন। TapGrab প্রতিদিন ডাউনলোড ইঞ্জিন হালনাগাদ করে।</item>
-        <item>Download/TapGrab-এ, Video, Music ও Image ফোল্ডারে ভাগ করা। সেটিংসে অন্য ফোল্ডার বেছে নিতে পারেন।</item>
-        <item>সেটিংস খুলে যেভাবে ডাউনলোড হবে-তে চেপে শুধু ওয়াই-ফাই বেছে নিন।</item>
-        <item>একেক সার্চ ইঞ্জিনে একেক ফিল্টার থাকে। সবচেয়ে বেশি আছে Google-এ। সার্চ পাতা বা সেটিংস থেকে ইঞ্জিন বদলানো যায়।</item>
-        <item>অফিশিয়াল পাতায় নতুন ভার্সন এলে TapGrab জানাবে। সেটিংসে আপডেট দেখুন-এও চাপতে পারেন।</item>
-        <item>শুধু লাইসেন্স অনুমতি দিলে। ব্যবহারের অধিকার ফিল্টার সাহায্য করে, তবু ছবির নিজস্ব পাতায় লাইসেন্স দেখে নিন।</item>
+        <item>বেশিরভাগ পাবলিক ভিডিও ও সোশ্যাল সাইটে। প্রাইভেট বা লগইন লাগে এমন পোস্টে কাজ করে না।</item>
+        <item>সাইটে যত কোয়ালিটি আছে সবই দেখানো হয়। কোনোটি না থাকলে সাইটেই সেটি নেই।</item>
+        <item>না। সাইট যেভাবে দেয় ভিডিও সেভাবেই সেভ হয়। 320 kbps MP3 আসলের চেয়ে বড় হয়, পরিষ্কার নয়।</item>
+        <item>মান ঠিক রাখতে কাটা শুরু হয় কাছের মূল ফ্রেম থেকে, যা কয়েক সেকেন্ড আগে হতে পারে।</item>
+        <item>সাইটটি আপাতত ডাউনলোড আটকাতে পারে। পরে চেষ্টা করুন, বা ওয়াই-ফাই ও মোবাইল ডাটা বদলে দেখুন।</item>
+        <item>Download/TapGrab-এ, Video, Music ও Image ফোল্ডারে। সেটিংসে ফোল্ডার বদলানো যায়।</item>
+        <item>ব্যাটারি বাঁচাতে কিছু ফোন অ্যাপকে দেরি করায়। ব্যাটারি সেটিংসে TapGrab-কে ব্যাকগ্রাউন্ডে চলতে দিন।</item>
+        <item>শুধু লাইসেন্স অনুমতি দিলে। ছবির নিজস্ব পাতায় লাইসেন্স দেখে নিন।</item>
     </string-array>
 </resources>

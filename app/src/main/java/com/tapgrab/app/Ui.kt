@@ -5,6 +5,7 @@ import android.app.Dialog
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
@@ -39,14 +40,14 @@ fun Context.icon(res: Int, tint: Int = R.color.cream) = ImageView(this).apply {
 
 fun Context.box(color: Int, radius: Int): RippleDrawable {
     val shape = GradientDrawable().apply { setColor(getColor(color)); cornerRadius = dp(radius).toFloat() }
-    return RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), shape, shape)
+    return RippleDrawable(ColorStateList.valueOf(0x33808080), shape, shape)
 }
 
 /** A see-through button background that still shows the touch. */
-fun Context.bare() = RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), null, GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dp(24).toFloat() })
+fun Context.bare() = RippleDrawable(ColorStateList.valueOf(0x33808080), null, GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dp(24).toFloat() })
 
 fun Context.column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-fun Context.row() = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+fun Context.row() = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL; isBaselineAligned = false }
 fun size(w: Int, h: Int, weight: Float = 0f) = LinearLayout.LayoutParams(w, h, weight)
 
 fun Kind.icon() = when (this) { Kind.VIDEO -> R.drawable.ic_video; Kind.MUSIC -> R.drawable.ic_music; Kind.IMAGE -> R.drawable.ic_image }
@@ -58,8 +59,10 @@ fun View.padForBars() = setOnApplyWindowInsetsListener { v, i ->
 }
 
 fun Activity.edgeToEdge() {
+    val light = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK != Configuration.UI_MODE_NIGHT_YES
     @Suppress("DEPRECATION")
-    window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+    window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+        (if (light) View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0)
 }
 
 fun Activity.backButton() = icon(R.drawable.ic_back).apply {
@@ -69,17 +72,18 @@ fun Activity.backButton() = icon(R.drawable.ic_back).apply {
 }
 
 /** Every inner page starts with a back arrow and its title. */
-fun Activity.titleBar(title: String) = row().apply {
+fun Activity.titleBar(title: String, extra: View? = null) = row().apply {
     setPadding(dp(8), dp(12), dp(16), dp(12))
     addView(backButton(), dp(48), dp(48))
     addView(label(title, 24f, heavy = true).atStart().apply { setPadding(dp(8), 0, dp(8), 0) }, size(0, WRAP_CONTENT, 1f))
+    if (extra != null) addView(extra, dp(48), dp(48))
 }
 
 /** A cream sheet that slides up from the bottom. */
 fun Activity.sheet(content: View): Dialog {
     val r = dp(28).toFloat()
     val frame = ScrollView(this).apply {
-        background = GradientDrawable().apply { setColor(getColor(R.color.cream)); cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f) }
+        background = GradientDrawable().apply { setColor(getColor(R.color.paper)); cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f) }
         clipToOutline = true
         addView(content)
     }
@@ -94,9 +98,9 @@ fun Activity.sheet(content: View): Dialog {
 }
 
 /** Small selectable pill used for tabs and filters on the cream sheet. */
-fun Context.pill(text: String, on: Boolean, tap: () -> Unit) = label(text, 14f, if (on) R.color.cream else R.color.ground).apply {
+fun Context.pill(text: String, on: Boolean, tap: () -> Unit) = label(text, 14f, if (on) R.color.paper else R.color.ink).apply {
     gravity = Gravity.CENTER; setPadding(dp(16), 0, dp(16), 0); maxLines = 1; ellipsize = TextUtils.TruncateAt.END
-    background = box(if (on) R.color.ground else R.color.sand, 20); isSelected = on
+    background = box(if (on) R.color.ink else R.color.sand, 20); isSelected = on
     setOnClickListener { tap() }
 }
 
@@ -111,3 +115,16 @@ fun Activity.openFile(uri: Uri, mime: String) {
     val i = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     runCatching { startActivity(i) }.onFailure { toast(R.string.no_app) }
 }
+
+/** A line of the cream sheet that starts something. */
+fun Context.option(icon: Int, name: String, detail: String, best: Boolean, run: () -> Unit) = row().apply {
+    background = box(if (best) R.color.coral else R.color.ink, 16)
+    setPadding(dp(18), 0, dp(18), 0)
+    val tone = if (best) R.color.ink else R.color.paper
+    addView(icon(icon, tone), dp(22), dp(22))
+    addView(label(name, 17f, tone, true).atStart().apply { maxLines = 1; ellipsize = TextUtils.TruncateAt.END }, size(0, WRAP_CONTENT, 1f).apply { marginStart = dp(14) })
+    addView(label(detail, 13f, tone).apply { maxLines = 1 })
+    setOnClickListener { run() }
+}
+
+fun LinearLayout.addOption(v: View) = addView(v, size(MATCH_PARENT, context.dp(52)).apply { topMargin = context.dp(8) })

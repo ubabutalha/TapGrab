@@ -76,7 +76,6 @@
     <string name="clear_cache">Svuota cache</string>
     <string name="cache_done">Cache svuotata</string>
     <string name="guide">Come si usa</string>
-    <string name="faq">Domande e risposte</string>
     <string name="about">Informazioni</string>
     <string name="version">Versione</string>
     <string name="made_by">Creato da</string>
@@ -90,4 +89,83 @@
     <string name="later">Più tardi</string>
     <string name="latest">Hai l’ultima versione</string>
     <string name="open_browser">Apri nel browser</string>
+    <string name="audio">Audio</string>
+    <string name="thumbnail">Miniatura</string>
+    <string name="choose">Cosa vuoi scaricare?</string>
+    <string name="cut">Taglia</string>
+    <string name="whole">Intero</string>
+    <string name="start">Inizio</string>
+    <string name="end">Fine</string>
+    <string name="subs">Sottotitoli</string>
+    <string name="none">Nessuno</string>
+    <string name="auto_made">automatici</string>
+    <string name="when">Quando</string>
+    <string name="now">Adesso</string>
+    <string name="starts_at">Inizia alle %1$s</string>
+    <string name="queue">Coda dei download</string>
+    <string name="waiting">In attesa</string>
+    <string name="n_waiting">%1$d in attesa</string>
+    <string name="added">Aggiunto alla coda</string>
+    <string name="failed">Non riuscito</string>
+    <string name="retry">Riprova</string>
+    <string name="remove">Rimuovi</string>
+    <string name="select_all">Seleziona tutto</string>
+    <string name="download_n">Scarica (%1$d)</string>
+    <string name="best">Qualità migliore</string>
+    <string name="ringtone">Imposta come suoneria</string>
+    <string name="ringtone_done">Suoneria impostata</string>
+    <string name="ringtone_ask">Consenti a TapGrab di modificare le impostazioni di sistema, poi torna qui.</string>
+    <string name="play">Riproduci</string>
+    <string name="stop">Ferma</string>
+    <string name="clip_ask">Scaricare il link copiato?</string>
+    <string name="download">Scarica</string>
+    <string name="clip_setting">Suggerisci i link copiati</string>
+    <string name="on">Sì</string>
+    <string name="off">No</string>
+    <string name="history">Cronologia ricerche</string>
+    <string name="clear">Cancella</string>
+    <string name="theme">Tema</string>
+    <string name="system">Come il telefono</string>
+    <string name="light">Chiaro</string>
+    <string name="dark">Scuro</string>
+    <string name="vault">Cartella protetta</string>
+    <string name="vault_set">Scegli una password</string>
+    <string name="vault_repeat">Inseriscila di nuovo</string>
+    <string name="vault_enter">Inserisci la password</string>
+    <string name="vault_wrong">Password errata</string>
+    <string name="vault_mismatch">Le password non coincidono</string>
+    <string name="vault_short">Usa almeno 4 caratteri</string>
+    <string name="vault_warn">Se dimentichi la password, questi file non si potranno aprire. Disinstallando l’app vengono eliminati.</string>
+    <string name="vault_move">Sposta nella cartella protetta</string>
+    <string name="vault_out">Togli dalla cartella protetta</string>
+    <string name="vault_wait">Troppi tentativi. Attendi %1$d secondi.</string>
+    <string name="err_video">Il sito non ha fornito questo video. Riprova o passa dal Wi-Fi ai dati mobili.</string>
+    <string-array name="guide_steps">
+        <item>Copia un link, apri TapGrab e tocca il cerchio. Oppure tocca Condividi in un’app e scegli TapGrab.</item>
+        <item>Per un video scegli Video, Audio o Miniatura, poi tocca una qualità o un formato.</item>
+        <item>Prima di toccare la qualità puoi tagliare una parte, aggiungere sottotitoli o scegliere un orario.</item>
+        <item>Aggiungi altri link durante un download. Aspettano in coda.</item>
+        <item>I file sono in fondo alla schermata iniziale. Tocca i tre puntini per condividere, creare una suoneria o proteggere.</item>
+        <item>Usa Cerca per trovare immagini. Tieni premuta un’immagine per scaricarla.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Quali siti funzionano?</item>
+        <item>Perché manca una qualità?</item>
+        <item>Si perde qualità?</item>
+        <item>Perché il taglio inizia un po’ prima?</item>
+        <item>Perché un link non funziona?</item>
+        <item>Dove sono i miei file?</item>
+        <item>Perché un download programmato è partito tardi?</item>
+        <item>Posso usare le immagini trovate?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>La maggior parte dei siti video e social pubblici. I post privati o con accesso no.</item>
+        <item>TapGrab mostra tutte quelle del sito. Se manca, il sito non ce l’ha.</item>
+        <item>No. I video sono salvati come li fornisce il sito. Un MP3 a 320 kbps è più grande, non più nitido.</item>
+        <item>Per mantenere la qualità parte dal fotogramma chiave più vicino, a volte qualche secondo prima.</item>
+        <item>Il sito potrebbe bloccare i download. Riprova più tardi o passa dal Wi-Fi ai dati mobili.</item>
+        <item>In Download/TapGrab, divisi in Video, Music e Image. Puoi cambiare cartella nelle Impostazioni.</item>
+        <item>Alcuni telefoni rallentano le app per risparmiare batteria. Consenti a TapGrab l’uso in background nelle impostazioni batteria.</item>
+        <item>Solo se la licenza lo permette. Controllala sulla pagina dell’immagine.</item>
+    </string-array>
 </resources>

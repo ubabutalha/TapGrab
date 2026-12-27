@@ -76,7 +76,6 @@
     <string name="clear_cache">కాష్ క్లియర్ చేయండి</string>
     <string name="cache_done">కాష్ క్లియర్ అయింది</string>
     <string name="guide">ఎలా వాడాలి</string>
-    <string name="faq">ప్రశ్నలు, జవాబులు</string>
     <string name="about">యాప్ గురించి</string>
     <string name="version">వెర్షన్</string>
     <string name="made_by">రూపొందించినవారు</string>
@@ -90,4 +89,83 @@
     <string name="later">తర్వాత</string>
     <string name="latest">మీ దగ్గర తాజా వెర్షన్ ఉంది</string>
     <string name="open_browser">బ్రౌజర్‌లో తెరవండి</string>
+    <string name="audio">ఆడియో</string>
+    <string name="thumbnail">థంబ్‌నెయిల్</string>
+    <string name="choose">ఏమి డౌన్‌లోడ్ చేయాలి?</string>
+    <string name="cut">కత్తిరించు</string>
+    <string name="whole">పూర్తిగా</string>
+    <string name="start">ప్రారంభం</string>
+    <string name="end">ముగింపు</string>
+    <string name="subs">సబ్‌టైటిల్స్</string>
+    <string name="none">వద్దు</string>
+    <string name="auto_made">ఆటోమేటిక్</string>
+    <string name="when">ఎప్పుడు</string>
+    <string name="now">ఇప్పుడే</string>
+    <string name="starts_at">%1$sకు మొదలవుతుంది</string>
+    <string name="queue">డౌన్‌లోడ్ వరుస</string>
+    <string name="waiting">వేచి ఉంది</string>
+    <string name="n_waiting">%1$d వేచి ఉన్నాయి</string>
+    <string name="added">వరుసలో చేర్చబడింది</string>
+    <string name="failed">విఫలమైంది</string>
+    <string name="retry">మళ్లీ ప్రయత్నించు</string>
+    <string name="remove">తీసివేయి</string>
+    <string name="select_all">అన్నీ ఎంచుకో</string>
+    <string name="download_n">డౌన్‌లోడ్ (%1$d)</string>
+    <string name="best">ఉత్తమ నాణ్యత</string>
+    <string name="ringtone">రింగ్‌టోన్‌గా పెట్టు</string>
+    <string name="ringtone_done">రింగ్‌టోన్ పెట్టబడింది</string>
+    <string name="ringtone_ask">TapGrab సిస్టమ్ సెట్టింగ్‌లు మార్చేందుకు అనుమతించి, తిరిగి రండి.</string>
+    <string name="play">ప్లే</string>
+    <string name="stop">ఆపు</string>
+    <string name="clip_ask">కాపీ చేసిన లింక్ డౌన్‌లోడ్ చేయాలా?</string>
+    <string name="download">డౌన్‌లోడ్</string>
+    <string name="clip_setting">కాపీ చేసిన లింక్‌లు సూచించు</string>
+    <string name="on">ఆన్</string>
+    <string name="off">ఆఫ్</string>
+    <string name="history">శోధన చరిత్ర</string>
+    <string name="clear">క్లియర్</string>
+    <string name="theme">థీమ్</string>
+    <string name="system">ఫోన్‌లాగే</string>
+    <string name="light">లైట్</string>
+    <string name="dark">డార్క్</string>
+    <string name="vault">లాక్ ఫోల్డర్</string>
+    <string name="vault_set">పాస్‌వర్డ్ ఎంచుకోండి</string>
+    <string name="vault_repeat">మళ్లీ నమోదు చేయండి</string>
+    <string name="vault_enter">పాస్‌వర్డ్ నమోదు చేయండి</string>
+    <string name="vault_wrong">తప్పు పాస్‌వర్డ్</string>
+    <string name="vault_mismatch">పాస్‌వర్డ్‌లు సరిపోలలేదు</string>
+    <string name="vault_short">కనీసం 4 అక్షరాలు వాడండి</string>
+    <string name="vault_warn">పాస్‌వర్డ్ మరిచిపోతే ఈ ఫైళ్లు తెరవలేరు. యాప్ తీసేస్తే ఇవి తొలగిపోతాయి.</string>
+    <string name="vault_move">లాక్ ఫోల్డర్‌కు తరలించు</string>
+    <string name="vault_out">లాక్ ఫోల్డర్ నుండి తీయి</string>
+    <string name="vault_wait">చాలా ప్రయత్నాలు. %1$d సెకన్లు ఆగండి.</string>
+    <string name="err_video">సైట్ ఈ వీడియో ఇవ్వలేదు. మళ్లీ ప్రయత్నించండి, లేదా వై-ఫై, మొబైల్ డేటా మార్చండి.</string>
+    <string-array name="guide_steps">
+        <item>లింక్ కాపీ చేసి, TapGrab తెరిచి వృత్తాన్ని నొక్కండి. లేదా ఏ యాప్‌లోనైనా షేర్ నొక్కి TapGrab ఎంచుకోండి.</item>
+        <item>వీడియో అయితే వీడియో, ఆడియో లేదా థంబ్‌నెయిల్ ఎంచుకుని, నాణ్యత లేదా ఫార్మాట్ నొక్కండి.</item>
+        <item>నాణ్యత నొక్కే ముందు భాగం కత్తిరించవచ్చు, సబ్‌టైటిల్స్ చేర్చవచ్చు లేదా సమయం పెట్టవచ్చు.</item>
+        <item>డౌన్‌లోడ్ అవుతుండగా మరిన్ని లింక్‌లు చేర్చండి. అవి వరుసలో ఉంటాయి.</item>
+        <item>ఫైళ్లు హోమ్ స్క్రీన్ కింద ఉంటాయి. షేర్, రింగ్‌టోన్ లేదా లాక్ కోసం మూడు చుక్కలు నొక్కండి.</item>
+        <item>చిత్రాల కోసం శోధన వాడండి. డౌన్‌లోడ్‌కు చిత్రాన్ని నొక్కి పట్టుకోండి.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>ఏ సైట్‌లు పనిచేస్తాయి?</item>
+        <item>ఒక నాణ్యత ఎందుకు లేదు?</item>
+        <item>నాణ్యత తగ్గుతుందా?</item>
+        <item>కత్తిరించిన భాగం ముందే ఎందుకు మొదలవుతుంది?</item>
+        <item>లింక్ ఎందుకు విఫలమవుతుంది?</item>
+        <item>నా ఫైళ్లు ఎక్కడ?</item>
+        <item>సమయం పెట్టిన డౌన్‌లోడ్ ఎందుకు ఆలస్యమైంది?</item>
+        <item>దొరికిన చిత్రాలు వాడవచ్చా?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>చాలా పబ్లిక్ వీడియో, సోషల్ సైట్‌లు. ప్రైవేట్ లేదా లాగిన్ అవసరమైనవి పనిచేయవు.</item>
+        <item>సైట్‌లో ఉన్న అన్ని నాణ్యతలు చూపిస్తాం. లేకపోతే సైట్‌లోనే లేదు.</item>
+        <item>లేదు. సైట్ ఇచ్చినట్లే సేవ్ అవుతుంది. 320 kbps MP3 పెద్దది మాత్రమే, స్పష్టమైనది కాదు.</item>
+        <item>నాణ్యత కోసం దగ్గరి కీలక ఫ్రేమ్ నుండి మొదలవుతుంది; కొన్ని సెకన్ల ముందు ఉండొచ్చు.</item>
+        <item>సైట్ ప్రస్తుతం ఆపుతుండవచ్చు. తర్వాత ప్రయత్నించండి, లేదా వై-ఫై, మొబైల్ డేటా మార్చండి.</item>
+        <item>Download/TapGrabలో Video, Music, Image ఫోల్డర్లలో. సెట్టింగ్‌లలో ఫోల్డర్ మార్చవచ్చు.</item>
+        <item>బ్యాటరీ కోసం కొన్ని ఫోన్‌లు యాప్‌లను ఆపుతాయి. బ్యాటరీ సెట్టింగ్‌లలో TapGrabను బ్యాక్‌గ్రౌండ్‌లో అనుమతించండి.</item>
+        <item>లైసెన్స్ అనుమతిస్తేనే. చిత్రం పేజీలో చూడండి.</item>
+    </string-array>
 </resources>

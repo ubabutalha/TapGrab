@@ -76,7 +76,6 @@
     <string name="clear_cache">Очистить кэш</string>
     <string name="cache_done">Кэш очищен</string>
     <string name="guide">Как пользоваться</string>
-    <string name="faq">Вопросы и ответы</string>
     <string name="about">О приложении</string>
     <string name="version">Версия</string>
     <string name="made_by">Автор</string>
@@ -90,4 +89,83 @@
     <string name="later">Позже</string>
     <string name="latest">У вас последняя версия</string>
     <string name="open_browser">Открыть в браузере</string>
+    <string name="audio">Аудио</string>
+    <string name="thumbnail">Обложка</string>
+    <string name="choose">Что вы хотите скачать?</string>
+    <string name="cut">Обрезать</string>
+    <string name="whole">Целиком</string>
+    <string name="start">Начало</string>
+    <string name="end">Конец</string>
+    <string name="subs">Субтитры</string>
+    <string name="none">Нет</string>
+    <string name="auto_made">автоматические</string>
+    <string name="when">Когда</string>
+    <string name="now">Сейчас</string>
+    <string name="starts_at">Начнётся в %1$s</string>
+    <string name="queue">Очередь загрузок</string>
+    <string name="waiting">Ожидает</string>
+    <string name="n_waiting">В очереди: %1$d</string>
+    <string name="added">Добавлено в очередь</string>
+    <string name="failed">Ошибка</string>
+    <string name="retry">Повторить</string>
+    <string name="remove">Убрать</string>
+    <string name="select_all">Выбрать все</string>
+    <string name="download_n">Скачать (%1$d)</string>
+    <string name="best">Лучшее качество</string>
+    <string name="ringtone">Сделать рингтоном</string>
+    <string name="ringtone_done">Рингтон установлен</string>
+    <string name="ringtone_ask">Разрешите TapGrab менять системные настройки и вернитесь.</string>
+    <string name="play">Слушать</string>
+    <string name="stop">Стоп</string>
+    <string name="clip_ask">Скачать скопированную ссылку?</string>
+    <string name="download">Скачать</string>
+    <string name="clip_setting">Предлагать скопированные ссылки</string>
+    <string name="on">Вкл.</string>
+    <string name="off">Выкл.</string>
+    <string name="history">История поиска</string>
+    <string name="clear">Очистить</string>
+    <string name="theme">Тема</string>
+    <string name="system">Как на телефоне</string>
+    <string name="light">Светлая</string>
+    <string name="dark">Тёмная</string>
+    <string name="vault">Закрытая папка</string>
+    <string name="vault_set">Придумайте пароль</string>
+    <string name="vault_repeat">Введите ещё раз</string>
+    <string name="vault_enter">Введите пароль</string>
+    <string name="vault_wrong">Неверный пароль</string>
+    <string name="vault_mismatch">Пароли не совпадают</string>
+    <string name="vault_short">Не менее 4 символов</string>
+    <string name="vault_warn">Если забыть пароль, эти файлы не открыть. При удалении приложения они удалятся.</string>
+    <string name="vault_move">В закрытую папку</string>
+    <string name="vault_out">Вернуть из закрытой папки</string>
+    <string name="vault_wait">Слишком много попыток. Подождите %1$d с.</string>
+    <string name="err_video">Сайт не отдал это видео. Повторите или переключитесь между Wi-Fi и мобильной сетью.</string>
+    <string-array name="guide_steps">
+        <item>Скопируйте ссылку, откройте TapGrab и нажмите на круг. Или нажмите «Поделиться» в любом приложении и выберите TapGrab.</item>
+        <item>Для видео выберите видео, аудио или обложку, затем качество или формат.</item>
+        <item>Перед выбором качества можно вырезать часть, добавить субтитры или задать время начала.</item>
+        <item>Добавляйте ссылки во время загрузки. Они подождут в очереди.</item>
+        <item>Файлы внизу главного экрана. Нажмите три точки, чтобы поделиться, сделать рингтон или закрыть паролем.</item>
+        <item>Ищите картинки через поиск. Удерживайте картинку, чтобы скачать.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Какие сайты работают?</item>
+        <item>Почему нет нужного качества?</item>
+        <item>Качество ухудшается?</item>
+        <item>Почему отрезок начинается чуть раньше?</item>
+        <item>Почему ссылка не работает?</item>
+        <item>Где мои файлы?</item>
+        <item>Почему загрузка по времени началась позже?</item>
+        <item>Можно ли использовать найденные картинки?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Большинство открытых видеосайтов и соцсетей. Закрытые записи и записи со входом не работают.</item>
+        <item>TapGrab показывает всё, что есть на сайте. Если качества нет, его нет и там.</item>
+        <item>Нет. Видео сохраняется как на сайте. MP3 320 kbps больше оригинала, но не чище.</item>
+        <item>Чтобы сохранить качество, обрезка идёт с ближайшего ключевого кадра, иногда на несколько секунд раньше.</item>
+        <item>Возможно, сайт временно блокирует загрузки. Повторите позже или смените Wi-Fi и мобильную сеть.</item>
+        <item>В Download/TapGrab, в папках Video, Music и Image. Папку можно сменить в настройках.</item>
+        <item>Некоторые телефоны задерживают приложения ради батареи. Разрешите TapGrab работать в фоне в настройках батареи.</item>
+        <item>Только если позволяет лицензия. Проверьте её на странице картинки.</item>
+    </string-array>
 </resources>

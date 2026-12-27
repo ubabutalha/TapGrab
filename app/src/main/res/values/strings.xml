@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name" translatable="false">TapGrab</string>
     <string name="cc" translatable="false">Creative Commons</string>
+    <string name="faq" translatable="false">FAQ</string>
     <string name="hint">Copy a link, then tap the circle</string>
     <string name="paste">Paste link and download</string>
     <string name="reading">Reading the link…</string>
@@ -78,7 +79,6 @@
     <string name="clear_cache">Clear cache</string>
     <string name="cache_done">Cache cleared</string>
     <string name="guide">How to use</string>
-    <string name="faq">Questions and answers</string>
     <string name="about">About</string>
     <string name="version">Version</string>
     <string name="made_by">Made by</string>
@@ -92,36 +92,83 @@
     <string name="later">Later</string>
     <string name="latest">You have the latest version</string>
     <string name="open_browser">Open in browser</string>
+    <string name="audio">Audio</string>
+    <string name="thumbnail">Thumbnail</string>
+    <string name="choose">What do you want to download?</string>
+    <string name="cut">Cut</string>
+    <string name="whole">Full length</string>
+    <string name="start">Start</string>
+    <string name="end">End</string>
+    <string name="subs">Subtitles</string>
+    <string name="none">None</string>
+    <string name="auto_made">automatic</string>
+    <string name="when">When</string>
+    <string name="now">Now</string>
+    <string name="starts_at">Starts at %1$s</string>
+    <string name="queue">Download queue</string>
+    <string name="waiting">Waiting</string>
+    <string name="n_waiting">%1$d waiting</string>
+    <string name="added">Added to the queue</string>
+    <string name="failed">Failed</string>
+    <string name="retry">Try again</string>
+    <string name="remove">Remove</string>
+    <string name="select_all">Select all</string>
+    <string name="download_n">Download (%1$d)</string>
+    <string name="best">Best quality</string>
+    <string name="ringtone">Set as ringtone</string>
+    <string name="ringtone_done">Ringtone set</string>
+    <string name="ringtone_ask">Allow TapGrab to change system settings, then come back.</string>
+    <string name="play">Play</string>
+    <string name="stop">Stop</string>
+    <string name="clip_ask">Download the copied link?</string>
+    <string name="download">Download</string>
+    <string name="clip_setting">Suggest copied links</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="history">Search history</string>
+    <string name="clear">Clear</string>
+    <string name="theme">Theme</string>
+    <string name="system">Same as phone</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="vault">Locked folder</string>
+    <string name="vault_set">Choose a password</string>
+    <string name="vault_repeat">Enter it again</string>
+    <string name="vault_enter">Enter your password</string>
+    <string name="vault_wrong">Wrong password</string>
+    <string name="vault_mismatch">The passwords do not match</string>
+    <string name="vault_short">Use at least 4 characters</string>
+    <string name="vault_warn">If you forget the password, these files cannot be opened. Uninstalling the app deletes them.</string>
+    <string name="vault_move">Move to locked folder</string>
+    <string name="vault_out">Move out of locked folder</string>
+    <string name="vault_wait">Too many tries. Wait %1$d seconds.</string>
+    <string name="err_video">The site did not share this video. Try again, or switch between Wi-Fi and mobile data.</string>
     <string-array name="guide_steps">
-        <item>Open the video, photo or song in any app and tap Share, then Copy link.</item>
-        <item>Open TapGrab and tap the big circle. The link is pasted for you.</item>
-        <item>Pick Video, Music or Image at the top of the pop-up, then tap the quality you want. The best one is first.</item>
-        <item>Watch the percentage in the circle or in your notifications. You can leave the app while it downloads.</item>
-        <item>Find your files in Download, inside the TapGrab folder, or tap Video, Music or Image at the bottom of the home screen.</item>
-        <item>To find pictures, tap Search, choose Image, and use Filters for size, color, shape, type, time, format and usage rights. Touch and hold a picture to download it.</item>
+        <item>Copy a link, open TapGrab and tap the circle. Or tap Share in any app and choose TapGrab.</item>
+        <item>For a video, choose Video, Audio or Thumbnail, then tap a quality or format.</item>
+        <item>Before you tap a quality, you can cut a part, add subtitles or set a start time.</item>
+        <item>Add more links while one is downloading. They wait in the queue.</item>
+        <item>Find your files at the bottom of the home screen. Tap the three dots to share a file, make a ringtone or lock it.</item>
+        <item>Use Search to find pictures. Touch and hold a picture to download it.</item>
     </string-array>
     <string-array name="faq_questions">
         <item>Which sites work?</item>
-        <item>Why do I see fewer qualities on some videos?</item>
-        <item>Will the video lose quality?</item>
-        <item>Does MP3 320 kbps sound better than the original?</item>
+        <item>Why is a quality missing?</item>
+        <item>Does the file lose quality?</item>
+        <item>Why does a cut start a little early?</item>
         <item>Why does a link fail?</item>
         <item>Where are my files?</item>
-        <item>How do I use only Wi-Fi?</item>
-        <item>Some filters are missing. Why?</item>
-        <item>How do I get updates?</item>
+        <item>Why did a timed download start late?</item>
         <item>May I use the pictures I find?</item>
     </string-array>
     <string-array name="faq_answers">
-        <item>Most public video and social sites. Private posts and posts that need a login cannot be downloaded.</item>
-        <item>TapGrab shows every quality the site offers, from the lowest to the highest. If 1080p is missing, the site does not have it.</item>
-        <item>No. TapGrab saves the file as the site provides it and does not compress it again.</item>
-        <item>No. It makes a bigger file, not a better sound. Choose Original for the best sound, or MP3 if your player needs it.</item>
-        <item>The post may be private or deleted, or the site may be blocking downloads for now. Tap Open in browser, or try again later. TapGrab refreshes its download engine every day.</item>
-        <item>In Download/TapGrab, sorted into Video, Music and Image. You can choose another folder in Settings.</item>
-        <item>Open Settings, tap Download using, and choose Wi-Fi only.</item>
-        <item>Each search engine offers different filters. Google has the most. Change the engine from the search page or Settings.</item>
-        <item>TapGrab tells you when a new version is on the official page. You can also tap Check for updates in Settings.</item>
-        <item>Only if the license allows it. The usage rights filter helps, but always check the license on the picture’s own page.</item>
+        <item>Most public video and social sites. Private posts and posts that need a login do not work.</item>
+        <item>TapGrab shows every quality the site offers. If one is missing, the site does not have it.</item>
+        <item>No. Videos are saved as the site provides them. A 320 kbps MP3 is larger than the original, not clearer.</item>
+        <item>To keep the quality, a cut begins at the nearest key picture, which can be a few seconds earlier.</item>
+        <item>The site may be blocking downloads for now. Try again later, or switch between Wi-Fi and mobile data.</item>
+        <item>In Download/TapGrab, sorted into Video, Music and Image. You can change the folder in Settings.</item>
+        <item>Some phones delay apps to save battery. Allow TapGrab to run in the background in your battery settings.</item>
+        <item>Only if the license allows it. Check the license on the picture’s own page.</item>
     </string-array>
 </resources>

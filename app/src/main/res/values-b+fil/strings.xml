@@ -76,7 +76,6 @@
     <string name="clear_cache">I-clear ang cache</string>
     <string name="cache_done">Na-clear ang cache</string>
     <string name="guide">Paano gamitin</string>
-    <string name="faq">Mga tanong at sagot</string>
     <string name="about">Tungkol dito</string>
     <string name="version">Bersyon</string>
     <string name="made_by">Gawa ni</string>
@@ -90,4 +89,83 @@
     <string name="later">Mamaya</string>
     <string name="latest">Nasa iyo ang pinakabagong bersyon</string>
     <string name="open_browser">Buksan sa browser</string>
+    <string name="audio">Audio</string>
+    <string name="thumbnail">Thumbnail</string>
+    <string name="choose">Ano ang gusto mong i-download?</string>
+    <string name="cut">Putulin</string>
+    <string name="whole">Buo</string>
+    <string name="start">Simula</string>
+    <string name="end">Dulo</string>
+    <string name="subs">Mga subtitle</string>
+    <string name="none">Wala</string>
+    <string name="auto_made">awtomatiko</string>
+    <string name="when">Kailan</string>
+    <string name="now">Ngayon</string>
+    <string name="starts_at">Magsisimula nang %1$s</string>
+    <string name="queue">Pila ng download</string>
+    <string name="waiting">Naghihintay</string>
+    <string name="n_waiting">%1$d naghihintay</string>
+    <string name="added">Idinagdag sa pila</string>
+    <string name="failed">Hindi nagtagumpay</string>
+    <string name="retry">Subukan ulit</string>
+    <string name="remove">Alisin</string>
+    <string name="select_all">Piliin lahat</string>
+    <string name="download_n">I-download (%1$d)</string>
+    <string name="best">Pinakamagandang kalidad</string>
+    <string name="ringtone">Gawing ringtone</string>
+    <string name="ringtone_done">Naitakda ang ringtone</string>
+    <string name="ringtone_ask">Payagan ang TapGrab na baguhin ang system settings, saka bumalik.</string>
+    <string name="play">I-play</string>
+    <string name="stop">Ihinto</string>
+    <string name="clip_ask">I-download ang kinopyang link?</string>
+    <string name="download">I-download</string>
+    <string name="clip_setting">Imungkahi ang mga kinopyang link</string>
+    <string name="on">Naka-on</string>
+    <string name="off">Naka-off</string>
+    <string name="history">History ng paghahanap</string>
+    <string name="clear">I-clear</string>
+    <string name="theme">Tema</string>
+    <string name="system">Katulad ng telepono</string>
+    <string name="light">Maliwanag</string>
+    <string name="dark">Madilim</string>
+    <string name="vault">Naka-lock na folder</string>
+    <string name="vault_set">Pumili ng password</string>
+    <string name="vault_repeat">Ilagay ulit</string>
+    <string name="vault_enter">Ilagay ang password</string>
+    <string name="vault_wrong">Maling password</string>
+    <string name="vault_mismatch">Hindi magkatugma ang mga password</string>
+    <string name="vault_short">Gumamit ng 4 na character pataas</string>
+    <string name="vault_warn">Kapag nakalimutan ang password, hindi mabubuksan ang mga file na ito. Mabubura sila kapag in-uninstall ang app.</string>
+    <string name="vault_move">Ilipat sa naka-lock na folder</string>
+    <string name="vault_out">Ilabas sa naka-lock na folder</string>
+    <string name="vault_wait">Masyadong maraming subok. Maghintay ng %1$d segundo.</string>
+    <string name="err_video">Hindi ibinigay ng site ang video na ito. Subukan ulit, o magpalit sa Wi-Fi at mobile data.</string>
+    <string-array name="guide_steps">
+        <item>Kopyahin ang link, buksan ang TapGrab at i-tap ang bilog. O i-tap ang Ibahagi sa kahit anong app at piliin ang TapGrab.</item>
+        <item>Para sa video, piliin ang Video, Audio o Thumbnail, saka i-tap ang kalidad o format.</item>
+        <item>Bago i-tap ang kalidad, puwede kang magputol ng bahagi, magdagdag ng subtitle o magtakda ng oras.</item>
+        <item>Magdagdag ng iba pang link habang nagda-download. Maghihintay sila sa pila.</item>
+        <item>Nasa ibaba ng home screen ang mga file. I-tap ang tatlong tuldok para ibahagi, gawing ringtone o i-lock.</item>
+        <item>Gamitin ang Maghanap para sa mga larawan. Pindutin nang matagal ang larawan para i-download.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Aling mga site ang gumagana?</item>
+        <item>Bakit walang ilang kalidad?</item>
+        <item>Bumababa ba ang kalidad?</item>
+        <item>Bakit mas maaga nang kaunti ang putol?</item>
+        <item>Bakit hindi gumana ang link?</item>
+        <item>Nasaan ang mga file ko?</item>
+        <item>Bakit nahuli ang naka-iskedyul na download?</item>
+        <item>Puwede ko bang gamitin ang mga larawang nakita ko?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Karamihan ng pampublikong video at social site. Hindi gumagana ang pribado o may login.</item>
+        <item>Ipinapakita ang lahat ng nasa site. Kung wala, wala rin sa site.</item>
+        <item>Hindi. Sine-save ang video ayon sa ibinibigay ng site. Mas malaki lang ang 320 kbps MP3, hindi mas malinaw.</item>
+        <item>Para mapanatili ang kalidad, nagsisimula ito sa pinakamalapit na key frame, puwedeng ilang segundong mas maaga.</item>
+        <item>Baka hinaharang muna ng site. Subukan mamaya, o magpalit sa Wi-Fi at mobile data.</item>
+        <item>Sa Download/TapGrab, sa Video, Music at Image. Mapapalitan ang folder sa Mga setting.</item>
+        <item>May mga teleponong nagpapaantala ng app para sa baterya. Payagan ang TapGrab sa background sa battery settings.</item>
+        <item>Kung pinapayagan lang ng lisensya. Tingnan sa page ng larawan.</item>
+    </string-array>
 </resources>

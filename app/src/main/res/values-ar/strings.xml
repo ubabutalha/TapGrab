@@ -76,7 +76,6 @@
     <string name="clear_cache">مسح ذاكرة التخزين المؤقت</string>
     <string name="cache_done">تم المسح</string>
     <string name="guide">طريقة الاستخدام</string>
-    <string name="faq">أسئلة وأجوبة</string>
     <string name="about">حول التطبيق</string>
     <string name="version">الإصدار</string>
     <string name="made_by">من إعداد</string>
@@ -90,4 +89,83 @@
     <string name="later">لاحقًا</string>
     <string name="latest">لديك أحدث إصدار</string>
     <string name="open_browser">فتح في المتصفح</string>
+    <string name="audio">صوت</string>
+    <string name="thumbnail">صورة مصغرة</string>
+    <string name="choose">ماذا تريد أن تنزّل؟</string>
+    <string name="cut">قص</string>
+    <string name="whole">كامل</string>
+    <string name="start">البداية</string>
+    <string name="end">النهاية</string>
+    <string name="subs">الترجمة</string>
+    <string name="none">بدون</string>
+    <string name="auto_made">تلقائية</string>
+    <string name="when">متى</string>
+    <string name="now">الآن</string>
+    <string name="starts_at">يبدأ في %1$s</string>
+    <string name="queue">قائمة التنزيل</string>
+    <string name="waiting">في الانتظار</string>
+    <string name="n_waiting">%1$d في الانتظار</string>
+    <string name="added">أضيف إلى القائمة</string>
+    <string name="failed">فشل</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="remove">إزالة</string>
+    <string name="select_all">تحديد الكل</string>
+    <string name="download_n">تنزيل (%1$d)</string>
+    <string name="best">أفضل جودة</string>
+    <string name="ringtone">تعيين كنغمة رنين</string>
+    <string name="ringtone_done">تم تعيين النغمة</string>
+    <string name="ringtone_ask">اسمح لـ TapGrab بتغيير إعدادات النظام ثم عد.</string>
+    <string name="play">تشغيل</string>
+    <string name="stop">إيقاف</string>
+    <string name="clip_ask">تنزيل الرابط المنسوخ؟</string>
+    <string name="download">تنزيل</string>
+    <string name="clip_setting">اقتراح الروابط المنسوخة</string>
+    <string name="on">مفعّل</string>
+    <string name="off">متوقف</string>
+    <string name="history">سجل البحث</string>
+    <string name="clear">مسح</string>
+    <string name="theme">المظهر</string>
+    <string name="system">مثل الهاتف</string>
+    <string name="light">فاتح</string>
+    <string name="dark">داكن</string>
+    <string name="vault">المجلد المقفل</string>
+    <string name="vault_set">اختر كلمة مرور</string>
+    <string name="vault_repeat">أدخلها مرة أخرى</string>
+    <string name="vault_enter">أدخل كلمة المرور</string>
+    <string name="vault_wrong">كلمة مرور خاطئة</string>
+    <string name="vault_mismatch">كلمتا المرور غير متطابقتين</string>
+    <string name="vault_short">استخدم 4 أحرف على الأقل</string>
+    <string name="vault_warn">إذا نسيت كلمة المرور فلن تُفتح هذه الملفات. إزالة التطبيق تحذفها.</string>
+    <string name="vault_move">نقل إلى المجلد المقفل</string>
+    <string name="vault_out">إخراج من المجلد المقفل</string>
+    <string name="vault_wait">محاولات كثيرة. انتظر %1$d ثانية.</string>
+    <string name="err_video">لم يقدم الموقع هذا الفيديو. أعد المحاولة أو بدّل بين الواي فاي وبيانات الجوال.</string>
+    <string-array name="guide_steps">
+        <item>انسخ رابطًا وافتح TapGrab واضغط على الدائرة. أو اضغط مشاركة في أي تطبيق واختر TapGrab.</item>
+        <item>للفيديو، اختر فيديو أو صوت أو صورة مصغرة، ثم اضغط على جودة أو صيغة.</item>
+        <item>قبل اختيار الجودة يمكنك قص جزء أو إضافة ترجمة أو تحديد وقت البدء.</item>
+        <item>أضف روابط أخرى أثناء التنزيل، وستنتظر في القائمة.</item>
+        <item>ملفاتك أسفل الشاشة الرئيسية. اضغط النقاط الثلاث للمشاركة أو لإنشاء نغمة أو للقفل.</item>
+        <item>استخدم البحث للعثور على الصور. اضغط مطولًا على صورة لتنزيلها.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>ما المواقع المدعومة؟</item>
+        <item>لماذا لا تظهر جودة معينة؟</item>
+        <item>هل تقل جودة الملف؟</item>
+        <item>لماذا يبدأ المقطع قبل الموعد بقليل؟</item>
+        <item>لماذا يفشل الرابط؟</item>
+        <item>أين ملفاتي؟</item>
+        <item>لماذا تأخر التنزيل المجدول؟</item>
+        <item>هل يمكنني استخدام الصور التي أجدها؟</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>معظم مواقع الفيديو والتواصل العامة. المنشورات الخاصة أو التي تتطلب تسجيل الدخول لا تعمل.</item>
+        <item>يعرض TapGrab كل ما يقدمه الموقع. إذا لم تظهر جودة فهي غير موجودة فيه.</item>
+        <item>لا. يُحفظ الفيديو كما يقدمه الموقع. ملف MP3 بمعدل 320 kbps أكبر من الأصل وليس أوضح.</item>
+        <item>للحفاظ على الجودة يبدأ القص من أقرب إطار رئيسي، وقد يكون أبكر بثوانٍ.</item>
+        <item>قد يمنع الموقع التنزيل مؤقتًا. حاول لاحقًا أو بدّل بين الواي فاي وبيانات الجوال.</item>
+        <item>في Download/TapGrab ضمن Video وMusic وImage. يمكنك تغيير المجلد من الإعدادات.</item>
+        <item>بعض الهواتف تؤخر التطبيقات لتوفير البطارية. اسمح لـ TapGrab بالعمل في الخلفية من إعدادات البطارية.</item>
+        <item>فقط إذا سمح الترخيص. تحقق منه في صفحة الصورة.</item>
+    </string-array>
 </resources>

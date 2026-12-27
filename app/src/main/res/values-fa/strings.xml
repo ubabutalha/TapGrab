@@ -76,7 +76,6 @@
     <string name="clear_cache">پاک کردن حافظه پنهان</string>
     <string name="cache_done">حافظه پنهان پاک شد</string>
     <string name="guide">راهنمای استفاده</string>
-    <string name="faq">پرسش و پاسخ</string>
     <string name="about">درباره</string>
     <string name="version">نسخه</string>
     <string name="made_by">سازنده</string>
@@ -90,4 +89,83 @@
     <string name="later">بعداً</string>
     <string name="latest">آخرین نسخه را دارید</string>
     <string name="open_browser">باز کردن در مرورگر</string>
+    <string name="audio">صدا</string>
+    <string name="thumbnail">تصویر بندانگشتی</string>
+    <string name="choose">چه چیزی دانلود شود؟</string>
+    <string name="cut">برش</string>
+    <string name="whole">کامل</string>
+    <string name="start">شروع</string>
+    <string name="end">پایان</string>
+    <string name="subs">زیرنویس</string>
+    <string name="none">هیچ</string>
+    <string name="auto_made">خودکار</string>
+    <string name="when">زمان</string>
+    <string name="now">اکنون</string>
+    <string name="starts_at">شروع در %1$s</string>
+    <string name="queue">صف دانلود</string>
+    <string name="waiting">در انتظار</string>
+    <string name="n_waiting">%1$d در انتظار</string>
+    <string name="added">به صف افزوده شد</string>
+    <string name="failed">ناموفق</string>
+    <string name="retry">تلاش دوباره</string>
+    <string name="remove">برداشتن</string>
+    <string name="select_all">انتخاب همه</string>
+    <string name="download_n">دانلود (%1$d)</string>
+    <string name="best">بهترین کیفیت</string>
+    <string name="ringtone">تنظیم به‌عنوان زنگ</string>
+    <string name="ringtone_done">زنگ تنظیم شد</string>
+    <string name="ringtone_ask">به TapGrab اجازه تغییر تنظیمات سیستم بدهید و برگردید.</string>
+    <string name="play">پخش</string>
+    <string name="stop">توقف</string>
+    <string name="clip_ask">پیوند کپی‌شده دانلود شود؟</string>
+    <string name="download">دانلود</string>
+    <string name="clip_setting">پیشنهاد پیوندهای کپی‌شده</string>
+    <string name="on">روشن</string>
+    <string name="off">خاموش</string>
+    <string name="history">سابقه جستجو</string>
+    <string name="clear">پاک کردن</string>
+    <string name="theme">پوسته</string>
+    <string name="system">مانند گوشی</string>
+    <string name="light">روشن</string>
+    <string name="dark">تیره</string>
+    <string name="vault">پوشه قفل‌شده</string>
+    <string name="vault_set">یک گذرواژه انتخاب کنید</string>
+    <string name="vault_repeat">دوباره وارد کنید</string>
+    <string name="vault_enter">گذرواژه را وارد کنید</string>
+    <string name="vault_wrong">گذرواژه نادرست است</string>
+    <string name="vault_mismatch">گذرواژه‌ها یکسان نیستند</string>
+    <string name="vault_short">دست‌کم ۴ نویسه وارد کنید</string>
+    <string name="vault_warn">اگر گذرواژه را فراموش کنید، این فایل‌ها باز نمی‌شوند. حذف برنامه آن‌ها را پاک می‌کند.</string>
+    <string name="vault_move">انتقال به پوشه قفل‌شده</string>
+    <string name="vault_out">خارج کردن از پوشه قفل‌شده</string>
+    <string name="vault_wait">تلاش بیش از حد. %1$d ثانیه صبر کنید.</string>
+    <string name="err_video">سایت این ویدیو را ارائه نکرد. دوباره تلاش کنید یا بین وای‌فای و داده همراه جابه‌جا شوید.</string>
+    <string-array name="guide_steps">
+        <item>پیوند را کپی کنید، TapGrab را باز کنید و روی دایره بزنید. یا در هر برنامه اشتراک‌گذاری را بزنید و TapGrab را انتخاب کنید.</item>
+        <item>برای ویدیو، ویدیو یا صدا یا تصویر بندانگشتی را انتخاب کنید، سپس کیفیت یا قالب را بزنید.</item>
+        <item>پیش از انتخاب کیفیت می‌توانید بخشی را ببرید، زیرنویس بیفزایید یا زمان شروع تعیین کنید.</item>
+        <item>هنگام دانلود پیوندهای بیشتری بیفزایید. در صف می‌مانند.</item>
+        <item>فایل‌ها پایین صفحه اصلی هستند. برای اشتراک، ساخت زنگ یا قفل کردن سه نقطه را بزنید.</item>
+        <item>با جستجو تصویر پیدا کنید. برای دانلود، تصویر را نگه دارید.</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>کدام سایت‌ها کار می‌کنند؟</item>
+        <item>چرا یک کیفیت نیست؟</item>
+        <item>کیفیت کم می‌شود؟</item>
+        <item>چرا برش کمی زودتر شروع می‌شود؟</item>
+        <item>چرا پیوند کار نمی‌کند؟</item>
+        <item>فایل‌هایم کجاست؟</item>
+        <item>چرا دانلود زمان‌دار دیر شروع شد؟</item>
+        <item>می‌توانم از تصویرهای یافته استفاده کنم؟</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>بیشتر سایت‌های عمومی ویدیو و شبکه‌های اجتماعی. پست‌های خصوصی یا نیازمند ورود کار نمی‌کنند.</item>
+        <item>همه کیفیت‌های سایت نشان داده می‌شود. اگر نیست، سایت آن را ندارد.</item>
+        <item>نه. ویدیو همان‌طور که سایت می‌دهد ذخیره می‌شود. MP3 با 320 kbps بزرگ‌تر است، نه شفاف‌تر.</item>
+        <item>برای حفظ کیفیت، برش از نزدیک‌ترین فریم کلیدی آغاز می‌شود که شاید چند ثانیه زودتر باشد.</item>
+        <item>شاید سایت فعلاً دانلود را بسته است. بعداً تلاش کنید یا بین وای‌فای و داده همراه جابه‌جا شوید.</item>
+        <item>در Download/TapGrab، در Video، Music و Image. پوشه را در تنظیمات عوض کنید.</item>
+        <item>برخی گوشی‌ها برای باتری برنامه‌ها را عقب می‌اندازند. در تنظیمات باتری اجازه کار در پس‌زمینه بدهید.</item>
+        <item>تنها اگر مجوز اجازه دهد. آن را در صفحه تصویر بررسی کنید.</item>
+    </string-array>
 </resources>
