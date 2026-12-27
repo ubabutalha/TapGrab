@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint">Copiez un lien, puis touchez le cercle</string>
+    <string name="paste">Coller le lien et télécharger</string>
+    <string name="reading">Lecture du lien…</string>
+    <string name="preparing">Première préparation, environ une minute…</string>
+    <string name="downloading">Téléchargement</string>
+    <string name="saving">Enregistrement…</string>
+    <string name="saved_to">Enregistré dans %1$s</string>
+    <string name="open">Ouvrir</string>
+    <string name="cancel">Annuler</string>
+    <string name="video">Vidéo</string>
+    <string name="music">Musique</string>
+    <string name="image">Image</string>
+    <string name="music_sub">Son seul, qualité d’origine</string>
+    <string name="image_sub">Photo ou image de couverture</string>
+    <string name="not_available">Absent de cette vidéo</string>
+    <string name="original">Original</string>
+    <string name="no_link">Aucun lien trouvé. Copiez d’abord le lien de la vidéo.</string>
+    <string name="err_private">Cette publication est privée ou demande une connexion : téléchargement impossible.</string>
+    <string name="err_unsupported">Ce lien ne contient rien à télécharger.</string>
+    <string name="err_network">Pas de connexion. Vérifiez Internet et réessayez.</string>
+    <string name="err_generic">Le site a refusé le téléchargement. Réessayez plus tard.</string>
+    <string name="err_storage">Enregistrement impossible. Vérifiez l’espace libre.</string>
+    <string name="empty">Rien pour l’instant</string>
+    <string name="library">Téléchargements</string>
+    <string name="language">Langue</string>
+    <string name="share">Partager</string>
+    <string name="delete">Supprimer</string>
+    <string name="delete_ask">Supprimer ce fichier ?</string>
+    <string name="no_app">Aucune appli ne peut ouvrir ce fichier</string>
+    <string name="tagline">Un lien. Un geste. Enregistré.</string>
+</resources>

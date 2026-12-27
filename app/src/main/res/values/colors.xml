@@ -1,0 +1,8 @@
+<resources>
+    <color name="ground">#10302B</color>
+    <color name="raised">#1B453E</color>
+    <color name="line">#2F5F56</color>
+    <color name="coral">#FF6F4E</color>
+    <color name="cream">#FFF4E3</color>
+    <color name="muted">#A9C4BB</color>
+</resources>

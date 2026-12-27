@@ -33,3 +33,9 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Signing key: never upload
+*.jks
+*.keystore
+keystore.properties
+.kotlin/

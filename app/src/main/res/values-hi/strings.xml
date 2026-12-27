@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint">लिंक कॉपी करें, फिर गोले पर टैप करें</string>
+    <string name="paste">लिंक पेस्ट करके डाउनलोड करें</string>
+    <string name="reading">लिंक पढ़ा जा रहा है…</string>
+    <string name="preparing">पहली बार की तैयारी, करीब एक मिनट…</string>
+    <string name="downloading">डाउनलोड हो रहा है</string>
+    <string name="saving">सेव हो रहा है…</string>
+    <string name="saved_to">%1$s में सेव हुआ</string>
+    <string name="open">खोलें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="video">वीडियो</string>
+    <string name="music">संगीत</string>
+    <string name="image">इमेज</string>
+    <string name="music_sub">सिर्फ़ आवाज़, मूल क्वालिटी</string>
+    <string name="image_sub">फ़ोटो या कवर तस्वीर</string>
+    <string name="not_available">इस वीडियो में नहीं है</string>
+    <string name="original">मूल क्वालिटी</string>
+    <string name="no_link">कोई लिंक नहीं मिला। पहले वीडियो का लिंक कॉपी करें।</string>
+    <string name="err_private">यह पोस्ट निजी है या लॉगिन माँगती है, इसलिए डाउनलोड नहीं हो सकती।</string>
+    <string name="err_unsupported">इस लिंक में डाउनलोड करने लायक कुछ नहीं मिला।</string>
+    <string name="err_network">इंटरनेट नहीं है। कनेक्शन जाँचें और फिर टैप करें।</string>
+    <string name="err_generic">साइट ने डाउनलोड रोक दिया। थोड़ी देर बाद फिर कोशिश करें।</string>
+    <string name="err_storage">फ़ाइल सेव नहीं हुई। खाली जगह जाँचें।</string>
+    <string name="empty">अभी यहाँ कुछ नहीं है</string>
+    <string name="library">डाउनलोड</string>
+    <string name="language">भाषा</string>
+    <string name="share">शेयर करें</string>
+    <string name="delete">हटाएँ</string>
+    <string name="delete_ask">यह फ़ाइल हटाएँ?</string>
+    <string name="no_app">इस फ़ाइल को खोलने वाला ऐप नहीं है</string>
+    <string name="tagline">कोई भी लिंक। एक टैप। सेव।</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint">انسخ رابطًا ثم اضغط على الدائرة</string>
+    <string name="paste">لصق الرابط والتنزيل</string>
+    <string name="reading">جارٍ قراءة الرابط…</string>
+    <string name="preparing">إعداد أولي، نحو دقيقة…</string>
+    <string name="downloading">جارٍ التنزيل</string>
+    <string name="saving">جارٍ الحفظ…</string>
+    <string name="saved_to">تم الحفظ في %1$s</string>
+    <string name="open">فتح</string>
+    <string name="cancel">إلغاء</string>
+    <string name="video">فيديو</string>
+    <string name="music">موسيقى</string>
+    <string name="image">صورة</string>
+    <string name="music_sub">الصوت فقط بالجودة الأصلية</string>
+    <string name="image_sub">صورة أو صورة الغلاف</string>
+    <string name="not_available">غير متوفر لهذا الفيديو</string>
+    <string name="original">الأصلية</string>
+    <string name="no_link">لا يوجد رابط. انسخ رابط الفيديو أولًا.</string>
+    <string name="err_private">هذا المنشور خاص أو يتطلب تسجيل الدخول، لذا لا يمكن تنزيله.</string>
+    <string name="err_unsupported">لا يحتوي هذا الرابط على شيء يمكن تنزيله.</string>
+    <string name="err_network">لا يوجد اتصال. تحقق من الإنترنت ثم اضغط مجددًا.</string>
+    <string name="err_generic">رفض الموقع التنزيل. حاول بعد قليل.</string>
+    <string name="err_storage">تعذر حفظ الملف. تحقق من المساحة.</string>
+    <string name="empty">لا يوجد شيء بعد</string>
+    <string name="library">التنزيلات</string>
+    <string name="language">اللغة</string>
+    <string name="share">مشاركة</string>
+    <string name="delete">حذف</string>
+    <string name="delete_ask">هل تريد حذف هذا الملف؟</string>
+    <string name="no_app">لا يوجد تطبيق لفتح هذا الملف</string>
+    <string name="tagline">أي رابط. ضغطة واحدة. تم الحفظ.</string>
+</resources>
