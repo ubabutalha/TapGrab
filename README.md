@@ -2,8 +2,6 @@
 
 One-tap video, music and image downloader for Android. Copy a link, tap, done.
 
-**[Website and download](https://ubabutalha.github.io/TapGrab/)**
-
 <p>
   <img src="docs/home.png" width="190" alt="Home screen with the round paste button">
   <img src="docs/choose.png" width="190" alt="Choosing video, audio or thumbnail">
@@ -78,8 +76,8 @@ TapGrab does not compress videos again. It cannot make a file better than the on
 
 ## Install
 
-1. Get the APK from the [website](https://ubabutalha.github.io/TapGrab/) or from [Releases](https://github.com/ubabutalha/TapGrab/releases/latest).
-2. Open the file and allow installation if your phone asks.
+1. Open the [website](https://ubabutalha.github.io/TapGrab/) and download the APK. It is also in [Releases](https://github.com/ubabutalha/TapGrab/releases/latest).
+2. Open the file and allow installation if your phone asks. Play Protect may warn you, because TapGrab is not from the Play Store.
 3. Copy a link, open TapGrab and tap the circle.
 
 Requires Android 10 or newer. Use `TapGrab-old-phones.apk` only if `TapGrab.apk` does not install.
