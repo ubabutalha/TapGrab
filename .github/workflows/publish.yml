@@ -20,7 +20,7 @@ jobs:
         run: |
           cp -r site out && touch out/.nojekyll
           cd out && git init -q -b gh-pages && git add -A
-          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Publish website"
+          git -c user.name="Muhammad Abu Talha" -c user.email=172598011+ubabutalha@users.noreply.github.com commit -qm "Publish website"
           git push -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
       - name: Create the release when the version is new
         run: |
