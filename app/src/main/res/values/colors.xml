@@ -8,6 +8,8 @@
     <color name="muted">#A9C4BB</color>
     <!-- The same in both themes -->
     <color name="coral">#FF6F4E</color>
+    <color name="gold">#F2B441</color>
+    <color name="mint">#4FB79B</color>
     <color name="ink">#10302B</color>
     <color name="paper">#FFF4E3</color>
     <color name="sand">#F0E0C6</color>

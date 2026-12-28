@@ -140,6 +140,36 @@
     <string name="vault_out">مقفل فولڈر سے نکالیں</string>
     <string name="vault_wait">بہت زیادہ کوششیں۔ %1$d سیکنڈ رکیں۔</string>
     <string name="err_video">سائٹ نے یہ ویڈیو نہیں دی۔ دوبارہ کوشش کریں یا وائی فائی اور موبائل ڈیٹا بدلیں۔</string>
+    <string name="pause">روکیں</string>
+    <string name="resume">جاری رکھیں</string>
+    <string name="paused">رکا ہوا</string>
+    <string name="parallel">ایک ساتھ ڈاؤن لوڈ</string>
+    <string name="parallel_note">4 یا 5 پر ہر فائل سست ہو سکتی ہے اور کچھ سائٹیں کچھ دیر روک سکتی ہیں۔</string>
+    <string name="battery">کم بیٹری پر روکیں</string>
+    <string name="err_battery">بیٹری کم ہے۔ چارج کرنے پر ڈاؤن لوڈ جاری ہوگا۔</string>
+    <string name="widget">ہوم اسکرین ویجیٹ</string>
+    <string name="storage">اسٹوریج</string>
+    <string name="free">%1$s خالی</string>
+    <string name="old_files">30 دن سے پرانی</string>
+    <string name="same_files">ایک جیسی فائلیں</string>
+    <string name="checking">جانچ جاری ہے…</string>
+    <string name="delete_n">حذف کریں (%1$d)</string>
+    <string name="delete_many">منتخب %1$d فائلیں حذف کریں؟ یہ واپس نہیں آئیں گی۔</string>
+    <string name="backup">بیک اپ</string>
+    <string name="restore">بحال کریں</string>
+    <string name="backup_note">ترتیبات، ڈاؤن لوڈ اور تلاش کی تاریخ۔ ویڈیوز اور مقفل فائلیں شامل نہیں۔</string>
+    <string name="backup_done">بیک اپ محفوظ ہو گیا</string>
+    <string name="restore_done">بحال ہو گیا</string>
+    <string name="err_backup">یہ TapGrab کا بیک اپ نہیں۔</string>
+    <string name="stats">ڈاؤن لوڈ رپورٹ</string>
+    <string name="files">فائلیں</string>
+    <string name="data_used">استعمال شدہ ڈیٹا</string>
+    <string name="by_site">سائٹ کے لحاظ سے</string>
+    <string name="all">سب</string>
+    <string name="other">دیگر</string>
+    <string name="again">دوبارہ ڈاؤن لوڈ</string>
+    <string name="fingerprint">فنگر پرنٹ سے کھولیں</string>
+    <string name="finger_changed">فون کے فنگر پرنٹ بدل گئے ہیں۔ پاس ورڈ لکھیں۔</string>
     <string-array name="guide_steps">
         <item>لنک کاپی کریں، TapGrab کھولیں اور دائرے پر ٹیپ کریں۔ یا کسی ایپ میں شیئر دبا کر TapGrab چنیں۔</item>
         <item>ویڈیو کے لیے ویڈیو، آڈیو یا تھمب نیل چنیں، پھر معیار یا فارمیٹ پر ٹیپ کریں۔</item>

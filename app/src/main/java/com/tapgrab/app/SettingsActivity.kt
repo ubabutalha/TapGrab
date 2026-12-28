@@ -54,17 +54,26 @@ class SettingsActivity : Activity() {
     private fun draw() {
         list.removeAllViews()
         group(
-            Item(R.drawable.ic_queue, R.string.queue, Queue.jobs.value.count { it.open }.let { if (it > 0) getString(R.string.n_waiting, it) else "" }) { go(QueueActivity::class.java) },
+            Item(R.drawable.ic_queue, R.string.queue, Queue.jobs.value.count { it.step == Job.Step.WAITING }.let { if (it > 0) getString(R.string.n_waiting, it) else "" }) { go(QueueActivity::class.java) },
             Item(R.drawable.ic_lock, R.string.vault) { go(VaultActivity::class.java) },
+            Item(R.drawable.ic_stats, R.string.stats) { go(ReportActivity::class.java) },
+            Item(R.drawable.ic_storage, R.string.storage) { go(StorageActivity::class.java) },
         )
         group(
             Item(R.drawable.ic_globe, R.string.language, Lang.all.first { it.code == Lang.current(this) }.name) { go(LanguageActivity::class.java) },
-            Item(R.drawable.ic_theme, R.string.theme, getString(themes.first { it.first == Prefs.theme(this) }.second)) { pick(R.string.theme, themes, Prefs.theme(this)) { Prefs.put(this, "theme", it); recreate() } },
+            Item(R.drawable.ic_theme, R.string.theme, getString(themes.first { it.first == Prefs.theme(this) }.second)) { pick(R.string.theme, themes.map { it.first to getString(it.second) }, Prefs.theme(this)) { Prefs.put(this, "theme", it); recreate() } },
             Item(R.drawable.ic_folder, R.string.folder, Store.folderName(this)) { pickFolder() },
-            Item(R.drawable.ic_network, R.string.network, getString(Net.choices.first { it.first == Prefs.network(this) }.second)) { pick(R.string.network, Net.choices, Prefs.network(this)) { Prefs.put(this, "network", it); draw() } },
+            Item(R.drawable.ic_network, R.string.network, getString(Net.choices.first { it.first == Prefs.network(this) }.second)) { pick(R.string.network, Net.choices.map { it.first to getString(it.second) }, Prefs.network(this)) { Prefs.put(this, "network", it); draw() } },
+            Item(R.drawable.ic_layers, R.string.parallel, "${Prefs.parallel(this)}") { pickParallel() },
+            Item(R.drawable.ic_battery, R.string.battery, limitName(Prefs.battery(this))) { pick(R.string.battery, Guard.limits.map { "$it" to limitName(it) }, "${Prefs.battery(this)}") { Prefs.of(this).edit().putInt("battery", it.toInt()).apply(); draw(); if (Queue.ready().isNotEmpty()) DownloadService.start(this) } },
             Item(R.drawable.ic_search, R.string.search_engine, Prefs.engine(this).title) { pickEngine { draw() } },
             Item(R.drawable.ic_clip, R.string.clip_setting, getString(if (Prefs.suggestsCopied(this)) R.string.on else R.string.off)) { Prefs.of(this).edit().putBoolean("clipboard", !Prefs.suggestsCopied(this)).apply(); draw() },
+            Item(R.drawable.ic_widget, R.string.widget) { if (!PasteWidget.pin(this)) toast(R.string.no_app) },
             Item(R.drawable.ic_trash, R.string.clear_cache, Formatter.formatShortFileSize(this, Store.cacheSize(this))) { clearCache() },
+        )
+        group(
+            Item(R.drawable.ic_backup, R.string.backup, getString(R.string.backup_note)) { file(Intent.ACTION_CREATE_DOCUMENT, "application/json", 8) },
+            Item(R.drawable.ic_restore, R.string.restore) { file(Intent.ACTION_OPEN_DOCUMENT, "*/*", 9) },
         )
         group(
             Item(R.drawable.ic_guide, R.string.guide) { info("guide") },
@@ -95,9 +104,43 @@ class SettingsActivity : Activity() {
     private fun go(a: Class<*>) = startActivity(Intent(this, a))
     private fun info(page: String) = startActivity(Intent(this, InfoActivity::class.java).putExtra("page", page))
 
-    private fun pick(title: Int, choices: List<Pair<String, Int>>, now: String, use: (String) -> Unit) {
+    private fun pick(title: Int, choices: List<Pair<String, String>>, now: String, use: (String) -> Unit) {
         AlertDialog.Builder(this).setTitle(title)
-            .setSingleChoiceItems(choices.map { getString(it.second) }.toTypedArray(), choices.indexOfFirst { it.first == now }) { d, i -> d.dismiss(); use(choices[i].first) }.show()
+            .setSingleChoiceItems(choices.map { it.second }.toTypedArray(), choices.indexOfFirst { it.first == now }) { d, i -> d.dismiss(); use(choices[i].first) }.show()
+    }
+
+    private fun limitName(n: Int) = if (n == 0) getString(R.string.off) else "$n%"
+
+    private fun pickParallel() = pick(R.string.parallel, (1..5).map { "$it" to "$it" }, "${Prefs.parallel(this)}") { n ->
+        Prefs.of(this).edit().putInt("parallel", n.toInt()).apply()
+        draw()
+        if (n.toInt() >= 4) toast(R.string.parallel_note)
+        if (Queue.ready().isNotEmpty()) DownloadService.start(this)
+    }
+
+    // ---------- Backup ----------
+
+    @Suppress("DEPRECATION")
+    private fun file(action: String, type: String, code: Int) {
+        val i = Intent(action).addCategory(Intent.CATEGORY_OPENABLE).setType(type)
+        if (action == Intent.ACTION_CREATE_DOCUMENT) i.putExtra(Intent.EXTRA_TITLE, "TapGrab-backup.json")
+        runCatching { startActivityForResult(i, code) }.onFailure { toast(R.string.no_app) }
+    }
+
+    private fun backup(to: Uri) = ui.launch {
+        val ok = withContext(Dispatchers.IO) { runCatching { val text = Backup.write(this@SettingsActivity); contentResolver.openOutputStream(to, "wt")!!.use { it.write(text.toByteArray()) } }.isSuccess }
+        toast(if (ok) R.string.backup_done else R.string.err_storage)
+    }
+
+    private fun restore(from: Uri) = ui.launch {
+        val problem = withContext(Dispatchers.IO) { runCatching {
+            // A backup is small; anything huge is another kind of file.
+            val b = java.io.ByteArrayOutputStream(); val part = ByteArray(1 shl 16)
+            contentResolver.openInputStream(from)!!.use { i -> while (b.size() < 50_000_000) { val n = i.read(part); if (n < 0) break; b.write(part, 0, n) } }
+            Backup.read(this@SettingsActivity, b.toString("UTF-8"))
+        }.exceptionOrNull() }
+        toast(if (problem == null) R.string.restore_done else R.string.err_backup)
+        if (problem == null) if (look != Prefs.look(this@SettingsActivity)) recreate() else draw()
     }
 
     // ---------- Folder ----------
@@ -117,7 +160,8 @@ class SettingsActivity : Activity() {
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(request: Int, result: Int, data: Intent?) {
         val tree: Uri = data?.data ?: return
-        if (request != 7 || result != RESULT_OK) return
+        if (result != RESULT_OK) return
+        when (request) { 8 -> { backup(tree); return }; 9 -> { restore(tree); return } }
         runCatching { contentResolver.takePersistableUriPermission(tree, KEEP) }.onSuccess { Prefs.put(this, "folder", tree.toString()); draw() }.onFailure { toast(R.string.err_storage) }
     }
 

@@ -140,6 +140,36 @@
     <string name="vault_out">Keluarkan dari folder berkunci</string>
     <string name="vault_wait">Terlalu banyak percubaan. Tunggu %1$d saat.</string>
     <string name="err_video">Laman tidak memberikan video ini. Cuba lagi, atau tukar antara Wi-Fi dan data mudah alih.</string>
+    <string name="pause">Jeda</string>
+    <string name="resume">Sambung</string>
+    <string name="paused">Dijeda</string>
+    <string name="parallel">Muat turun serentak</string>
+    <string name="parallel_note">Dengan 4 atau 5, setiap fail mungkin lebih perlahan dan sesetengah laman mungkin menyekat seketika.</string>
+    <string name="battery">Jeda apabila bateri lemah</string>
+    <string name="err_battery">Bateri lemah. Muat turun bersambung apabila dicas.</string>
+    <string name="widget">Widget skrin utama</string>
+    <string name="storage">Storan</string>
+    <string name="free">%1$s kosong</string>
+    <string name="old_files">Lebih lama daripada 30 hari</string>
+    <string name="same_files">Fail pendua</string>
+    <string name="checking">Menyemak…</string>
+    <string name="delete_n">Padam (%1$d)</string>
+    <string name="delete_many">Padam %1$d fail yang dipilih? Ini tidak boleh dibuat asal.</string>
+    <string name="backup">Sandaran</string>
+    <string name="restore">Pulihkan</string>
+    <string name="backup_note">Tetapan, sejarah muat turun dan carian. Video dan fail berkunci tidak termasuk.</string>
+    <string name="backup_done">Sandaran disimpan</string>
+    <string name="restore_done">Dipulihkan</string>
+    <string name="err_backup">Ini bukan sandaran TapGrab.</string>
+    <string name="stats">Laporan muat turun</string>
+    <string name="files">Fail</string>
+    <string name="data_used">Data digunakan</string>
+    <string name="by_site">Mengikut laman</string>
+    <string name="all">Semua</string>
+    <string name="other">Lain-lain</string>
+    <string name="again">Muat turun semula</string>
+    <string name="fingerprint">Buka dengan cap jari</string>
+    <string name="finger_changed">Cap jari pada telefon ini telah berubah. Masukkan kata laluan.</string>
     <string-array name="guide_steps">
         <item>Salin pautan, buka TapGrab dan ketik bulatan. Atau ketik Kongsi dalam mana-mana aplikasi dan pilih TapGrab.</item>
         <item>Untuk video, pilih Video, Audio atau Imej kecil, kemudian ketik kualiti atau format.</item>

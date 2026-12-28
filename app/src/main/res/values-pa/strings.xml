@@ -140,6 +140,36 @@
     <string name="vault_out">ਲੌਕ ਫੋਲਡਰ ਵਿੱਚੋਂ ਕੱਢੋ</string>
     <string name="vault_wait">ਬਹੁਤ ਕੋਸ਼ਿਸ਼ਾਂ ਹੋਈਆਂ। %1$d ਸਕਿੰਟ ਉਡੀਕੋ।</string>
     <string name="err_video">ਸਾਈਟ ਨੇ ਇਹ ਵੀਡੀਓ ਨਹੀਂ ਦਿੱਤੀ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜਾਂ ਵਾਈ-ਫਾਈ ਅਤੇ ਮੋਬਾਈਲ ਡਾਟਾ ਬਦਲੋ।</string>
+    <string name="pause">ਰੋਕੋ</string>
+    <string name="resume">ਜਾਰੀ ਰੱਖੋ</string>
+    <string name="paused">ਰੁਕਿਆ ਹੋਇਆ</string>
+    <string name="parallel">ਇੱਕੋ ਵੇਲੇ ਡਾਊਨਲੋਡ</string>
+    <string name="parallel_note">4 ਜਾਂ 5 ਰੱਖਣ ਨਾਲ ਹਰ ਫ਼ਾਈਲ ਹੌਲੀ ਹੋ ਸਕਦੀ ਹੈ ਅਤੇ ਕੁਝ ਸਾਈਟਾਂ ਕੁਝ ਚਿਰ ਰੋਕ ਸਕਦੀਆਂ ਹਨ।</string>
+    <string name="battery">ਘੱਟ ਬੈਟਰੀ ਉੱਤੇ ਰੋਕੋ</string>
+    <string name="err_battery">ਬੈਟਰੀ ਘੱਟ ਹੈ। ਚਾਰਜ ਕਰਨ ਉੱਤੇ ਡਾਊਨਲੋਡ ਜਾਰੀ ਹੋਵੇਗਾ।</string>
+    <string name="widget">ਹੋਮ ਸਕ੍ਰੀਨ ਵਿਜੇਟ</string>
+    <string name="storage">ਸਟੋਰੇਜ</string>
+    <string name="free">%1$s ਖਾਲੀ</string>
+    <string name="old_files">30 ਦਿਨਾਂ ਤੋਂ ਪੁਰਾਣੀਆਂ</string>
+    <string name="same_files">ਡੁਪਲੀਕੇਟ ਫ਼ਾਈਲਾਂ</string>
+    <string name="checking">ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…</string>
+    <string name="delete_n">ਮਿਟਾਓ (%1$d)</string>
+    <string name="delete_many">ਚੁਣੀਆਂ %1$d ਫ਼ਾਈਲਾਂ ਮਿਟਾਉਣੀਆਂ ਹਨ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਆਉਣਗੀਆਂ।</string>
+    <string name="backup">ਬੈਕਅੱਪ</string>
+    <string name="restore">ਰੀਸਟੋਰ</string>
+    <string name="backup_note">ਸੈਟਿੰਗਾਂ, ਡਾਊਨਲੋਡ ਅਤੇ ਖੋਜ ਇਤਿਹਾਸ। ਵੀਡੀਓ ਅਤੇ ਲੌਕ ਫ਼ਾਈਲਾਂ ਸ਼ਾਮਲ ਨਹੀਂ।</string>
+    <string name="backup_done">ਬੈਕਅੱਪ ਸੇਵ ਹੋਇਆ</string>
+    <string name="restore_done">ਰੀਸਟੋਰ ਹੋ ਗਿਆ</string>
+    <string name="err_backup">ਇਹ TapGrab ਦਾ ਬੈਕਅੱਪ ਨਹੀਂ ਹੈ।</string>
+    <string name="stats">ਡਾਊਨਲੋਡ ਰਿਪੋਰਟ</string>
+    <string name="files">ਫ਼ਾਈਲਾਂ</string>
+    <string name="data_used">ਵਰਤਿਆ ਡਾਟਾ</string>
+    <string name="by_site">ਸਾਈਟ ਅਨੁਸਾਰ</string>
+    <string name="all">ਸਭ</string>
+    <string name="other">ਹੋਰ</string>
+    <string name="again">ਦੁਬਾਰਾ ਡਾਊਨਲੋਡ</string>
+    <string name="fingerprint">ਫਿੰਗਰਪ੍ਰਿੰਟ ਨਾਲ ਖੋਲ੍ਹੋ</string>
+    <string name="finger_changed">ਫ਼ੋਨ ਦੇ ਫਿੰਗਰਪ੍ਰਿੰਟ ਬਦਲ ਗਏ ਹਨ। ਪਾਸਵਰਡ ਲਿਖੋ।</string>
     <string-array name="guide_steps">
         <item>ਲਿੰਕ ਕਾਪੀ ਕਰੋ, TapGrab ਖੋਲ੍ਹੋ ਅਤੇ ਗੋਲੇ ਨੂੰ ਟੈਪ ਕਰੋ। ਜਾਂ ਕਿਸੇ ਵੀ ਐਪ ਵਿੱਚ ਸਾਂਝਾ ਕਰੋ ਦਬਾ ਕੇ TapGrab ਚੁਣੋ।</item>
         <item>ਵੀਡੀਓ ਲਈ ਵੀਡੀਓ, ਆਡੀਓ ਜਾਂ ਥੰਬਨੇਲ ਚੁਣੋ, ਫਿਰ ਕੁਆਲਿਟੀ ਜਾਂ ਫਾਰਮੈਟ ਟੈਪ ਕਰੋ।</item>

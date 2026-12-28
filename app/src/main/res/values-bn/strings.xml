@@ -140,6 +140,36 @@
     <string name="vault_out">লকড ফোল্ডার থেকে বের করুন</string>
     <string name="vault_wait">অনেকবার ভুল হয়েছে। %1$d সেকেন্ড অপেক্ষা করুন।</string>
     <string name="err_video">সাইটটি ভিডিওটি দেয়নি। আবার চেষ্টা করুন, বা ওয়াই-ফাই ও মোবাইল ডাটা বদলে দেখুন।</string>
+    <string name="pause">থামান</string>
+    <string name="resume">চালু করুন</string>
+    <string name="paused">থেমে আছে</string>
+    <string name="parallel">একসাথে কয়টা ডাউনলোড</string>
+    <string name="parallel_note">৪ বা ৫ দিলে প্রতিটি ফাইল ধীরে নামতে পারে, আর কিছু সাইট সাময়িক ডাউনলোড আটকাতে পারে।</string>
+    <string name="battery">কম চার্জে থামুন</string>
+    <string name="err_battery">চার্জ কম। চার্জার লাগালে ডাউনলোড আবার চলবে।</string>
+    <string name="widget">হোম স্ক্রিন উইজেট</string>
+    <string name="storage">স্টোরেজ</string>
+    <string name="free">%1$s খালি</string>
+    <string name="old_files">৩০ দিনের পুরোনো</string>
+    <string name="same_files">একই ফাইলের কপি</string>
+    <string name="checking">দেখা হচ্ছে…</string>
+    <string name="delete_n">মুছুন (%1$d)</string>
+    <string name="delete_many">বাছাই করা %1$dটি ফাইল মুছবেন? এটি আর ফেরানো যাবে না।</string>
+    <string name="backup">ব্যাকআপ</string>
+    <string name="restore">রিস্টোর</string>
+    <string name="backup_note">সেটিংস, ডাউনলোড ও সার্চ হিস্টোরি থাকবে। ভিডিও ও লক করা ফাইল থাকবে না।</string>
+    <string name="backup_done">ব্যাকআপ সেভ হয়েছে</string>
+    <string name="restore_done">রিস্টোর হয়েছে</string>
+    <string name="err_backup">এটি TapGrab-এর ব্যাকআপ নয়।</string>
+    <string name="stats">ডাউনলোডের হিসাব</string>
+    <string name="files">ফাইল</string>
+    <string name="data_used">ডাটা খরচ</string>
+    <string name="by_site">সাইট অনুযায়ী</string>
+    <string name="all">সব</string>
+    <string name="other">অন্যান্য</string>
+    <string name="again">আবার ডাউনলোড</string>
+    <string name="fingerprint">আঙুলের ছাপে খুলুন</string>
+    <string name="finger_changed">ফোনের আঙুলের ছাপ বদলেছে। পাসওয়ার্ড দিন।</string>
     <string-array name="guide_steps">
         <item>লিংক কপি করে TapGrab খুলে গোল বাটনে চাপুন। অথবা যেকোনো অ্যাপে Share চেপে TapGrab বাছুন।</item>
         <item>ভিডিওর লিংক হলে ভিডিও, অডিও বা থাম্বনেইল বাছুন, তারপর কোয়ালিটি বা ফরম্যাটে চাপুন।</item>

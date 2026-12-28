@@ -28,7 +28,7 @@ class GrabError(val textId: Int) : Exception()
 
 /** What the big circle on the home screen shows when nothing is running. */
 sealed interface Notice {
-    data class Done(val kind: Kind, val uri: android.net.Uri, val place: String) : Notice
+    data class Done(val uri: android.net.Uri, val place: String) : Notice
     data class Failed(val message: Int, val link: String? = null) : Notice
 }
 /** A link is being read; [firstTime] also unpacks the engine, which takes longer. */
@@ -38,7 +38,7 @@ object Engine {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     val reading = MutableStateFlow<Reading?>(null)
     val notice = MutableStateFlow<Notice?>(null)
-    val busy get() = reading.value != null || Queue.running != null
+    val busy get() = reading.value != null || Queue.running.isNotEmpty()
     private val setup = Mutex()
     private var ready = false
     private const val DAY = 24 * 3600 * 1000L
@@ -137,15 +137,23 @@ object Engine {
         }
     }.getOrNull()
 
-    suspend fun download(c: Context, m: Media, ch: Choice, into: File, progress: (Int) -> Unit): List<File> {
+    /** The person or the app stopped this download on purpose. */
+    class Stopped : Exception()
+
+    /**
+     * Downloads into the folder [into], which keeps half-finished files. Calling it again with the
+     * same folder goes on where it stopped. [go] turns false when the download should stop.
+     */
+    suspend fun download(c: Context, id: Long, m: Media, ch: Choice, into: File, go: () -> Boolean, progress: (Int) -> Unit): List<File> {
         prepare(c)
         var problem: Exception? = null
         fun attempt(choice: Choice, r: YoutubeDLRequest): List<File>? {
-            into.listFiles()?.forEach { it.deleteRecursively() }
+            if (!go()) throw Stopped()
             try {
-                run(r, choice, into, progress)
+                run(id, r, choice, into, go, progress)
                 results(into).let { if (it.isNotEmpty()) return it }
             } catch (e: Exception) {
+                if (!go()) throw Stopped()
                 if (stopped(e)) throw e
                 if (problem == null) problem = e
                 if (final(e) || Net.problem(c) != null || "no space left" in e.message.orEmpty().lowercase()) throw e
@@ -161,27 +169,31 @@ object Engine {
         throw problem ?: GrabError(R.string.err_generic)
     }
 
-    /** The main file comes first, a subtitle file after it. */
-    private fun results(dir: File) = dir.listFiles()?.filter { it.isFile && it.length() > 0 && it.extension !in listOf("part", "ytdl", "temp") }.orEmpty().sortedBy { it.extension == "srt" }
+    /** The finished files, the main one first. Pieces of an interrupted download are left out. */
+    private fun results(dir: File) = dir.listFiles()?.filter { it.isFile && it.length() > 0 && Plan.isFinished(it.name) }.orEmpty().sortedBy { it.extension == "srt" }
 
-    private fun run(r: YoutubeDLRequest, ch: Choice, into: File, progress: (Int) -> Unit) {
+    private fun process(id: Long) = "download-$id"
+
+    private fun run(id: Long, r: YoutubeDLRequest, ch: Choice, into: File, go: () -> Boolean, progress: (Int) -> Unit) {
         r.addOption("--no-playlist").addOption("--no-mtime").addOption("--windows-filenames")
         r.addOption("--playlist-items", "1:20").addOption("--socket-timeout", "20").addOption("--retries", "10")
-        r.addOption("--concurrent-fragments", "8").addOption("--buffer-size", "64K")
-        r.addOption("-o", "${into.absolutePath}/%(title).80B [%(id).20B]${if (ch.isCut) " ${ch.start}-${ch.end}" else ""}.%(ext)s")
+        r.addOption("--continue").addOption("--concurrent-fragments", "8").addOption("--buffer-size", "64K")
+        r.addOption("-o", "${into.absolutePath}/${Plan.TEMPLATE}")
         for ((k, v) in Plan.options(ch)) if (v == null) r.addOption(k) else r.addOption(k, v)
         var shown = 0
         // While cutting, the site sends no percentage.
         if (ch.isCut) progress(-1)
-        YoutubeDL.execute(r, "download") { p, _, _ ->
+        YoutubeDL.execute(r, process(id)) { p, _, _ ->
+            if (!go()) stopDownload(id)
             val now = p.toInt().coerceIn(0, 100)
             if (now > shown && !ch.isCut) { shown = now; progress(now) }
         }
     }
 
-    fun images(m: Media, ch: Choice, into: File, progress: (Int) -> Unit): List<File> {
+    fun images(m: Media, ch: Choice, into: File, go: () -> Boolean, progress: (Int) -> Unit): List<File> {
         val files = mutableListOf<File>()
         m.images.forEachIndexed { i, copies ->
+            if (!go()) throw Stopped()
             for (p in copies.drop(ch.from).ifEmpty { copies }) {
                 val f = runCatching { fetchImage(p.url, m.referer, into, m.title, i + 1) }.getOrNull() ?: continue
                 files += if (ch.format.isEmpty()) f else convert(f, ch.format); break
@@ -221,7 +233,7 @@ object Engine {
     }
 
     fun stopReading() { YoutubeDL.destroyProcessById("inspect") }
-    fun stopDownload() { YoutubeDL.destroyProcessById("download") }
+    fun stopDownload(id: Long) { YoutubeDL.destroyProcessById(process(id)) }
 
     fun open(url: String, referer: String?) = (URL(url.replaceFirst("http://", "https://")).openConnection() as HttpURLConnection).apply {
         connectTimeout = 15000; readTimeout = 20000
@@ -238,7 +250,7 @@ object Engine {
     private fun imageFile(into: File, title: String, n: Int, type: String): File? {
         val ext = when (type) { "image/jpeg", "image/jpg" -> "jpg"; "image/svg+xml" -> "svg"; "image/x-icon", "image/vnd.microsoft.icon" -> "ico"; else -> if (type.startsWith("image/")) type.substringAfter('/') else return null }
         val safe = title.replace(Regex("""[\\/:*?"<>|\n\r]"""), " ").trim().take(60).ifEmpty { "Image" }
-        return File(into, "$safe $n.$ext")
+        return File(into, "$safe~~$n.$ext")
     }
 
     private fun fetchImage(url: String, referer: String?, into: File, title: String, n: Int): File? {

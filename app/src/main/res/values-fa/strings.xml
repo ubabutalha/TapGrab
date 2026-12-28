@@ -140,6 +140,36 @@
     <string name="vault_out">خارج کردن از پوشه قفل‌شده</string>
     <string name="vault_wait">تلاش بیش از حد. %1$d ثانیه صبر کنید.</string>
     <string name="err_video">سایت این ویدیو را ارائه نکرد. دوباره تلاش کنید یا بین وای‌فای و داده همراه جابه‌جا شوید.</string>
+    <string name="pause">مکث</string>
+    <string name="resume">ادامه</string>
+    <string name="paused">مکث‌شده</string>
+    <string name="parallel">دانلود هم‌زمان</string>
+    <string name="parallel_note">با ۴ یا ۵، هر فایل ممکن است کندتر شود و برخی سایت‌ها مدتی دانلود را ببندند.</string>
+    <string name="battery">مکث هنگام باتری کم</string>
+    <string name="err_battery">باتری کم است. با شارژ شدن، دانلود ادامه می‌یابد.</string>
+    <string name="widget">ابزارک صفحه اصلی</string>
+    <string name="storage">فضای ذخیره</string>
+    <string name="free">%1$s خالی</string>
+    <string name="old_files">قدیمی‌تر از ۳۰ روز</string>
+    <string name="same_files">فایل‌های تکراری</string>
+    <string name="checking">در حال بررسی…</string>
+    <string name="delete_n">حذف (%1$d)</string>
+    <string name="delete_many">%1$d فایل انتخاب‌شده حذف شود؟ برگشت‌پذیر نیست.</string>
+    <string name="backup">پشتیبان‌گیری</string>
+    <string name="restore">بازیابی</string>
+    <string name="backup_note">تنظیمات، سابقه دانلود و جستجو. ویدیوها و فایل‌های قفل‌شده را شامل نمی‌شود.</string>
+    <string name="backup_done">پشتیبان ذخیره شد</string>
+    <string name="restore_done">بازیابی شد</string>
+    <string name="err_backup">این پشتیبان TapGrab نیست.</string>
+    <string name="stats">گزارش دانلود</string>
+    <string name="files">فایل‌ها</string>
+    <string name="data_used">داده مصرفی</string>
+    <string name="by_site">بر پایه سایت</string>
+    <string name="all">همه</string>
+    <string name="other">دیگر</string>
+    <string name="again">دانلود دوباره</string>
+    <string name="fingerprint">باز کردن با اثر انگشت</string>
+    <string name="finger_changed">اثر انگشت‌های این گوشی تغییر کرده‌اند. گذرواژه را وارد کنید.</string>
     <string-array name="guide_steps">
         <item>پیوند را کپی کنید، TapGrab را باز کنید و روی دایره بزنید. یا در هر برنامه اشتراک‌گذاری را بزنید و TapGrab را انتخاب کنید.</item>
         <item>برای ویدیو، ویدیو یا صدا یا تصویر بندانگشتی را انتخاب کنید، سپس کیفیت یا قالب را بزنید.</item>

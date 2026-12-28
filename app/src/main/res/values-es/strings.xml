@@ -140,6 +140,36 @@
     <string name="vault_out">Sacar de la carpeta bloqueada</string>
     <string name="vault_wait">Demasiados intentos. Espera %1$d segundos.</string>
     <string name="err_video">El sitio no entregó este video. Reintenta o cambia entre Wi-Fi y datos móviles.</string>
+    <string name="pause">Pausar</string>
+    <string name="resume">Reanudar</string>
+    <string name="paused">En pausa</string>
+    <string name="parallel">Descargas a la vez</string>
+    <string name="parallel_note">Con 4 o 5, cada archivo puede ir más lento y algunos sitios pueden bloquear descargas un tiempo.</string>
+    <string name="battery">Pausar con poca batería</string>
+    <string name="err_battery">Queda poca batería. La descarga sigue cuando cargues.</string>
+    <string name="widget">Widget de inicio</string>
+    <string name="storage">Almacenamiento</string>
+    <string name="free">%1$s libres</string>
+    <string name="old_files">Más de 30 días</string>
+    <string name="same_files">Archivos duplicados</string>
+    <string name="checking">Comprobando…</string>
+    <string name="delete_n">Eliminar (%1$d)</string>
+    <string name="delete_many">¿Eliminar los %1$d archivos elegidos? No se puede deshacer.</string>
+    <string name="backup">Copia de seguridad</string>
+    <string name="restore">Restaurar</string>
+    <string name="backup_note">Ajustes, historial de descargas y de búsqueda. No incluye videos ni archivos bloqueados.</string>
+    <string name="backup_done">Copia guardada</string>
+    <string name="restore_done">Restaurado</string>
+    <string name="err_backup">Esto no es una copia de TapGrab.</string>
+    <string name="stats">Resumen de descargas</string>
+    <string name="files">Archivos</string>
+    <string name="data_used">Datos usados</string>
+    <string name="by_site">Por sitio</string>
+    <string name="all">Todo</string>
+    <string name="other">Otros</string>
+    <string name="again">Descargar de nuevo</string>
+    <string name="fingerprint">Desbloquear con huella</string>
+    <string name="finger_changed">Las huellas de este teléfono cambiaron. Escribe tu contraseña.</string>
     <string-array name="guide_steps">
         <item>Copia un enlace, abre TapGrab y toca el círculo. O pulsa Compartir en cualquier app y elige TapGrab.</item>
         <item>Si es un video, elige Video, Audio o Miniatura y toca una calidad o formato.</item>

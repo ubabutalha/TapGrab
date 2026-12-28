@@ -140,6 +140,36 @@
     <string name="vault_out">Ilabas sa naka-lock na folder</string>
     <string name="vault_wait">Masyadong maraming subok. Maghintay ng %1$d segundo.</string>
     <string name="err_video">Hindi ibinigay ng site ang video na ito. Subukan ulit, o magpalit sa Wi-Fi at mobile data.</string>
+    <string name="pause">I-pause</string>
+    <string name="resume">Ituloy</string>
+    <string name="paused">Naka-pause</string>
+    <string name="parallel">Sabay-sabay na download</string>
+    <string name="parallel_note">Sa 4 o 5, puwedeng bumagal ang bawat file at may mga site na pansamantalang haharang.</string>
+    <string name="battery">I-pause kapag mababa ang baterya</string>
+    <string name="err_battery">Mababa ang baterya. Magpapatuloy ang download kapag nag-charge.</string>
+    <string name="widget">Widget sa home screen</string>
+    <string name="storage">Storage</string>
+    <string name="free">%1$s ang libre</string>
+    <string name="old_files">Mas luma sa 30 araw</string>
+    <string name="same_files">Mga dobleng file</string>
+    <string name="checking">Tinitingnan…</string>
+    <string name="delete_n">Burahin (%1$d)</string>
+    <string name="delete_many">Burahin ang %1$d napiling file? Hindi na ito maibabalik.</string>
+    <string name="backup">I-back up</string>
+    <string name="restore">I-restore</string>
+    <string name="backup_note">Mga setting, history ng download at paghahanap. Hindi kasama ang mga video at naka-lock na file.</string>
+    <string name="backup_done">Na-save ang backup</string>
+    <string name="restore_done">Na-restore</string>
+    <string name="err_backup">Hindi ito backup ng TapGrab.</string>
+    <string name="stats">Ulat ng download</string>
+    <string name="files">Mga file</string>
+    <string name="data_used">Nagamit na data</string>
+    <string name="by_site">Ayon sa site</string>
+    <string name="all">Lahat</string>
+    <string name="other">Iba pa</string>
+    <string name="again">I-download ulit</string>
+    <string name="fingerprint">I-unlock gamit ang fingerprint</string>
+    <string name="finger_changed">Nagbago ang mga fingerprint sa teleponong ito. Ilagay ang password.</string>
     <string-array name="guide_steps">
         <item>Kopyahin ang link, buksan ang TapGrab at i-tap ang bilog. O i-tap ang Ibahagi sa kahit anong app at piliin ang TapGrab.</item>
         <item>Para sa video, piliin ang Video, Audio o Thumbnail, saka i-tap ang kalidad o format.</item>

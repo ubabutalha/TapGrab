@@ -12,7 +12,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
-data class Saved(val uri: Uri, val name: String, val mime: String, val size: Long, val seconds: Long)
+/** A downloaded file. [here] is false for one that is only known from a restored backup. */
+data class Saved(val uri: Uri, val name: String, val mime: String, val size: Long, val seconds: Long, val site: String = "", val link: String = "", val here: Boolean = true)
 
 /**
  * Files go to Download/TapGrab/Video, Music and Image, or to the same three folders
@@ -27,7 +28,7 @@ object Store {
     fun treeName(tree: Uri): String = DocumentsContract.getTreeDocumentId(tree).let { it.substringAfter(':').ifEmpty { it } }
 
     /** Saves the file and returns its address and the folder it went to. */
-    fun save(c: Context, file: File, kind: Kind): Pair<Uri, String> {
+    fun save(c: Context, file: File, kind: Kind, name: String = file.name): Pair<Uri, String> {
         val ext = file.extension.lowercase()
         val mime = when (ext) {
             "mkv" -> "video/x-matroska"; "m4a" -> "audio/mp4"; "opus", "ogg" -> "audio/ogg"; "flac" -> "audio/flac"; "srt" -> "application/x-subrip"
@@ -35,14 +36,14 @@ object Store {
         }
         val tree = tree(c)
         // If the chosen folder was deleted or its card removed, the file still lands in the default folder.
-        if (tree != null) runCatching { return saveInTree(c, tree, file, kind, mime) to "${treeName(tree)}/${kind.folder}" }
-        return saveInDownloads(c, file, kind, mime) to path(kind)
+        if (tree != null) runCatching { return saveInTree(c, tree, file, name, kind, mime) to "${treeName(tree)}/${kind.folder}" }
+        return saveInDownloads(c, file, name, kind, mime) to path(kind)
     }
 
-    private fun saveInDownloads(c: Context, file: File, kind: Kind, mime: String): Uri {
+    private fun saveInDownloads(c: Context, file: File, name: String, kind: Kind, mime: String): Uri {
         val r = c.contentResolver
         val v = ContentValues().apply {
-            put(Downloads.DISPLAY_NAME, file.name); put(Downloads.MIME_TYPE, mime)
+            put(Downloads.DISPLAY_NAME, name); put(Downloads.MIME_TYPE, mime)
             put(Downloads.RELATIVE_PATH, path(kind)); put(Downloads.IS_PENDING, 1)
         }
         val uri = r.insert(Downloads.EXTERNAL_CONTENT_URI, v) ?: throw GrabError(R.string.err_storage)
@@ -51,7 +52,7 @@ object Store {
         return uri
     }
 
-    private fun saveInTree(c: Context, tree: Uri, file: File, kind: Kind, mime: String): Uri {
+    private fun saveInTree(c: Context, tree: Uri, file: File, name: String, kind: Kind, mime: String): Uri {
         val r = c.contentResolver
         val rootId = DocumentsContract.getTreeDocumentId(tree)
         val folder = r.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, rootId),
@@ -61,9 +62,9 @@ object Store {
                 if (q.getString(1) == kind.folder && q.getString(2) == Document.MIME_TYPE_DIR) found = DocumentsContract.buildDocumentUriUsingTree(tree, q.getString(0))
             found
         } ?: DocumentsContract.createDocument(r, DocumentsContract.buildDocumentUriUsingTree(tree, rootId), Document.MIME_TYPE_DIR, kind.folder)!!
-        val uri = DocumentsContract.createDocument(r, folder, mime, file.name)!!
+        val uri = DocumentsContract.createDocument(r, folder, mime, name)!!
         try { copy(c, file, uri) } catch (e: Exception) { runCatching { DocumentsContract.deleteDocument(r, uri) }; throw e }
-        remember(c, history(c) + JSONObject().put("uri", uri.toString()).put("name", file.name).put("mime", mime)
+        remember(c, history(c) + JSONObject().put("uri", uri.toString()).put("name", name).put("mime", mime)
             .put("size", file.length()).put("time", System.currentTimeMillis() / 1000).put("kind", kind.name))
         return uri
     }
@@ -91,7 +92,9 @@ object Store {
         val chosen = history(c).filter { it.optString("kind") == kind.name }
             .map { Saved(Uri.parse(it.getString("uri")), it.getString("name"), it.getString("mime"), it.getLong("size"), it.getLong("time")) }
             .filter { exists(c, it.uri) }
-        return (standard + chosen).filter { !it.name.endsWith(".srt") }.sortedByDescending { it.seconds }
+        val known = Log.byUri(c)
+        val here = (standard + chosen).filter { !it.name.endsWith(".srt") }.map { s -> known[s.uri.toString()]?.let { s.copy(site = it.site, link = it.url) } ?: s }
+        return (here + Log.restored(c, kind)).sortedByDescending { it.seconds }
     }
 
     private fun exists(c: Context, uri: Uri) = runCatching {
@@ -99,6 +102,8 @@ object Store {
     }.getOrDefault(false)
 
     fun delete(c: Context, s: Saved) {
+        if (!s.here) { Log.remove(c, s); return }
+        Log.gone(c, s.uri)
         runCatching {
             if (DocumentsContract.isDocumentUri(c, s.uri)) {
                 DocumentsContract.deleteDocument(c.contentResolver, s.uri)

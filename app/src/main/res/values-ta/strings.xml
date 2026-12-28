@@ -140,6 +140,36 @@
     <string name="vault_out">பூட்டிய கோப்புறையிலிருந்து எடு</string>
     <string name="vault_wait">அதிக முயற்சிகள். %1$d விநாடி காத்திருங்கள்.</string>
     <string name="err_video">தளம் இந்த வீடியோவைத் தரவில்லை. மீண்டும் முயலவும், அல்லது வைஃபை, மொபைல் டேட்டாவை மாற்றவும்.</string>
+    <string name="pause">இடைநிறுத்து</string>
+    <string name="resume">தொடர்</string>
+    <string name="paused">இடைநிறுத்தப்பட்டது</string>
+    <string name="parallel">ஒரே நேரப் பதிவிறக்கங்கள்</string>
+    <string name="parallel_note">4 அல்லது 5 எனில் ஒவ்வொரு கோப்பும் மெதுவாகலாம்; சில தளங்கள் சிறிது நேரம் தடுக்கலாம்.</string>
+    <string name="battery">குறைந்த பேட்டரியில் இடைநிறுத்து</string>
+    <string name="err_battery">பேட்டரி குறைவு. சார்ஜ் செய்ததும் பதிவிறக்கம் தொடரும்.</string>
+    <string name="widget">முகப்புத் திரை விட்ஜெட்</string>
+    <string name="storage">சேமிப்பிடம்</string>
+    <string name="free">%1$s காலி</string>
+    <string name="old_files">30 நாட்களுக்கு முந்தையவை</string>
+    <string name="same_files">நகல் கோப்புகள்</string>
+    <string name="checking">சரிபார்க்கிறது…</string>
+    <string name="delete_n">நீக்கு (%1$d)</string>
+    <string name="delete_many">தேர்ந்த %1$d கோப்புகளை நீக்கவா? மீட்க முடியாது.</string>
+    <string name="backup">காப்புப்பிரதி</string>
+    <string name="restore">மீட்டெடு</string>
+    <string name="backup_note">அமைப்புகள், பதிவிறக்க மற்றும் தேடல் வரலாறு. வீடியோக்களும் பூட்டிய கோப்புகளும் இல்லை.</string>
+    <string name="backup_done">காப்புப்பிரதி சேமிக்கப்பட்டது</string>
+    <string name="restore_done">மீட்டெடுக்கப்பட்டது</string>
+    <string name="err_backup">இது TapGrab காப்புப்பிரதி அல்ல.</string>
+    <string name="stats">பதிவிறக்க அறிக்கை</string>
+    <string name="files">கோப்புகள்</string>
+    <string name="data_used">பயன்படுத்திய டேட்டா</string>
+    <string name="by_site">தளம் வாரியாக</string>
+    <string name="all">அனைத்தும்</string>
+    <string name="other">மற்றவை</string>
+    <string name="again">மீண்டும் பதிவிறக்கு</string>
+    <string name="fingerprint">கைரேகையால் திற</string>
+    <string name="finger_changed">இந்த ஃபோனின் கைரேகைகள் மாறியுள்ளன. கடவுச்சொல்லை உள்ளிடுக.</string>
     <string-array name="guide_steps">
         <item>இணைப்பை நகலெடுத்து, TapGrab திறந்து வட்டத்தைத் தட்டவும். அல்லது எந்த ஆப்பிலும் பகிர் தட்டி TapGrab தேர்வுசெய்யவும்.</item>
         <item>வீடியோவிற்கு வீடியோ, ஆடியோ அல்லது சிறுபடம் தேர்ந்து, தரம் அல்லது வடிவத்தைத் தட்டவும்.</item>

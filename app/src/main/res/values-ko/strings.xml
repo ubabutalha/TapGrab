@@ -140,6 +140,36 @@
     <string name="vault_out">잠긴 폴더에서 꺼내기</string>
     <string name="vault_wait">시도가 너무 많습니다. %1$d초 기다리세요.</string>
     <string name="err_video">사이트가 이 동영상을 제공하지 않았습니다. 다시 시도하거나 Wi-Fi와 모바일 데이터를 바꿔 보세요.</string>
+    <string name="pause">일시정지</string>
+    <string name="resume">계속</string>
+    <string name="paused">일시정지됨</string>
+    <string name="parallel">동시 다운로드 수</string>
+    <string name="parallel_note">4나 5로 하면 파일마다 느려질 수 있고 일부 사이트가 잠시 막을 수 있습니다.</string>
+    <string name="battery">배터리 부족 시 일시정지</string>
+    <string name="err_battery">배터리가 부족합니다. 충전하면 다운로드가 계속됩니다.</string>
+    <string name="widget">홈 화면 위젯</string>
+    <string name="storage">저장공간</string>
+    <string name="free">%1$s 사용 가능</string>
+    <string name="old_files">30일 지난 파일</string>
+    <string name="same_files">중복 파일</string>
+    <string name="checking">확인 중…</string>
+    <string name="delete_n">삭제 (%1$d)</string>
+    <string name="delete_many">선택한 파일 %1$d개를 삭제할까요? 되돌릴 수 없습니다.</string>
+    <string name="backup">백업</string>
+    <string name="restore">복원</string>
+    <string name="backup_note">설정, 다운로드 기록, 검색 기록이 포함됩니다. 동영상과 잠긴 파일은 포함되지 않습니다.</string>
+    <string name="backup_done">백업을 저장했습니다</string>
+    <string name="restore_done">복원했습니다</string>
+    <string name="err_backup">TapGrab 백업이 아닙니다.</string>
+    <string name="stats">다운로드 기록 요약</string>
+    <string name="files">파일</string>
+    <string name="data_used">사용한 데이터</string>
+    <string name="by_site">사이트별</string>
+    <string name="all">전체</string>
+    <string name="other">기타</string>
+    <string name="again">다시 다운로드</string>
+    <string name="fingerprint">지문으로 잠금 해제</string>
+    <string name="finger_changed">휴대전화의 지문이 바뀌었습니다. 비밀번호를 입력하세요.</string>
     <string-array name="guide_steps">
         <item>링크를 복사하고 TapGrab을 열어 원을 누르세요. 또는 다른 앱에서 공유를 누르고 TapGrab을 선택하세요.</item>
         <item>동영상이면 동영상, 오디오, 썸네일 중에서 고른 뒤 품질이나 형식을 누르세요.</item>

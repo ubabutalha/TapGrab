@@ -140,6 +140,36 @@
     <string name="vault_out">లాక్ ఫోల్డర్ నుండి తీయి</string>
     <string name="vault_wait">చాలా ప్రయత్నాలు. %1$d సెకన్లు ఆగండి.</string>
     <string name="err_video">సైట్ ఈ వీడియో ఇవ్వలేదు. మళ్లీ ప్రయత్నించండి, లేదా వై-ఫై, మొబైల్ డేటా మార్చండి.</string>
+    <string name="pause">పాజ్</string>
+    <string name="resume">కొనసాగించు</string>
+    <string name="paused">పాజ్ అయింది</string>
+    <string name="parallel">ఒకేసారి డౌన్‌లోడ్‌లు</string>
+    <string name="parallel_note">4 లేదా 5 పెడితే ప్రతి ఫైల్ నెమ్మదించవచ్చు, కొన్ని సైట్‌లు కాసేపు ఆపవచ్చు.</string>
+    <string name="battery">తక్కువ బ్యాటరీలో పాజ్</string>
+    <string name="err_battery">బ్యాటరీ తక్కువగా ఉంది. ఛార్జ్ చేస్తే డౌన్‌లోడ్ కొనసాగుతుంది.</string>
+    <string name="widget">హోమ్ స్క్రీన్ విడ్జెట్</string>
+    <string name="storage">స్టోరేజ్</string>
+    <string name="free">%1$s ఖాళీ</string>
+    <string name="old_files">30 రోజుల కంటే పాతవి</string>
+    <string name="same_files">నకిలీ ఫైళ్లు</string>
+    <string name="checking">పరిశీలిస్తోంది…</string>
+    <string name="delete_n">తొలగించు (%1$d)</string>
+    <string name="delete_many">ఎంచుకున్న %1$d ఫైళ్లు తొలగించాలా? తిరిగి తేలేరు.</string>
+    <string name="backup">బ్యాకప్</string>
+    <string name="restore">పునరుద్ధరించు</string>
+    <string name="backup_note">సెట్టింగ్‌లు, డౌన్‌లోడ్, శోధన చరిత్ర. వీడియోలు, లాక్ చేసిన ఫైళ్లు ఉండవు.</string>
+    <string name="backup_done">బ్యాకప్ సేవ్ అయింది</string>
+    <string name="restore_done">పునరుద్ధరించబడింది</string>
+    <string name="err_backup">ఇది TapGrab బ్యాకప్ కాదు.</string>
+    <string name="stats">డౌన్‌లోడ్ నివేదిక</string>
+    <string name="files">ఫైళ్లు</string>
+    <string name="data_used">వాడిన డేటా</string>
+    <string name="by_site">సైట్ వారీగా</string>
+    <string name="all">అన్నీ</string>
+    <string name="other">ఇతర</string>
+    <string name="again">మళ్లీ డౌన్‌లోడ్</string>
+    <string name="fingerprint">వేలిముద్రతో తెరువు</string>
+    <string name="finger_changed">ఫోన్‌లోని వేలిముద్రలు మారాయి. పాస్‌వర్డ్ నమోదు చేయండి.</string>
     <string-array name="guide_steps">
         <item>లింక్ కాపీ చేసి, TapGrab తెరిచి వృత్తాన్ని నొక్కండి. లేదా ఏ యాప్‌లోనైనా షేర్ నొక్కి TapGrab ఎంచుకోండి.</item>
         <item>వీడియో అయితే వీడియో, ఆడియో లేదా థంబ్‌నెయిల్ ఎంచుకుని, నాణ్యత లేదా ఫార్మాట్ నొక్కండి.</item>

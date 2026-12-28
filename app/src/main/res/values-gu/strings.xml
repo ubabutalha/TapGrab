@@ -140,6 +140,36 @@
     <string name="vault_out">લૉક ફોલ્ડરમાંથી કાઢો</string>
     <string name="vault_wait">ઘણા પ્રયાસ થયા. %1$d સેકન્ડ રાહ જુઓ.</string>
     <string name="err_video">સાઇટે આ વીડિયો આપ્યો નહીં. ફરી પ્રયાસ કરો, અથવા વાઇ-ફાઇ અને મોબાઇલ ડેટા બદલો.</string>
+    <string name="pause">થોભાવો</string>
+    <string name="resume">ચાલુ રાખો</string>
+    <string name="paused">થોભેલું</string>
+    <string name="parallel">એકસાથે ડાઉનલોડ</string>
+    <string name="parallel_note">4 કે 5 રાખવાથી દરેક ફાઇલ ધીમી થઈ શકે અને કેટલીક સાઇટ થોડી વાર રોકી શકે.</string>
+    <string name="battery">ઓછી બૅટરીએ થોભાવો</string>
+    <string name="err_battery">બૅટરી ઓછી છે. ચાર્જ કરશો ત્યારે ડાઉનલોડ ચાલુ રહેશે.</string>
+    <string name="widget">હોમ સ્ક્રીન વિજેટ</string>
+    <string name="storage">સ્ટોરેજ</string>
+    <string name="free">%1$s ખાલી</string>
+    <string name="old_files">30 દિવસથી જૂની</string>
+    <string name="same_files">ડુપ્લિકેટ ફાઇલો</string>
+    <string name="checking">તપાસ થઈ રહી છે…</string>
+    <string name="delete_n">કાઢી નાખો (%1$d)</string>
+    <string name="delete_many">પસંદ કરેલી %1$d ફાઇલો કાઢી નાખવી? આ પાછું નહીં આવે.</string>
+    <string name="backup">બૅકઅપ</string>
+    <string name="restore">રીસ્ટોર</string>
+    <string name="backup_note">સેટિંગ, ડાઉનલોડ અને શોધ ઇતિહાસ. વીડિયો અને લૉક ફાઇલો સામેલ નથી.</string>
+    <string name="backup_done">બૅકઅપ સેવ થયું</string>
+    <string name="restore_done">રીસ્ટોર થયું</string>
+    <string name="err_backup">આ TapGrab નું બૅકઅપ નથી.</string>
+    <string name="stats">ડાઉનલોડ અહેવાલ</string>
+    <string name="files">ફાઇલો</string>
+    <string name="data_used">વપરાયેલો ડેટા</string>
+    <string name="by_site">સાઇટ પ્રમાણે</string>
+    <string name="all">બધું</string>
+    <string name="other">અન્ય</string>
+    <string name="again">ફરી ડાઉનલોડ</string>
+    <string name="fingerprint">ફિંગરપ્રિન્ટથી ખોલો</string>
+    <string name="finger_changed">ફોનની ફિંગરપ્રિન્ટ બદલાઈ છે. પાસવર્ડ લખો.</string>
     <string-array name="guide_steps">
         <item>લિંક કૉપિ કરો, TapGrab ખોલો અને વર્તુળ પર ટૅપ કરો. અથવા કોઈ પણ ઍપમાં શેર દબાવી TapGrab પસંદ કરો.</item>
         <item>વીડિયો માટે વીડિયો, ઑડિયો કે થંબનેલ પસંદ કરો, પછી ગુણવત્તા કે ફૉર્મેટ પર ટૅપ કરો.</item>

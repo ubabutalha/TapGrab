@@ -140,6 +140,36 @@
     <string name="vault_out">ロックフォルダから出す</string>
     <string name="vault_wait">試行回数が多すぎます。%1$d 秒お待ちください。</string>
     <string name="err_video">サイトが動画を提供しませんでした。もう一度試すか、Wi-Fi とモバイルデータを切り替えてください。</string>
+    <string name="pause">一時停止</string>
+    <string name="resume">再開</string>
+    <string name="paused">一時停止中</string>
+    <string name="parallel">同時ダウンロード数</string>
+    <string name="parallel_note">4 や 5 にすると各ファイルが遅くなり、一部のサイトが一時的に拒否することがあります。</string>
+    <string name="battery">電池残量が少ないとき停止</string>
+    <string name="err_battery">電池残量が少なくなっています。充電すると再開します。</string>
+    <string name="widget">ホーム画面ウィジェット</string>
+    <string name="storage">ストレージ</string>
+    <string name="free">空き %1$s</string>
+    <string name="old_files">30日より前</string>
+    <string name="same_files">重複ファイル</string>
+    <string name="checking">確認中…</string>
+    <string name="delete_n">削除 (%1$d)</string>
+    <string name="delete_many">選んだ %1$d 件のファイルを削除しますか？元に戻せません。</string>
+    <string name="backup">バックアップ</string>
+    <string name="restore">復元</string>
+    <string name="backup_note">設定、ダウンロード履歴、検索履歴を含みます。動画とロックしたファイルは含みません。</string>
+    <string name="backup_done">バックアップを保存しました</string>
+    <string name="restore_done">復元しました</string>
+    <string name="err_backup">TapGrab のバックアップではありません。</string>
+    <string name="stats">ダウンロードの記録</string>
+    <string name="files">ファイル</string>
+    <string name="data_used">データ使用量</string>
+    <string name="by_site">サイト別</string>
+    <string name="all">すべて</string>
+    <string name="other">その他</string>
+    <string name="again">もう一度ダウンロード</string>
+    <string name="fingerprint">指紋でロック解除</string>
+    <string name="finger_changed">端末の指紋が変更されました。パスワードを入力してください。</string>
     <string-array name="guide_steps">
         <item>リンクをコピーし、TapGrab を開いて丸いボタンをタップ。または他のアプリの共有から TapGrab を選びます。</item>
         <item>動画の場合は動画、音声、サムネイルを選び、画質や形式をタップします。</item>

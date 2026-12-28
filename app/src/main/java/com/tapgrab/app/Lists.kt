@@ -42,7 +42,7 @@ class QueueActivity : Activity() {
     fun draw(jobs: List<Job>) {
         list.removeAllViews()
         if (jobs.isEmpty()) list.addView(label(getString(R.string.empty), 16f, R.color.muted).apply { gravity = Gravity.CENTER }, size(MATCH_PARENT, dp(200)))
-        for (j in jobs.sortedBy { listOf(Job.Step.RUNNING, Job.Step.WAITING, Job.Step.FAILED, Job.Step.DONE).indexOf(it.step) }) {
+        for (j in jobs.sortedBy { listOf(Job.Step.RUNNING, Job.Step.PAUSED, Job.Step.WAITING, Job.Step.FAILED, Job.Step.DONE).indexOf(it.step) }) {
             val card = row().apply { background = box(R.color.raised, 20); setPadding(dp(16), dp(12), dp(4), dp(12)) }
             card.addView(icon(j.choice.kind.icon(), R.color.coral), dp(24), dp(24))
             val words = column()
@@ -50,6 +50,7 @@ class QueueActivity : Activity() {
             words.addView(label(when (j.step) {
                 Job.Step.RUNNING -> if (j.percent >= 100) getString(R.string.saving) else getString(R.string.downloading) + if (j.percent >= 0) " · ${j.percent}%" else ""
                 Job.Step.WAITING -> if (j.at > 0) getString(R.string.starts_at, clockTime(j.at)) else getString(R.string.waiting)
+                Job.Step.PAUSED -> getString(if (j.why != 0) j.why else R.string.paused) + if (j.percent > 0) " · ${j.percent}%" else ""
                 Job.Step.FAILED -> getString(j.error)
                 Job.Step.DONE -> getString(R.string.saved_to, j.place)
             }, 13f, R.color.muted).atStart())
@@ -57,9 +58,11 @@ class QueueActivity : Activity() {
                 max = 100; progress = j.percent; isIndeterminate = j.percent !in 0..99; progressTintList = ColorStateList.valueOf(getColor(R.color.coral))
             }, size(MATCH_PARENT, dp(16)))
             if (j.step == Job.Step.FAILED) words.addView(label(getString(R.string.retry), 15f, R.color.link, true).atStart().apply {
-                gravity = Gravity.CENTER_VERTICAL; background = bare(); setOnClickListener { Queue.retry(this@QueueActivity, j.id) }
+                gravity = Gravity.CENTER_VERTICAL; background = bare(); setOnClickListener { Queue.resume(this@QueueActivity, j.id) }
             }, size(WRAP_CONTENT, dp(44)))
             card.addView(words, size(0, WRAP_CONTENT, 1f).apply { marginStart = dp(14) })
+            if (j.step == Job.Step.RUNNING || (j.step == Job.Step.WAITING && j.at == 0L)) card.addView(icon(R.drawable.ic_pause).apply { background = bare(); contentDescription = getString(R.string.pause); setOnClickListener { Queue.pause(this@QueueActivity, j.id) } }, dp(48), dp(48))
+            if (j.step == Job.Step.PAUSED) card.addView(icon(R.drawable.ic_play).apply { background = bare(); contentDescription = getString(R.string.resume); setOnClickListener { Queue.resume(this@QueueActivity, j.id) } }, dp(48), dp(48))
             card.addView(icon(R.drawable.ic_close, R.color.muted).apply { background = bare(); contentDescription = getString(R.string.remove); setOnClickListener { Queue.remove(this@QueueActivity, j.id) } }, dp(48), dp(48))
             if (j.step == Job.Step.DONE) card.setOnClickListener { j.uri?.let { openFile(it, contentResolver.getType(it) ?: "*/*") } }
             list.addView(card, size(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(10) })
@@ -91,7 +94,7 @@ class PlaylistActivity : Activity() {
             override fun getView(p: Int, old: View?, parent: ViewGroup): View = row().apply {
                 val it = found.items[p]; val on = p in chosen
                 setPadding(dp(24), dp(8), dp(24), dp(8)); minimumHeight = dp(60)
-                addView(icon(R.drawable.ic_check, if (on) R.color.ink else R.color.raised).apply { background = box(if (on) R.color.coral else R.color.raised, 8); setPadding(dp(4), dp(4), dp(4), dp(4)) }, dp(28), dp(28))
+                addView(tick(on), dp(28), dp(28))
                 addView(label(it.title, 15f).atStart().apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END }, size(0, WRAP_CONTENT, 1f).apply { marginStart = dp(16); marginEnd = dp(12) })
                 if (it.seconds > 0) addView(label(Plan.clock(it.seconds), 13f, R.color.muted))
                 contentDescription = it.title; isSelected = on

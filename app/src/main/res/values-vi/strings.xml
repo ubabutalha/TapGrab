@@ -140,6 +140,36 @@
     <string name="vault_out">Đưa ra khỏi thư mục khóa</string>
     <string name="vault_wait">Thử quá nhiều lần. Hãy chờ %1$d giây.</string>
     <string name="err_video">Trang web không cung cấp video này. Thử lại hoặc đổi giữa Wi-Fi và dữ liệu di động.</string>
+    <string name="pause">Tạm dừng</string>
+    <string name="resume">Tiếp tục</string>
+    <string name="paused">Đã tạm dừng</string>
+    <string name="parallel">Số tệp tải cùng lúc</string>
+    <string name="parallel_note">Với 4 hoặc 5, mỗi tệp có thể chậm hơn và một số trang có thể tạm chặn.</string>
+    <string name="battery">Tạm dừng khi pin yếu</string>
+    <string name="err_battery">Pin yếu. Tải xuống tiếp tục khi sạc.</string>
+    <string name="widget">Tiện ích màn hình chính</string>
+    <string name="storage">Bộ nhớ</string>
+    <string name="free">Còn trống %1$s</string>
+    <string name="old_files">Cũ hơn 30 ngày</string>
+    <string name="same_files">Tệp trùng lặp</string>
+    <string name="checking">Đang kiểm tra…</string>
+    <string name="delete_n">Xóa (%1$d)</string>
+    <string name="delete_many">Xóa %1$d tệp đã chọn? Không thể hoàn tác.</string>
+    <string name="backup">Sao lưu</string>
+    <string name="restore">Khôi phục</string>
+    <string name="backup_note">Gồm cài đặt, lịch sử tải và tìm kiếm. Không gồm video và tệp đã khóa.</string>
+    <string name="backup_done">Đã lưu bản sao lưu</string>
+    <string name="restore_done">Đã khôi phục</string>
+    <string name="err_backup">Đây không phải bản sao lưu TapGrab.</string>
+    <string name="stats">Báo cáo tải xuống</string>
+    <string name="files">Tệp</string>
+    <string name="data_used">Dữ liệu đã dùng</string>
+    <string name="by_site">Theo trang</string>
+    <string name="all">Tất cả</string>
+    <string name="other">Khác</string>
+    <string name="again">Tải lại</string>
+    <string name="fingerprint">Mở khóa bằng vân tay</string>
+    <string name="finger_changed">Vân tay trên điện thoại đã thay đổi. Hãy nhập mật khẩu.</string>
     <string-array name="guide_steps">
         <item>Sao chép liên kết, mở TapGrab và chạm vào vòng tròn. Hoặc bấm Chia sẻ trong ứng dụng bất kỳ và chọn TapGrab.</item>
         <item>Với video, chọn Video, Âm thanh hoặc Ảnh thu nhỏ, rồi chạm vào chất lượng hoặc định dạng.</item>

@@ -140,6 +140,36 @@
     <string name="vault_out">Wyjmij z zablokowanego folderu</string>
     <string name="vault_wait">Za dużo prób. Poczekaj %1$d s.</string>
     <string name="err_video">Strona nie udostępniła tego filmu. Spróbuj ponownie albo przełącz Wi-Fi i dane komórkowe.</string>
+    <string name="pause">Wstrzymaj</string>
+    <string name="resume">Wznów</string>
+    <string name="paused">Wstrzymane</string>
+    <string name="parallel">Pobierania naraz</string>
+    <string name="parallel_note">Przy 4 lub 5 każdy plik może pobierać się wolniej, a niektóre strony mogą chwilowo blokować.</string>
+    <string name="battery">Wstrzymuj przy słabej baterii</string>
+    <string name="err_battery">Słaba bateria. Pobieranie ruszy po podłączeniu ładowarki.</string>
+    <string name="widget">Widżet ekranu głównego</string>
+    <string name="storage">Pamięć</string>
+    <string name="free">Wolne: %1$s</string>
+    <string name="old_files">Starsze niż 30 dni</string>
+    <string name="same_files">Duplikaty</string>
+    <string name="checking">Sprawdzanie…</string>
+    <string name="delete_n">Usuń (%1$d)</string>
+    <string name="delete_many">Usunąć wybrane pliki (%1$d)? Nie można tego cofnąć.</string>
+    <string name="backup">Kopia zapasowa</string>
+    <string name="restore">Przywróć</string>
+    <string name="backup_note">Ustawienia, historia pobierania i wyszukiwania. Bez filmów i zablokowanych plików.</string>
+    <string name="backup_done">Kopia zapisana</string>
+    <string name="restore_done">Przywrócono</string>
+    <string name="err_backup">To nie jest kopia TapGrab.</string>
+    <string name="stats">Raport pobierania</string>
+    <string name="files">Pliki</string>
+    <string name="data_used">Zużyte dane</string>
+    <string name="by_site">Według strony</string>
+    <string name="all">Wszystkie</string>
+    <string name="other">Inne</string>
+    <string name="again">Pobierz ponownie</string>
+    <string name="fingerprint">Odblokuj odciskiem palca</string>
+    <string name="finger_changed">Odciski palców w telefonie się zmieniły. Wpisz hasło.</string>
     <string-array name="guide_steps">
         <item>Skopiuj link, otwórz TapGrab i dotknij koła. Albo dotknij Udostępnij w dowolnej aplikacji i wybierz TapGrab.</item>
         <item>Dla filmu wybierz Wideo, Dźwięk lub Miniaturę, a potem jakość lub format.</item>

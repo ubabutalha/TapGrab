@@ -140,6 +140,36 @@
     <string name="vault_out">إخراج من المجلد المقفل</string>
     <string name="vault_wait">محاولات كثيرة. انتظر %1$d ثانية.</string>
     <string name="err_video">لم يقدم الموقع هذا الفيديو. أعد المحاولة أو بدّل بين الواي فاي وبيانات الجوال.</string>
+    <string name="pause">إيقاف مؤقت</string>
+    <string name="resume">استئناف</string>
+    <string name="paused">متوقف مؤقتًا</string>
+    <string name="parallel">تنزيلات في وقت واحد</string>
+    <string name="parallel_note">عند اختيار 4 أو 5 قد يبطؤ كل ملف وقد تمنع بعض المواقع التنزيل لفترة.</string>
+    <string name="battery">إيقاف عند انخفاض البطارية</string>
+    <string name="err_battery">البطارية منخفضة. يستمر التنزيل عند الشحن.</string>
+    <string name="widget">أداة الشاشة الرئيسية</string>
+    <string name="storage">التخزين</string>
+    <string name="free">%1$s متاحة</string>
+    <string name="old_files">أقدم من 30 يومًا</string>
+    <string name="same_files">ملفات مكررة</string>
+    <string name="checking">جارٍ الفحص…</string>
+    <string name="delete_n">حذف (%1$d)</string>
+    <string name="delete_many">هل تريد حذف الملفات المحددة (%1$d)؟ لا يمكن التراجع.</string>
+    <string name="backup">نسخ احتياطي</string>
+    <string name="restore">استعادة</string>
+    <string name="backup_note">الإعدادات وسجل التنزيل والبحث. لا يشمل الفيديوهات والملفات المقفلة.</string>
+    <string name="backup_done">تم حفظ النسخة</string>
+    <string name="restore_done">تمت الاستعادة</string>
+    <string name="err_backup">هذه ليست نسخة TapGrab.</string>
+    <string name="stats">تقرير التنزيل</string>
+    <string name="files">الملفات</string>
+    <string name="data_used">البيانات المستخدمة</string>
+    <string name="by_site">حسب الموقع</string>
+    <string name="all">الكل</string>
+    <string name="other">أخرى</string>
+    <string name="again">تنزيل مرة أخرى</string>
+    <string name="fingerprint">فتح ببصمة الإصبع</string>
+    <string name="finger_changed">تغيرت البصمات على هذا الهاتف. أدخل كلمة المرور.</string>
     <string-array name="guide_steps">
         <item>انسخ رابطًا وافتح TapGrab واضغط على الدائرة. أو اضغط مشاركة في أي تطبيق واختر TapGrab.</item>
         <item>للفيديو، اختر فيديو أو صوت أو صورة مصغرة، ثم اضغط على جودة أو صيغة.</item>

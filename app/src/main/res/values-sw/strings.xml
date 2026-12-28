@@ -140,6 +140,36 @@
     <string name="vault_out">Toa kwenye folda iliyofungwa</string>
     <string name="vault_wait">Umejaribu mara nyingi. Subiri sekunde %1$d.</string>
     <string name="err_video">Tovuti haikutoa video hii. Jaribu tena, au badilisha kati ya Wi-Fi na data ya simu.</string>
+    <string name="pause">Sitisha</string>
+    <string name="resume">Endelea</string>
+    <string name="paused">Imesitishwa</string>
+    <string name="parallel">Vipakuliwa kwa wakati mmoja</string>
+    <string name="parallel_note">Ukichagua 4 au 5, kila faili inaweza kuwa polepole na tovuti nyingine zinaweza kuzuia kwa muda.</string>
+    <string name="battery">Sitisha betri ikiwa chini</string>
+    <string name="err_battery">Betri iko chini. Upakuaji utaendelea ukichaji.</string>
+    <string name="widget">Wijeti ya skrini ya kwanza</string>
+    <string name="storage">Hifadhi</string>
+    <string name="free">%1$s wazi</string>
+    <string name="old_files">Za zaidi ya siku 30</string>
+    <string name="same_files">Faili zinazojirudia</string>
+    <string name="checking">Inakagua…</string>
+    <string name="delete_n">Futa (%1$d)</string>
+    <string name="delete_many">Ufute faili %1$d ulizochagua? Haiwezi kutenduliwa.</string>
+    <string name="backup">Hifadhi nakala</string>
+    <string name="restore">Rejesha</string>
+    <string name="backup_note">Mipangilio, historia ya upakuaji na utafutaji. Video na faili zilizofungwa hazimo.</string>
+    <string name="backup_done">Nakala imehifadhiwa</string>
+    <string name="restore_done">Imerejeshwa</string>
+    <string name="err_backup">Hii si nakala ya TapGrab.</string>
+    <string name="stats">Ripoti ya upakuaji</string>
+    <string name="files">Faili</string>
+    <string name="data_used">Data iliyotumika</string>
+    <string name="by_site">Kwa tovuti</string>
+    <string name="all">Zote</string>
+    <string name="other">Nyingine</string>
+    <string name="again">Pakua tena</string>
+    <string name="fingerprint">Fungua kwa alama ya kidole</string>
+    <string name="finger_changed">Alama za vidole kwenye simu hii zimebadilika. Weka nenosiri lako.</string>
     <string-array name="guide_steps">
         <item>Nakili kiungo, fungua TapGrab na uguse duara. Au gusa Shiriki kwenye programu yoyote na uchague TapGrab.</item>
         <item>Kwa video, chagua Video, Sauti au Picha ndogo, kisha uguse ubora au muundo.</item>

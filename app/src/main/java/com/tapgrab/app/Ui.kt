@@ -71,6 +71,9 @@ fun Activity.backButton() = icon(R.drawable.ic_back).apply {
     setOnClickListener { finish() }
 }
 
+/** A tick box for lists. */
+fun Context.tick(on: Boolean) = icon(R.drawable.ic_check, if (on) R.color.ink else R.color.raised).apply { background = box(if (on) R.color.coral else R.color.raised, 8); setPadding(dp(4), dp(4), dp(4), dp(4)) }
+
 /** Every inner page starts with a back arrow and its title. */
 fun Activity.titleBar(title: String, extra: View? = null) = row().apply {
     setPadding(dp(8), dp(12), dp(16), dp(12))

@@ -98,9 +98,14 @@ class AppTest {
     }
 
     @Test fun notificationShowsPercent() {
-        val s = Robolectric.buildService(DownloadService::class.java).create().get()
-        assertEquals("42% · Downloading", s.working("Title", 42).extras.getCharSequence("android.text").toString())
+        fun text() = Robolectric.buildService(DownloadService::class.java).create().get().state().extras.getCharSequence("android.text").toString()
+        Queue.jobs.value = listOf(job(1, "A", Job.Step.RUNNING, 42)); assertEquals("42% · Downloading", text())
+        Queue.jobs.value = listOf(job(1, "A", Job.Step.RUNNING, 40), job(2, "B", Job.Step.RUNNING, 60), job(3, "C", Job.Step.WAITING)); assertEquals("50% · Downloading · 1 waiting", text())
+        Queue.jobs.value = listOf(job(1, "A", Job.Step.PAUSED, 40).copy(why = R.string.err_battery)); assertEquals(app.getString(R.string.err_battery), text())
+        assertEquals(-1, DownloadService.average(listOf(job(1, "A", Job.Step.RUNNING, -1))))
+        Queue.jobs.value = emptyList()
     }
+
 
     @Test fun subtitlesAndPlaylists() {
         val m = Plan.read("u", video(1920 to 1080))
@@ -137,30 +142,126 @@ class AppTest {
     @Test fun queueSurvivesRestart() {
         val j = Job(7, Media("https://a/1", "T", images = listOf(listOf(Pic("https://a/1.jpg"), Pic("https://a/2.jpg"))), referer = "https://a"),
             Choice(Kind.IMAGE, 1, 2, "png", 3, true, 1, 720, 5, 9, "en"), at = 99)
-        val back = Queue.read(JSONObject(Queue.write(j).toString()))
+        fun again(x: Job) = Queue.read(JSONObject(Queue.write(x).toString()))
+        val back = again(j)
         assertEquals(j.choice, back.choice); assertEquals(j.media.images, back.media.images); assertEquals(99L, back.at); assertEquals("https://a", back.media.referer)
+        // A pause by the person stays; a pause by the app goes on by itself.
+        val mine = again(j.copy(step = Job.Step.PAUSED, percent = 33)); assertEquals(Job.Step.PAUSED, mine.step); assertFalse(mine.ready(100)); assertEquals(33, mine.percent)
+        assertTrue(again(j.copy(step = Job.Step.PAUSED, why = R.string.err_battery)).ready(100))
+        assertEquals(Job.Step.WAITING, again(j.copy(step = Job.Step.RUNNING)).step); assertEquals(Job.Step.FAILED, again(j.copy(step = Job.Step.FAILED, error = R.string.err_video)).step)
+        // Written by version 1.2.
+        assertEquals(Job.Step.WAITING, Queue.read(Queue.write(j).put("failed", 0)).step); assertEquals(Job.Step.FAILED, Queue.read(Queue.write(j).put("failed", 2131)).step)
         Queue.jobs.value = emptyList()
         Queue.add(app, j.media, j.choice, at = System.currentTimeMillis() + 3_600_000)
-        assertNull(Queue.due()); assertNotNull(Queue.due(System.currentTimeMillis() + 3_700_000))
+        assertTrue(Queue.ready().isEmpty()); assertEquals(1, Queue.ready(System.currentTimeMillis() + 3_700_000).size)
         assertNotNull(shadowOf(app.getSystemService(android.app.AlarmManager::class.java)).nextScheduledAlarm)
+        val id = Queue.jobs.value[0].id; Queue.folder(app, id).mkdirs(); Queue.folder(app, 5).mkdirs()
         Queue.jobs.value = emptyList(); Queue.load(app); assertEquals(1, Queue.jobs.value.size)
-        Queue.remove(app, Queue.jobs.value[0].id); Queue.load(app); assertTrue(Queue.jobs.value.isEmpty())
+        assertTrue(Queue.folder(app, id).exists()); assertFalse("left-over pieces are cleared", Queue.folder(app, 5).exists())
+        Queue.remove(app, id); Queue.load(app); assertTrue(Queue.jobs.value.isEmpty()); assertFalse(Queue.folder(app, id).exists())
+    }
+
+    @Test fun battery() {
+        assertTrue(Guard.batteryLow(15, 14, false)); assertFalse(Guard.batteryLow(15, 15, false)); assertFalse(Guard.batteryLow(15, 5, true)); assertFalse(Guard.batteryLow(0, 1, false)); assertFalse(Guard.batteryLow(15, -1, false))
+        assertEquals(15, Prefs.battery(app)); assertEquals(1, Prefs.parallel(app)); Prefs.of(app).edit().putInt("parallel", 9).apply(); assertEquals(5, Prefs.parallel(app))
+    }
+
+    @Test fun fileNames() {
+        assertEquals("Tea Garden Walk - TapGrab.mp4", Plan.finalName("Tea Garden Walk~~0-abc.mp4")); assertEquals("চা বাগান - TapGrab.mp3", Plan.finalName("চা বাগান~~0-a.b.mp3"))
+        assertEquals("A - TapGrab.srt", Plan.finalName("A~~0-x.en.srt")); assertEquals("a ~~ b - TapGrab.mp4", Plan.finalName("a ~~ b~~2-x.mp4")); assertEquals("File - TapGrab.jpg", Plan.finalName("~~1.jpg"))
+        assertTrue(Plan.isFinished("A.f5.live~~0-x.mp4")); for (n in listOf("A~~0-x.f137.mp4", "A~~0-x.mp4.part", "A~~0-x.f140.m4a.part-Frag3", "A~~0-x.temp.mp4", "A~~0-x.mp4.ytdl")) assertFalse(n, Plan.isFinished(n))
+    }
+
+    @Test fun siteNames() {
+        for ((u, n) in mapOf("https://youtu.be/1" to "YouTube", "https://m.facebook.com/x" to "Facebook", "https://x.com/a" to "X", "https://www.netflix.com/a" to "netflix.com", "https://pin.it/1" to "Pinterest", "https://in.pinterest.co.uk/1" to "Pinterest", "https://www.example.org:8080/a" to "example.org", "data:image/png" to ""))
+            assertEquals(u, n, Sites.name(u))
+    }
+
+    @Test fun reportAndBackup() {
+        Log.close()
+        val now = 1_798_400_000L // 28 December 2026
+        Log.add(app, Media("https://youtu.be/1", "One"), "One - TapGrab.mp4", Uri.parse("content://x/1"), Kind.VIDEO, 100, now)
+        Log.add(app, Media("https://youtu.be/2", "Two"), "Two - TapGrab.mp3", Uri.parse("content://x/2"), Kind.MUSIC, 50, now)
+        Log.add(app, Media("data:image/png;base64,AAAA", "Pic", referer = "https://www.google.com/search"), "Pic - TapGrab.png", Uri.parse("content://x/3"), Kind.IMAGE, 5, now - 40 * 86_400)
+        Log.traffic(app, 1000, 202612); Log.traffic(app, 500, 202612)
+        var r = Log.report(app, 202612); assertEquals(2, r.total); assertEquals(listOf("YouTube" to 2), r.sites); assertEquals(1500L, r.bytes)
+        assertEquals(1, Log.report(app, 202611).total); assertEquals(202701, Log.shift(202612, 1)); assertEquals(202512, Log.shift(202601, -1))
+        Log.gone(app, Uri.parse("content://x/1")); assertEquals("deleting a file keeps the count", 2, Log.report(app, 202612).total); assertTrue(Log.restored(app, Kind.VIDEO).isEmpty())
+
+        SearchHistory.clear(app); SearchHistory.add(app, "rose", Mode.IMAGES); Prefs.put(app, "theme", "light"); Prefs.of(app).edit().putInt("battery", 25).putInt("parallel", 3).apply()
+        app.getSharedPreferences("vault", 0).edit().putString("wrapped", "SECRET").commit()
+        val text = Backup.write(app); assertFalse("SECRET" in text)
+        // A new phone.
+        Log.close(); app.deleteDatabase("log.db"); Prefs.of(app).edit().clear().commit()
+        for (bad in listOf("", "hello", "{}", "[1]", """{"app":"TapGrab","format":1}""")) { assertThrows(GrabError::class.java) { Backup.read(app, bad) }; assertEquals("dark", Prefs.theme(app)) }
+        repeat(2) { Backup.read(app, text) }
+        assertEquals("light", Prefs.theme(app)); assertEquals(25, Prefs.battery(app)); assertEquals(3, Prefs.parallel(app)); assertEquals(listOf("rose"), SearchHistory.all(app).map { it.text })
+        r = Log.report(app, 202612); assertEquals("restoring twice adds nothing twice", 2, r.total); assertEquals(1500L, r.bytes)
+        val old = Log.restored(app, Kind.MUSIC).single(); assertEquals("https://youtu.be/2", old.link); assertFalse(old.here)
+        Store.delete(app, old); assertTrue(Log.restored(app, Kind.MUSIC).isEmpty())
+        Backup.read(app, text.replace("\"light\"", "\"evil\"")); assertEquals("light", Prefs.theme(app))
+        Prefs.put(app, "theme", "dark"); Log.close()
+    }
+
+    @Test fun findingCopies() {
+        fun s(id: Int, size: Long, t: Long) = Saved(Uri.parse("content://x/$id"), "$id", "video/mp4", size, t) to Kind.VIDEO
+        val data = mapOf("1" to "aaaa", "2" to "aaaa", "3" to "bbbb", "4" to "cc", "5" to "dddd")
+        val all = listOf(s(1, 4, 20), s(2, 4, 10), s(3, 4, 5), s(4, 2, 1), s(5, 4, 1), s(6, 4, 1), s(7, 4, 1))
+        val g = CleanActivity.copies(all) { data[it.name]?.byteInputStream() }
+        assertEquals("oldest first, unreadable files never match", listOf(listOf("2", "1")), g.map { l -> l.map { it.first.name } })
+        assertEquals(listOf("a"), CleanActivity.old(listOf(Saved(Uri.EMPTY, "a", "", 1, 0) to Kind.VIDEO, Saved(Uri.EMPTY, "b", "", 1, 99 * 86_400) to Kind.VIDEO), 100L * 86_400).map { it.first.name })
+    }
+
+
+    @Test fun sealedFiles() {
+        val key = VaultCrypto.random(32); val f = File(app.cacheDir, "s.tgv"); val p = VaultCrypto.PIECE
+        for (n in listOf(1, 1000, p - 1, p, p + 1, 2 * p, 2 * p + 77)) {
+            val plain = VaultCrypto.random(n); assertEquals(n.toLong(), VaultCrypto.seal(key, "নাম.mp4", plain.inputStream(), f))
+            VaultCrypto.Reader(f, key).use { r ->
+                assertEquals("নাম.mp4", r.name); assertEquals(n.toLong(), r.size)
+                val out = java.io.ByteArrayOutputStream(); r.each { b, k -> out.write(b, 0, k) }; assertArrayEquals(plain, out.toByteArray())
+                val b = ByteArray(10); val at = n / 2; val got = r.read(at.toLong(), b, 0, 10); assertArrayEquals(plain.copyOfRange(at, at + got), b.copyOf(got)); assertEquals(-1, r.read(n.toLong(), b, 0, 1))
+            }
+        }
+        fun refused(bytes: ByteArray, k: ByteArray = key) { f.writeBytes(bytes); assertTrue(runCatching { VaultCrypto.Reader(f, k).use { r -> r.each { _, _ -> } } }.isFailure) }
+        val good = f.readBytes(); val seal = VaultCrypto.TAG; val head = (good.size - (2 * p + 77) - 3 * seal)
+        assertFalse(String(good, Charsets.ISO_8859_1).contains("mp4"))
+        refused(good, VaultCrypto.random(32)); refused(good.copyOf().also { it[good.size - 1]++ }); refused(good.copyOf().also { it[head + 5]++ }); refused(good.copyOf().also { it[25]++ })
+        refused(good.copyOf(head + 2 * (p + seal))) // the end cut off at a piece border
+        refused(good.copyOfRange(0, head) + good.copyOfRange(head + p + seal, head + 2 * (p + seal)) + good.copyOfRange(head, head + p + seal) + good.copyOfRange(head + 2 * (p + seal), good.size)) // pieces swapped
     }
 
     @Test fun lockedFolder() {
-        assertFalse(Vault.isSet(app)); Vault.setPassword(app, "১২৩৪ab"); assertTrue(Vault.isSet(app))
-        assertTrue(Vault.check(app, "১২৩৪ab")); assertFalse(Vault.check(app, "1234ab"))
-        val stored = app.getSharedPreferences("vault", 0).all.values.joinToString(); assertFalse("১২৩৪ab" in stored)
-        repeat(4) { assertFalse(Vault.check(app, "x")) }
-        assertTrue(Vault.wait(app) in 25..30); assertTrue(Vault.wait(app, 0) > 0); assertEquals(0, Vault.wait(app, System.currentTimeMillis() + 31_000))
-        assertTrue(Vault.check(app, "১২৩৪ab")); assertEquals(0, Vault.wait(app))
-        // Moving in copies fully before the original goes.
+        app.getSharedPreferences("vault", 0).edit().clear().commit(); Vault.lock()
+        assertFalse(Vault.isSet(app)); Vault.setPassword(app, "১২৩৪ab"); Vault.lock(); assertTrue(Vault.isSet(app)); assertFalse(Vault.isOpen)
+        assertFalse(Vault.open(app, "1234ab")); assertFalse(Vault.isOpen); assertTrue(Vault.open(app, "১২৩৪ab"))
+        assertFalse("১২৩৪ab" in app.getSharedPreferences("vault", 0).all.values.joinToString())
+        repeat(5) { assertFalse(Vault.open(app, "x")) }
+        assertTrue(Vault.wait(app) in 20..30); assertTrue(Vault.wait(app, 0) > 0); assertEquals(0, Vault.wait(app, System.currentTimeMillis() + 31_000))
+        assertTrue(Vault.open(app, "১২৩৪ab")); assertEquals(0, Vault.wait(app))
         val src = File(app.cacheDir, "a.jpg").apply { writeText("hello") }; val uri = Uri.fromFile(src)
         Vault.moveIn(app, Saved(uri, "a.jpg", "image/jpeg", 5, 0), Kind.IMAGE)
-        assertEquals("hello", Vault.list(app).single().first.readText())
+        val i = Vault.list(app).single(); assertEquals("a.jpg" to 5L, i.name to i.size); assertFalse("hello" in i.file.readText(Charsets.ISO_8859_1))
         assertThrows(GrabError::class.java) { Vault.moveIn(app, Saved(uri, "b.jpg", "image/jpeg", 999, 0), Kind.IMAGE) }
-        assertEquals(1, Vault.list(app).size)
+        assertEquals(1, Vault.list(app).size); assertEquals("nothing half-made stays", 1, i.file.parentFile!!.list()!!.size)
+        Vault.lock(); assertThrows(GrabError::class.java) { Vault.reader(i.file) }
     }
+
+    @Test fun lockedFolderFromVersion12() {
+        val p = app.getSharedPreferences("vault", 0); Vault.lock()
+        val salt = ByteArray(16) { it.toByte() }
+        val hash = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(javax.crypto.spec.PBEKeySpec("old pass".toCharArray(), salt, 120_000, 256)).encoded
+        fun t(b: ByteArray) = android.util.Base64.encodeToString(b, android.util.Base64.NO_WRAP)
+        p.edit().clear().putString("salt", t(salt)).putString("hash", t(hash)).commit()
+        File(app.filesDir, "vault").deleteRecursively(); val dir = File(app.filesDir, "vault/Video").apply { mkdirs() }
+        File(dir, "mine.mp4").writeText("private"); File(dir, "x.new").writeText("half")
+        assertFalse(Vault.open(app, "wrong")); assertTrue(p.contains("hash")); assertTrue(Vault.open(app, "old pass")); assertFalse(p.contains("hash"))
+        Vault.tidy(app)
+        val i = Vault.list(app).single(); assertEquals("mine.mp4", i.name); assertEquals(1, dir.list()!!.size)
+        val out = java.io.ByteArrayOutputStream(); Vault.reader(i.file).use { r -> r.each { b, n -> out.write(b, 0, n) } }; assertEquals("private", out.toString())
+        Vault.lock(); assertTrue(Vault.open(app, "old pass")); Vault.lock()
+    }
+
 
     @Test fun searchHistory() {
         SearchHistory.clear(app)
@@ -202,7 +303,7 @@ class AppTest {
     @Test fun screens() {
         Prefs.of(app).edit().putBoolean("welcomed", true).putLong("checked", Long.MAX_VALUE / 2).apply()
         val m = Plan.read("u", video(3840 to 2160, 2560 to 1440, 1920 to 1080, 1280 to 720, 854 to 480, 640 to 360, 426 to 240, 256 to 144))
-        val saved = listOf(Saved(Uri.parse("content://x/1"), "River crossing at dawn, Sylhet.mp4", "video/mp4", 48_200_000, 1_798_400_000), Saved(Uri.parse("content://x/2"), "Tea garden walk.mp4", "video/mp4", 12_900_000, 1_798_310_000))
+        val saved = listOf(Saved(Uri.parse("content://x/1"), "River crossing at dawn, Sylhet - TapGrab.mp4", "video/mp4", 48_200_000, 1_798_400_000, "YouTube", "https://youtu.be/1"), Saved(Uri.parse("content://x/2"), "Tea garden walk - TapGrab.mp4", "video/mp4", 12_900_000, 1_798_310_000, "Facebook"), Saved(Uri.EMPTY, "Kite festival - TapGrab.mp4", "", 9_900_000, 1_797_310_000, "TikTok", "https://x/9", false))
         for (theme in listOf("dark", "light")) {
             Prefs.put(app, "theme", theme)
             val t = "_$theme"
@@ -212,7 +313,8 @@ class AppTest {
             a.suggest("https://www.youtube.com/watch?v=dawn-river"); shot(d, "copied$t")
             Queue.jobs.value = listOf(job(1, "River crossing at dawn, Sylhet", Job.Step.RUNNING, 42), job(2, "Tea garden walk", Job.Step.WAITING), job(3, "Rain on a tin roof", Job.Step.WAITING, at = 1_798_488_000_000, kind = Kind.MUSIC), job(4, "Kite festival", Job.Step.FAILED, error = R.string.err_video))
             shot(d, "progress$t")
-            shot(open<QueueActivity>().window.decorView, "queue$t")
+            Queue.jobs.value += job(5, "Harbour lights", Job.Step.PAUSED, 63).copy(why = R.string.err_battery); shot(open<QueueActivity>().window.decorView, "queue$t")
+            Queue.jobs.value = listOf(job(5, "Harbour lights", Job.Step.PAUSED, 63).copy(why = R.string.err_battery)); shot(d, "paused$t")
             Queue.jobs.value = emptyList(); Engine.notice.value = Notice.Failed(R.string.err_video, "https://x.y"); shot(d, "error$t"); Engine.notice.value = null
             a.choose(m); shot(sheetView(), "choose$t")
             assertTrue(tap(sheetView(), "Video", up = true)); shot(sheetView(), "video$t")
@@ -222,7 +324,14 @@ class AppTest {
             val p = open<PlaylistActivity>(); shot(p.window.decorView, "playlist$t"); p.formats(PlaylistActivity.listing!!); shot(sheetView(), "playlist_formats$t")
             shot(Robolectric.buildActivity(RingtoneActivity::class.java, android.content.Intent().setData(Uri.parse("content://x/1")).putExtra("name", "Rain on a tin roof.mp3").putExtra("seconds", 212)).setup().get().window.decorView, "ringtone$t")
             app.getSharedPreferences("vault", 0).edit().clear().commit(); shot(open<VaultActivity>().window.decorView, "vault_new$t")
-            Vault.setPassword(app, "abcd"); shot(open<VaultActivity>().window.decorView, "vault$t")
+            Vault.lock(); Vault.setPassword(app, "abcd"); app.getSharedPreferences("vault", 0).edit().putString("finger", "AAAA").commit()
+            val va = Robolectric.buildActivity(VaultActivity::class.java).create().start().get(); app.getSharedPreferences("vault", 0).edit().putString("finger", "AAAA").commit()
+            va.show(listOf(Vault.Item(File("a"), Kind.VIDEO, "Family trip - TapGrab.mp4", 48_200_000), Vault.Item(File("b"), Kind.IMAGE, "Old photo - TapGrab.jpg", 1_900_000)))
+            va.window.decorView.apply { measure(View.MeasureSpec.makeMeasureSpec(786, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1704, View.MeasureSpec.EXACTLY)); layout(0, 0, 786, 1704) }; shot(va.window.decorView, "vault$t")
+            app.getSharedPreferences("vault", 0).edit().remove("finger").commit()
+            val rep = open<ReportActivity>(); shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(400)); rep.show(202612, Log.Month(mapOf(Kind.VIDEO to 34, Kind.MUSIC to 21, Kind.IMAGE to 9), listOf("YouTube" to 31, "Facebook" to 14, "TikTok" to 9, "Instagram" to 6, "" to 4), 3_420_000_000)); shot(rep.window.decorView, "report$t")
+            val st = open<StorageActivity>(); shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(400)); st.show(mapOf(Kind.VIDEO to 5_100_000_000, Kind.MUSIC to 640_000_000, Kind.IMAGE to 210_000_000), 41_000_000_000); shot(st.window.decorView, "storage$t")
+            val cl = Robolectric.buildActivity(CleanActivity::class.java, android.content.Intent().putExtra("same", true)).setup().get(); shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(400)); cl.show(saved.map { it to Kind.VIDEO } + (saved[1] to Kind.VIDEO), setOf(1)); shot(cl.window.decorView, "clean$t")
             val se = open<SettingsActivity>(); shot(se.window.decorView, "settings$t")
             SearchHistory.clear(app); SearchHistory.add(app, "boat race news", Mode.WEB); SearchHistory.add(app, "folk songs live", Mode.VIDEOS); SearchHistory.add(app, "river sunrise", Mode.IMAGES)
             val s = open<SearchActivity>(); shot(s.window.decorView, "history$t"); s.pickFilters(); shot(sheetView(), "filters$t")

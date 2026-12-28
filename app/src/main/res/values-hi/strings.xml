@@ -140,6 +140,36 @@
     <string name="vault_out">लॉक फ़ोल्डर से निकालें</string>
     <string name="vault_wait">बहुत बार गलत हुआ। %1$d सेकंड रुकें।</string>
     <string name="err_video">साइट ने यह वीडियो नहीं दिया। फिर कोशिश करें, या वाई-फ़ाई और मोबाइल डेटा बदलें।</string>
+    <string name="pause">रोकें</string>
+    <string name="resume">जारी रखें</string>
+    <string name="paused">रुका हुआ</string>
+    <string name="parallel">एक साथ डाउनलोड</string>
+    <string name="parallel_note">4 या 5 चुनने पर हर फ़ाइल धीमी हो सकती है और कुछ साइटें कुछ देर डाउनलोड रोक सकती हैं।</string>
+    <string name="battery">कम बैटरी पर रोकें</string>
+    <string name="err_battery">बैटरी कम है। चार्ज करने पर डाउनलोड जारी होगा।</string>
+    <string name="widget">होम स्क्रीन विजेट</string>
+    <string name="storage">स्टोरेज</string>
+    <string name="free">%1$s खाली</string>
+    <string name="old_files">30 दिन से पुरानी</string>
+    <string name="same_files">डुप्लिकेट फ़ाइलें</string>
+    <string name="checking">जाँच हो रही है…</string>
+    <string name="delete_n">हटाएँ (%1$d)</string>
+    <string name="delete_many">चुनी हुई %1$d फ़ाइलें हटाएँ? इसे वापस नहीं लाया जा सकता।</string>
+    <string name="backup">बैकअप</string>
+    <string name="restore">रीस्टोर</string>
+    <string name="backup_note">सेटिंग, डाउनलोड और खोज इतिहास शामिल हैं। वीडियो और लॉक फ़ाइलें शामिल नहीं हैं।</string>
+    <string name="backup_done">बैकअप सेव हुआ</string>
+    <string name="restore_done">रीस्टोर हो गया</string>
+    <string name="err_backup">यह TapGrab बैकअप नहीं है।</string>
+    <string name="stats">डाउनलोड रिपोर्ट</string>
+    <string name="files">फ़ाइलें</string>
+    <string name="data_used">इस्तेमाल हुआ डेटा</string>
+    <string name="by_site">साइट के अनुसार</string>
+    <string name="all">सभी</string>
+    <string name="other">अन्य</string>
+    <string name="again">फिर डाउनलोड करें</string>
+    <string name="fingerprint">फ़िंगरप्रिंट से खोलें</string>
+    <string name="finger_changed">फ़ोन के फ़िंगरप्रिंट बदल गए हैं। पासवर्ड डालें।</string>
     <string-array name="guide_steps">
         <item>लिंक कॉपी करें, TapGrab खोलें और गोले पर टैप करें। या किसी भी ऐप में शेयर दबाकर TapGrab चुनें।</item>
         <item>वीडियो के लिए वीडियो, ऑडियो या थंबनेल चुनें, फिर क्वालिटी या फ़ॉर्मैट पर टैप करें।</item>

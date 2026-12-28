@@ -1,8 +1,26 @@
 package com.tapgrab.app
 
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.BatteryManager
+
+/** Everything that can hold a download back: network choice and battery. */
+object Guard {
+    val limits = listOf(0, 10, 15, 20, 25, 30)
+
+    /** Null when the download may run, otherwise the text that says what it waits for. */
+    fun problem(c: Context, force: Boolean = false): Int? = Net.problem(c) ?: if (!force && batteryLow(c)) R.string.err_battery else null
+
+    fun batteryLow(limit: Int, level: Int, charging: Boolean) = limit > 0 && level in 0 until limit && !charging
+    private fun batteryLow(c: Context): Boolean {
+        val now = c.applicationContext.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED)) ?: return false
+        val scale = now.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1)
+        return batteryLow(Prefs.battery(c), now.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) * 100 / scale, now.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0)
+    }
+}
 
 /** Applies the "Download using" setting. */
 object Net {

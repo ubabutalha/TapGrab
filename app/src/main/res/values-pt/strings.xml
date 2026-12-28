@@ -140,6 +140,36 @@
     <string name="vault_out">Tirar da pasta bloqueada</string>
     <string name="vault_wait">Muitas tentativas. Espere %1$d segundos.</string>
     <string name="err_video">O site não forneceu este vídeo. Tente de novo ou alterne entre Wi-Fi e dados móveis.</string>
+    <string name="pause">Pausar</string>
+    <string name="resume">Continuar</string>
+    <string name="paused">Pausado</string>
+    <string name="parallel">Downloads ao mesmo tempo</string>
+    <string name="parallel_note">Com 4 ou 5, cada arquivo pode ficar mais lento e alguns sites podem bloquear por um tempo.</string>
+    <string name="battery">Pausar com bateria fraca</string>
+    <string name="err_battery">Bateria fraca. O download continua quando você carregar.</string>
+    <string name="widget">Widget da tela inicial</string>
+    <string name="storage">Armazenamento</string>
+    <string name="free">%1$s livres</string>
+    <string name="old_files">Mais de 30 dias</string>
+    <string name="same_files">Arquivos duplicados</string>
+    <string name="checking">Verificando…</string>
+    <string name="delete_n">Excluir (%1$d)</string>
+    <string name="delete_many">Excluir os %1$d arquivos escolhidos? Não dá para desfazer.</string>
+    <string name="backup">Fazer backup</string>
+    <string name="restore">Restaurar</string>
+    <string name="backup_note">Configurações, histórico de downloads e de busca. Não inclui vídeos nem arquivos bloqueados.</string>
+    <string name="backup_done">Backup salvo</string>
+    <string name="restore_done">Restaurado</string>
+    <string name="err_backup">Este não é um backup do TapGrab.</string>
+    <string name="stats">Resumo de downloads</string>
+    <string name="files">Arquivos</string>
+    <string name="data_used">Dados usados</string>
+    <string name="by_site">Por site</string>
+    <string name="all">Tudo</string>
+    <string name="other">Outros</string>
+    <string name="again">Baixar de novo</string>
+    <string name="fingerprint">Desbloquear com digital</string>
+    <string name="finger_changed">As digitais deste telefone mudaram. Digite sua senha.</string>
     <string-array name="guide_steps">
         <item>Copie um link, abra o TapGrab e toque no círculo. Ou toque em Compartilhar em qualquer app e escolha TapGrab.</item>
         <item>Se for vídeo, escolha Vídeo, Áudio ou Miniatura e toque em uma qualidade ou formato.</item>

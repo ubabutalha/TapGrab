@@ -140,6 +140,36 @@
     <string name="vault_out">Keluarkan dari folder terkunci</string>
     <string name="vault_wait">Terlalu banyak percobaan. Tunggu %1$d detik.</string>
     <string name="err_video">Situs tidak memberikan video ini. Coba lagi, atau ganti antara Wi-Fi dan data seluler.</string>
+    <string name="pause">Jeda</string>
+    <string name="resume">Lanjutkan</string>
+    <string name="paused">Dijeda</string>
+    <string name="parallel">Unduhan bersamaan</string>
+    <string name="parallel_note">Dengan 4 atau 5, tiap file bisa lebih lambat dan beberapa situs bisa memblokir sementara.</string>
+    <string name="battery">Jeda saat baterai lemah</string>
+    <string name="err_battery">Baterai lemah. Unduhan berlanjut saat diisi daya.</string>
+    <string name="widget">Widget layar utama</string>
+    <string name="storage">Penyimpanan</string>
+    <string name="free">%1$s kosong</string>
+    <string name="old_files">Lebih dari 30 hari</string>
+    <string name="same_files">File duplikat</string>
+    <string name="checking">Memeriksa…</string>
+    <string name="delete_n">Hapus (%1$d)</string>
+    <string name="delete_many">Hapus %1$d file yang dipilih? Ini tidak bisa dibatalkan.</string>
+    <string name="backup">Cadangkan</string>
+    <string name="restore">Pulihkan</string>
+    <string name="backup_note">Setelan, riwayat unduhan dan pencarian. Video dan file terkunci tidak termasuk.</string>
+    <string name="backup_done">Cadangan disimpan</string>
+    <string name="restore_done">Dipulihkan</string>
+    <string name="err_backup">Ini bukan cadangan TapGrab.</string>
+    <string name="stats">Laporan unduhan</string>
+    <string name="files">File</string>
+    <string name="data_used">Data terpakai</string>
+    <string name="by_site">Per situs</string>
+    <string name="all">Semua</string>
+    <string name="other">Lainnya</string>
+    <string name="again">Unduh lagi</string>
+    <string name="fingerprint">Buka dengan sidik jari</string>
+    <string name="finger_changed">Sidik jari di ponsel ini berubah. Masukkan kata sandi.</string>
     <string-array name="guide_steps">
         <item>Salin tautan, buka TapGrab, lalu ketuk lingkaran. Atau ketuk Bagikan di aplikasi apa pun dan pilih TapGrab.</item>
         <item>Untuk video, pilih Video, Audio, atau Gambar mini, lalu ketuk kualitas atau format.</item>

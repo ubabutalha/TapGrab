@@ -140,6 +140,36 @@
     <string name="vault_out">Sortir du dossier verrouillé</string>
     <string name="vault_wait">Trop d’essais. Attendez %1$d secondes.</string>
     <string name="err_video">Le site n’a pas fourni cette vidéo. Réessayez ou passez du Wi-Fi aux données mobiles.</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Reprendre</string>
+    <string name="paused">En pause</string>
+    <string name="parallel">Téléchargements simultanés</string>
+    <string name="parallel_note">Avec 4 ou 5, chaque fichier peut ralentir et certains sites peuvent bloquer un moment.</string>
+    <string name="battery">Pause si batterie faible</string>
+    <string name="err_battery">Batterie faible. Le téléchargement reprend dès la mise en charge.</string>
+    <string name="widget">Widget d’accueil</string>
+    <string name="storage">Stockage</string>
+    <string name="free">%1$s libres</string>
+    <string name="old_files">Plus de 30 jours</string>
+    <string name="same_files">Fichiers en double</string>
+    <string name="checking">Vérification…</string>
+    <string name="delete_n">Supprimer (%1$d)</string>
+    <string name="delete_many">Supprimer les %1$d fichiers choisis ? C’est irréversible.</string>
+    <string name="backup">Sauvegarder</string>
+    <string name="restore">Restaurer</string>
+    <string name="backup_note">Paramètres, historique des téléchargements et des recherches. Sans les vidéos ni les fichiers verrouillés.</string>
+    <string name="backup_done">Sauvegarde enregistrée</string>
+    <string name="restore_done">Restauré</string>
+    <string name="err_backup">Ce n’est pas une sauvegarde TapGrab.</string>
+    <string name="stats">Bilan des téléchargements</string>
+    <string name="files">Fichiers</string>
+    <string name="data_used">Données utilisées</string>
+    <string name="by_site">Par site</string>
+    <string name="all">Tout</string>
+    <string name="other">Autres</string>
+    <string name="again">Télécharger à nouveau</string>
+    <string name="fingerprint">Déverrouiller par empreinte</string>
+    <string name="finger_changed">Les empreintes de ce téléphone ont changé. Saisissez votre mot de passe.</string>
     <string-array name="guide_steps">
         <item>Copiez un lien, ouvrez TapGrab et touchez le cercle. Ou touchez Partager dans une appli et choisissez TapGrab.</item>
         <item>Pour une vidéo, choisissez Vidéo, Audio ou Miniature, puis une qualité ou un format.</item>

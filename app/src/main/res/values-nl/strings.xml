@@ -140,6 +140,36 @@
     <string name="vault_out">Uit vergrendelde map halen</string>
     <string name="vault_wait">Te veel pogingen. Wacht %1$d seconden.</string>
     <string name="err_video">De site gaf deze video niet. Probeer opnieuw of wissel tussen wifi en mobiele data.</string>
+    <string name="pause">Pauzeren</string>
+    <string name="resume">Hervatten</string>
+    <string name="paused">Gepauzeerd</string>
+    <string name="parallel">Downloads tegelijk</string>
+    <string name="parallel_note">Bij 4 of 5 kan elk bestand trager gaan en kunnen sommige sites tijdelijk blokkeren.</string>
+    <string name="battery">Pauzeren bij lage batterij</string>
+    <string name="err_battery">De batterij is bijna leeg. De download gaat verder bij het opladen.</string>
+    <string name="widget">Widget voor startscherm</string>
+    <string name="storage">Opslag</string>
+    <string name="free">%1$s vrij</string>
+    <string name="old_files">Ouder dan 30 dagen</string>
+    <string name="same_files">Dubbele bestanden</string>
+    <string name="checking">Controleren…</string>
+    <string name="delete_n">Verwijderen (%1$d)</string>
+    <string name="delete_many">De %1$d gekozen bestanden verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="backup">Back-up maken</string>
+    <string name="restore">Terugzetten</string>
+    <string name="backup_note">Instellingen, download- en zoekgeschiedenis. Video’s en vergrendelde bestanden niet.</string>
+    <string name="backup_done">Back-up opgeslagen</string>
+    <string name="restore_done">Teruggezet</string>
+    <string name="err_backup">Dit is geen TapGrab-back-up.</string>
+    <string name="stats">Downloadoverzicht</string>
+    <string name="files">Bestanden</string>
+    <string name="data_used">Gebruikte data</string>
+    <string name="by_site">Per site</string>
+    <string name="all">Alles</string>
+    <string name="other">Overig</string>
+    <string name="again">Opnieuw downloaden</string>
+    <string name="fingerprint">Ontgrendelen met vingerafdruk</string>
+    <string name="finger_changed">De vingerafdrukken op deze telefoon zijn gewijzigd. Voer je wachtwoord in.</string>
     <string-array name="guide_steps">
         <item>Kopieer een link, open TapGrab en tik op de cirkel. Of tik in een app op Delen en kies TapGrab.</item>
         <item>Kies bij een video Video, Audio of Miniatuur en tik dan op een kwaliteit of indeling.</item>

@@ -270,6 +270,8 @@ object SearchHistory {
     }.getOrDefault(emptyList())
     private fun save(c: Context, list: List<Entry>) = Prefs.put(c, KEY, JSONArray(list.map { JSONObject().put("q", it.text).put("m", it.mode.name) }).toString())
     fun add(c: Context, text: String, mode: Mode) = Entry(text, mode).let { e -> save(c, (listOf(e) + (all(c) - e)).take(300)) }
+    /** Adds restored searches after the ones already here. */
+    fun merge(c: Context, old: List<Entry>) = save(c, (all(c) + old).distinct().take(300))
     fun remove(c: Context, e: Entry) = save(c, all(c) - e)
     fun clear(c: Context) = Prefs.put(c, KEY, null)
 }

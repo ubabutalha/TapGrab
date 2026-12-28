@@ -1,119 +1,211 @@
 package com.tapgrab.app
 
 import android.app.*
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.TrafficStats
+import android.os.Process
 import android.os.SystemClock
 import com.yausername.youtubedl_android.YoutubeDL
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 
-/** Works through the queue, one download at a time, also when the person leaves the app. */
+/**
+ * Works through the queue, one to five downloads side by side, also when the person leaves the app.
+ * All decisions happen on the main thread; only the downloads themselves run elsewhere.
+ */
 class DownloadService : Service() {
-    private var active = false
-    private var lastStart = 0
+    sealed interface Stop { data object Cancel : Stop; class Pause(val why: Int) : Stop }
+
+    private val main = MainScope()
+    private val active = mutableSetOf<Long>()
+    private var check: kotlinx.coroutines.Job? = null
+    private var patience: kotlinx.coroutines.Job? = null
+    private var lastNote = 0L
+    private var lastBytes = -1L
 
     override fun onBind(i: Intent?) = null
     override fun attachBaseContext(b: Context) = super.attachBaseContext(Lang.wrap(b))
 
-    override fun onStartCommand(i: Intent?, flags: Int, id: Int): Int {
-        if (i?.action == "cancel") { cancel(); return START_NOT_STICKY }
-        lastStart = id
+    private val network = object : ConnectivityManager.NetworkCallback() {
+        override fun onCapabilitiesChanged(n: Network, caps: NetworkCapabilities) = reviewSoon()
+        override fun onLost(n: Network) = reviewSoon()
+    }
+    private val battery = object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) = reviewSoon() }
+
+    override fun onCreate() {
+        super.onCreate()
         getSystemService(NotificationManager::class.java)
             .createNotificationChannel(NotificationChannel("dl", getString(R.string.downloading), NotificationManager.IMPORTANCE_LOW))
-        startForeground(1, working(Queue.running?.media?.title ?: Queue.due()?.media?.title ?: "TapGrab", 0), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
-        if (!active) { active = true; Engine.scope.launch { work() } }
+        runCatching { Net.manager(this).registerDefaultNetworkCallback(network) }
+        registerReceiver(battery, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        lastBytes = received()
+    }
+
+    override fun onDestroy() {
+        runCatching { Net.manager(this).unregisterNetworkCallback(network) }
+        runCatching { unregisterReceiver(battery) }
+        main.cancel()
+        super.onDestroy()
+    }
+
+    override fun onStartCommand(i: Intent?, flags: Int, id: Int): Int {
+        when (i?.action) {
+            "cancel" -> { Queue.running.singleOrNull()?.let { stop(it.id, Stop.Cancel) }; return START_NOT_STICKY }
+            "pause" -> { Queue.running.forEach { stop(it.id, Stop.Pause(0)) }; return START_NOT_STICKY }
+        }
+        startForeground(1, state(), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        fill()
         return START_NOT_STICKY
     }
 
-    private suspend fun work() {
-        while (true) {
-            // Deciding to stop and starting again both happen on the main thread, so no download is missed.
-            val job = withContext(Dispatchers.Main) {
-                Queue.due() ?: run { active = false; stopForeground(STOP_FOREGROUND_REMOVE); stopSelf(lastStart); null }
-            } ?: return
-            one(job)
-        }
+    /** Networks change in bursts, so wait for things to settle. */
+    private fun reviewSoon() { main.launch { check?.cancel(); check = main.launch { delay(1500); review() } } }
+
+    private fun review() {
+        for (j in Queue.running) Guard.problem(this, j.force)?.let { stop(j.id, Stop.Pause(it)) }
+        fill()
     }
 
-    private suspend fun one(job: Job) {
-        cancelled = false
-        blocked = null
-        Engine.notice.value = null
-        Queue.change(this, job.id) { it.copy(step = Job.Step.RUNNING, percent = 0) }
-        // Stops if the phone moves to a network the person did not allow, such as Wi-Fi to mobile data.
-        val watch = object : ConnectivityManager.NetworkCallback() {
-            override fun onCapabilitiesChanged(n: Network, caps: NetworkCapabilities) {
-                Net.problem(this@DownloadService, caps)?.let { blocked = it; cancel() }
-            }
+    /** Starts as many downloads as allowed, or ends the service when there is nothing left to do or wait for. */
+    private fun fill() {
+        for (j in Queue.ready()) {
+            if (j.id in active) continue
+            val problem = Guard.problem(this, j.force)
+            if (problem != null) { if (j.step != Job.Step.PAUSED || j.why != problem) Queue.change(this, j.id) { it.copy(step = Job.Step.PAUSED, why = problem, at = 0) }; continue }
+            if (active.size >= Prefs.parallel(this)) break
+            active += j.id
+            wanted.remove(j.id)
+            Engine.notice.value = null
+            Queue.change(this, j.id) { it.copy(step = Job.Step.RUNNING, why = 0, at = 0) }
+            main.launch { one(j); active -= j.id; count(); fill() }
         }
-        val net = Net.manager(this)
-        val dir = File(cacheDir, "job").apply { deleteRecursively(); mkdirs() }
-        var lastNote = 0L
+        if (active.isNotEmpty()) { patience?.cancel(); patience = null; notify(1, state()); return }
+        if (Queue.jobs.value.none { it.step == Job.Step.PAUSED && it.why != 0 }) { finish(); return }
+        // Wait for the network or the charger, but not for ever.
+        notify(1, state())
+        if (patience == null) patience = main.launch { delay(3 * 3600 * 1000L); finish() }
+    }
+
+    private fun finish() { stopForeground(STOP_FOREGROUND_REMOVE); stopSelf() }
+
+    private suspend fun one(job: Job) {
+        val dir = Queue.folder(this, job.id).apply { mkdirs() }
+        val go = { !wanted.containsKey(job.id) }
         val step = { p: Int ->
-            if (!cancelled) {
+            if (go()) {
                 Queue.progress(job.id, p)
                 // Android drops notifications that change too often.
                 val now = SystemClock.elapsedRealtime()
-                if (now - lastNote > 400 || p >= 100) { lastNote = now; notify(1, working(job.media.title, p)) }
+                if (now - lastNote > 400 || p >= 100) { lastNote = now; notify(1, state()) }
             }
         }
-        notify(1, working(job.media.title, 0))
-        val end: Job? = try {
-            Net.problem(this)?.let { throw GrabError(it) }
-            runCatching { net.registerDefaultNetworkCallback(watch) }
-            val files = if (job.choice.kind == Kind.IMAGE) Engine.images(job.media, job.choice, dir, step) else Engine.download(this, job.media, job.choice, dir, step)
-            if (cancelled) stopped(job)
-            else if (files.isEmpty()) job.copy(step = Job.Step.FAILED, error = R.string.err_generic)
-            else {
-                Queue.progress(job.id, 100)
-                val (uri, place) = files.map { Store.save(this, it, job.choice.kind) }.first()
-                job.copy(step = Job.Step.DONE, percent = 100, uri = uri, place = place)
+        val end: Job? = withContext(Dispatchers.IO) {
+            try {
+                val files = if (job.choice.kind == Kind.IMAGE) Engine.images(job.media, job.choice, dir, go, step) else Engine.download(this@DownloadService, job.id, job.media, job.choice, dir, go, step)
+                if (files.isEmpty()) job.copy(step = Job.Step.FAILED, error = R.string.err_generic)
+                else {
+                    Queue.progress(job.id, 100)
+                    val saved = files.map { f -> Plan.finalName(f.name).let { n -> Triple(n, f.length(), Store.save(this@DownloadService, f, job.choice.kind, n)) } }
+                    for ((name, size, spot) in saved) if (!name.endsWith(".srt")) Log.add(this@DownloadService, job.media, name, spot.first, job.choice.kind, size)
+                    job.copy(step = Job.Step.DONE, percent = 100, uri = saved[0].third.first, place = saved[0].third.second)
+                }
+            } catch (e: Throwable) {
+                when (val stop = wanted[job.id]) {
+                    Stop.Cancel -> null
+                    is Stop.Pause -> paused(job, stop.why)
+                    // Failing because the network went away is a pause, not a failure.
+                    null -> Guard.problem(this@DownloadService, job.force)?.let { paused(job, it) }
+                        ?: job.copy(step = Job.Step.FAILED, error = if (e is OutOfMemoryError) R.string.err_storage else if (e is YoutubeDL.CanceledException) R.string.err_generic else Engine.explain(e))
+                }
             }
-        } catch (e: YoutubeDL.CanceledException) { stopped(job) }
-        catch (e: Throwable) { if (cancelled) stopped(job) else job.copy(step = Job.Step.FAILED, error = if (e is OutOfMemoryError) R.string.err_storage else Engine.explain(e)) }
-        runCatching { net.unregisterNetworkCallback(watch) }
-        dir.deleteRecursively()
-        if (end == null) Queue.drop(this, job.id) else Queue.change(this, job.id) { end }
+        }
+        wanted.remove(job.id)
+        if (end == null) { Queue.drop(this, job.id); return }
+        Queue.change(this, job.id) { end }
         val note = (job.id % 100_000).toInt() + 10
-        if (end?.step == Job.Step.DONE) { Engine.notice.value = Notice.Done(job.choice.kind, end.uri!!, end.place); notify(note, finished(job.media.title, getString(R.string.saved_to, end.place))) }
-        if (end?.step == Job.Step.FAILED) { Engine.notice.value = Notice.Failed(end.error, job.media.url); notify(note, finished(job.media.title, getString(end.error))) }
+        if (end.step == Job.Step.DONE) {
+            dir.deleteRecursively()
+            Engine.notice.value = Notice.Done(end.uri!!, end.place)
+            // Tapping it opens the file itself.
+            val open = Intent(Intent.ACTION_VIEW).setDataAndType(end.uri, contentResolver.getType(end.uri) ?: "*/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+            notify(note, finished(job.media.title, getString(R.string.saved_to, end.place), open))
+        }
+        if (end.step == Job.Step.FAILED) { Engine.notice.value = Notice.Failed(end.error, job.media.url); notify(note, finished(job.media.title, getString(end.error), home())) }
     }
 
-    /** Null when the person cancelled; a failure they can retry when the network was not allowed. */
-    private fun stopped(job: Job) = blocked?.let { job.copy(step = Job.Step.FAILED, error = it) }
+    private fun paused(job: Job, why: Int) = job.copy(step = Job.Step.PAUSED, why = why, percent = Queue.jobs.value.firstOrNull { it.id == job.id }?.percent ?: 0)
 
-    /** Android 15 stops very long background transfers; end cleanly instead of crashing. */
-    override fun onTimeout(startId: Int, type: Int) { cancel(); stopSelf() }
+    /** Android counts what this app receives, including the download engine. */
+    private fun received() = TrafficStats.getUidRxBytes(Process.myUid())
+    private fun count() {
+        val now = received()
+        val more = now - lastBytes
+        if (lastBytes >= 0 && more > 0) Engine.scope.launch { Log.traffic(this@DownloadService, more) }
+        lastBytes = now
+    }
+
+    /** Android 15 stops very long background transfers; pause cleanly instead of crashing. */
+    override fun onTimeout(startId: Int, type: Int) { Queue.running.forEach { stop(it.id, Stop.Pause(R.string.paused)) }; stopSelf() }
+
+    // ---------- Notifications ----------
 
     private fun notify(id: Int, n: Notification) = getSystemService(NotificationManager::class.java).notify(id, n)
-    private fun note(title: String, text: String) = Notification.Builder(this, "dl").setContentTitle(title).setContentText(text).setOnlyAlertOnce(true)
-        .setContentIntent(PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
+    private fun home() = Intent(this, MainActivity::class.java)
+    private fun note(title: String, text: String, tap: Intent, code: Int = 0) = Notification.Builder(this, "dl").setContentTitle(title).setContentText(text).setOnlyAlertOnce(true)
+        .setContentIntent(PendingIntent.getActivity(this, code, tap, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
+    private fun button(text: Int, action: String) = Notification.Action.Builder(null, getString(text),
+        PendingIntent.getService(this, action.hashCode(), Intent(this, DownloadService::class.java).setAction(action), PendingIntent.FLAG_IMMUTABLE)).build()
 
-    /** [percent] is -1 when it cannot be known. */
-    fun working(title: String, percent: Int): Notification {
-        val waiting = Queue.jobs.value.count { it.step == Job.Step.WAITING && it.at <= System.currentTimeMillis() }
-        val text = when { percent >= 100 -> getString(R.string.saving); percent < 0 -> getString(R.string.downloading); else -> "$percent% · ${getString(R.string.downloading)}" }
-        return note(title, if (waiting > 0) "$text · ${getString(R.string.n_waiting, waiting)}" else text)
+    private fun words(percent: Int) = when { percent >= 100 -> getString(R.string.saving); percent < 0 -> getString(R.string.downloading); else -> "$percent% · ${getString(R.string.downloading)}" }
+
+    /** The one lasting notification: what is running, or what the queue waits for. */
+    fun state(): Notification {
+        val run = Queue.running
+        if (run.isEmpty()) {
+            val held = Queue.jobs.value.firstOrNull { it.step == Job.Step.PAUSED && it.why != 0 }
+            return if (held == null) note("TapGrab", getString(R.string.waiting), home()).setSmallIcon(android.R.drawable.stat_sys_download).setOngoing(true).build()
+            else note(held.media.title, getString(held.why), home()).setStyle(Notification.BigTextStyle().bigText(getString(held.why))).setSmallIcon(android.R.drawable.ic_media_pause).setOngoing(true).build()
+        }
+        val now = System.currentTimeMillis()
+        val waiting = Queue.jobs.value.count { it.step == Job.Step.WAITING && it.at <= now }
+        val percent = average(run)
+        val text = words(percent) + if (waiting > 0) " · ${getString(R.string.n_waiting, waiting)}" else ""
+        val n = note(if (run.size == 1) run[0].media.title else "TapGrab · ${run.size}", text, home())
             .setSmallIcon(android.R.drawable.stat_sys_download).setOngoing(true).setProgress(100, maxOf(percent, 0), percent !in 0..99)
-            .addAction(Notification.Action.Builder(null, getString(R.string.cancel),
-                PendingIntent.getService(this, 1, Intent(this, DownloadService::class.java).setAction("cancel"), PendingIntent.FLAG_IMMUTABLE)).build())
-            .build()
+            .addAction(button(R.string.pause, "pause"))
+        if (run.size == 1) n.addAction(button(R.string.cancel, "cancel"))
+        else n.setStyle(Notification.InboxStyle().also { s -> run.forEach { s.addLine((if (it.percent in 0..99) "${it.percent}%  " else "") + it.media.title) } })
+        return n.build()
     }
 
-    private fun finished(title: String, text: String): Notification = note(title, text).setSmallIcon(android.R.drawable.stat_sys_download_done).setAutoCancel(true).build()
+    private fun finished(title: String, text: String, tap: Intent): Notification =
+        note(title, text, tap, title.hashCode()).setSmallIcon(android.R.drawable.stat_sys_download_done).setAutoCancel(true).build()
 
     companion object {
-        @Volatile private var cancelled = false
-        @Volatile private var blocked: Int? = null
+        /** Downloads that were asked to stop, and how. */
+        private val wanted = ConcurrentHashMap<Long, Stop>()
+
         /** Android may refuse a start from the background; the queue then waits for the next opening. */
         fun start(c: Context) { runCatching { c.startForegroundService(Intent(c, DownloadService::class.java)) } }
-        fun cancel() { cancelled = true; Engine.stopDownload() }
+
+        fun stop(id: Long, how: Stop) {
+            if (wanted.putIfAbsent(id, how) != null && how is Stop.Cancel) wanted[id] = how
+            Engine.scope.launch { Engine.stopDownload(id) }
+        }
+
+        /** Shared progress of several downloads; -1 when none of them can tell. */
+        fun average(run: List<Job>): Int = run.filter { it.percent >= 0 }.let { if (it.isEmpty()) -1 else it.sumOf { j -> j.percent } / it.size }
     }
 }

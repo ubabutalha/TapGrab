@@ -140,6 +140,36 @@
     <string name="vault_out">移出加密文件夹</string>
     <string name="vault_wait">尝试次数过多，请等待 %1$d 秒。</string>
     <string name="err_video">网站未提供此视频。请重试，或切换 Wi-Fi 和移动数据。</string>
+    <string name="pause">暂停</string>
+    <string name="resume">继续</string>
+    <string name="paused">已暂停</string>
+    <string name="parallel">同时下载数</string>
+    <string name="parallel_note">选择 4 或 5 时，每个文件可能变慢，部分网站可能暂时阻止下载。</string>
+    <string name="battery">低电量时暂停</string>
+    <string name="err_battery">电量低。充电后会继续下载。</string>
+    <string name="widget">主屏幕小组件</string>
+    <string name="storage">存储空间</string>
+    <string name="free">可用 %1$s</string>
+    <string name="old_files">超过 30 天</string>
+    <string name="same_files">重复文件</string>
+    <string name="checking">正在检查…</string>
+    <string name="delete_n">删除 (%1$d)</string>
+    <string name="delete_many">删除所选的 %1$d 个文件？此操作无法撤销。</string>
+    <string name="backup">备份</string>
+    <string name="restore">恢复</string>
+    <string name="backup_note">包含设置、下载记录和搜索记录。不包含视频和加密文件。</string>
+    <string name="backup_done">备份已保存</string>
+    <string name="restore_done">已恢复</string>
+    <string name="err_backup">这不是 TapGrab 备份。</string>
+    <string name="stats">下载统计</string>
+    <string name="files">文件</string>
+    <string name="data_used">已用流量</string>
+    <string name="by_site">按网站</string>
+    <string name="all">全部</string>
+    <string name="other">其他</string>
+    <string name="again">重新下载</string>
+    <string name="fingerprint">用指纹解锁</string>
+    <string name="finger_changed">手机上的指纹已更改。请输入密码。</string>
     <string-array name="guide_steps">
         <item>复制链接，打开 TapGrab 并点按圆圈。或在任意应用中点“分享”并选择 TapGrab。</item>
         <item>如果是视频，先选视频、音频或封面图，再点按质量或格式。</item>

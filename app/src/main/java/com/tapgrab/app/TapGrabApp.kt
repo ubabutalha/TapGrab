@@ -72,6 +72,10 @@ object Prefs {
     fun network(c: Context) = of(c).getString("network", "any")!!
     fun theme(c: Context) = of(c).getString("theme", "dark")!!
     fun suggestsCopied(c: Context) = of(c).getBoolean("clipboard", true)
+    /** How many downloads run side by side, 1 to 5. */
+    fun parallel(c: Context) = of(c).getInt("parallel", 1).coerceIn(1, 5)
+    /** Downloads pause below this charge; 0 is off. */
+    fun battery(c: Context) = of(c).getInt("battery", 15)
     /** Changes when the screens must be drawn again. */
     fun look(c: Context) = Lang.current(c) + theme(c)
     fun engine(c: Context) = SearchEngine.entries.firstOrNull { it.name == of(c).getString("engine", null) } ?: SearchEngine.GOOGLE

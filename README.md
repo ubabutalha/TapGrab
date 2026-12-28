@@ -20,6 +20,11 @@ One-tap video, music and image downloader for Android. Copy a link, tap, done.
   <img src="docs/settings.png" width="190" alt="Settings">
   <img src="docs/light.png" width="190" alt="Light theme">
 </p>
+<p>
+  <img src="docs/report.png" width="190" alt="Download report by month and site">
+  <img src="docs/storage.png" width="190" alt="Storage used by downloads">
+  <img src="docs/paused.png" width="190" alt="A download paused because the battery is low">
+</p>
 
 ## Features
 
@@ -31,16 +36,21 @@ One-tap video, music and image downloader for Android. Copy a link, tap, done.
 - **Cut:** download only a part, such as 1:00 to 2:00.
 - **Subtitles:** added to the video, with a separate SRT file.
 - **Playlists:** tick the videos you want and download them together.
-- **Queue:** add more links while one is downloading.
+- **Queue:** add more links while one is downloading. One downloads at a time for full speed; you can allow up to five.
+- **Pause and resume:** by hand, or by itself when the network drops or the battery is low. It goes on where it stopped when the site allows it.
 - **Timed downloads:** start at the hour you choose.
 - **Your network:** Wi-Fi or mobile data, Wi-Fi only, or mobile data only.
 
 **Keep and use**
 
 - **Your folder:** files go to `Download/TapGrab` in `Video`, `Music` and `Image`, or to a folder you choose.
-- **History:** size, date and time of every download.
+- **Clear names:** every file is called after its title, such as `Tea Garden Walk - TapGrab.mp4`.
+- **History:** size, date and time of every download, sorted by site if you like.
+- **Report:** files and data used per month, by type and by site.
+- **Storage:** see what your downloads take up, and find old files and duplicates.
 - **Ringtone:** pick a part of any saved video or song and set it as your ringtone.
-- **Locked folder:** keep files behind a password.
+- **Locked folder:** encrypted files behind a password or fingerprint.
+- **Backup:** save settings, download history and search history to a file and restore them on another phone.
 
 **Find**
 
@@ -50,6 +60,7 @@ One-tap video, music and image downloader for Android. Copy a link, tap, done.
 **Make it yours**
 
 - 30 languages, including the guide and the FAQ. English is the default.
+- A home screen widget that opens the copied link with one tap.
 - Dark theme, light theme, or the same as your phone.
 - Updates: the app tells you about a new release here, and **Check for updates** downloads it.
 
@@ -75,8 +86,9 @@ Requires Android 10 or newer. Use `TapGrab-old-phones.apk` only if `TapGrab.apk`
 
 - Private posts and posts that need a login cannot be downloaded.
 - Some sites, YouTube included, may block downloads from time to time.
-- **Locked folder:** files are kept in the app's private storage, where the gallery and other apps cannot reach them. They are not encrypted. A forgotten password cannot be recovered, and uninstalling the app deletes these files.
-- Some phones delay apps to save battery, so a timed download can start late.
+- **Locked folder:** files are encrypted with AES-256-GCM and shown inside the app without being written out unlocked. A forgotten password cannot be recovered, and uninstalling the app deletes these files. The encryption has not been reviewed by outside experts.
+- **Backup:** videos and locked files are not included. Copy them yourself.
+- Some phones delay apps to save battery, so a timed or paused download can start late. Opening TapGrab starts it.
 - Only download content you own or have permission to save. Always check the license on an image's own page.
 - TapGrab is not affiliated with any social media platform or search engine.
 

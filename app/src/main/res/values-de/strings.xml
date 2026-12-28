@@ -140,6 +140,36 @@
     <string name="vault_out">Aus gesperrtem Ordner holen</string>
     <string name="vault_wait">Zu viele Versuche. Warte %1$d Sekunden.</string>
     <string name="err_video">Die Seite hat dieses Video nicht geliefert. Versuche es nochmal oder wechsle zwischen WLAN und mobilen Daten.</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Fortsetzen</string>
+    <string name="paused">Pausiert</string>
+    <string name="parallel">Gleichzeitige Downloads</string>
+    <string name="parallel_note">Bei 4 oder 5 kann jede Datei langsamer laden und manche Seiten blockieren Downloads eine Weile.</string>
+    <string name="battery">Bei schwachem Akku pausieren</string>
+    <string name="err_battery">Der Akku ist schwach. Der Download läuft beim Laden weiter.</string>
+    <string name="widget">Widget für den Startbildschirm</string>
+    <string name="storage">Speicher</string>
+    <string name="free">%1$s frei</string>
+    <string name="old_files">Älter als 30 Tage</string>
+    <string name="same_files">Doppelte Dateien</string>
+    <string name="checking">Wird geprüft…</string>
+    <string name="delete_n">Löschen (%1$d)</string>
+    <string name="delete_many">Die %1$d gewählten Dateien löschen? Das lässt sich nicht rückgängig machen.</string>
+    <string name="backup">Sichern</string>
+    <string name="restore">Wiederherstellen</string>
+    <string name="backup_note">Einstellungen, Download- und Suchverlauf. Videos und gesperrte Dateien sind nicht dabei.</string>
+    <string name="backup_done">Sicherung gespeichert</string>
+    <string name="restore_done">Wiederhergestellt</string>
+    <string name="err_backup">Das ist keine TapGrab-Sicherung.</string>
+    <string name="stats">Download-Bericht</string>
+    <string name="files">Dateien</string>
+    <string name="data_used">Datenverbrauch</string>
+    <string name="by_site">Nach Seite</string>
+    <string name="all">Alle</string>
+    <string name="other">Andere</string>
+    <string name="again">Erneut herunterladen</string>
+    <string name="fingerprint">Mit Fingerabdruck entsperren</string>
+    <string name="finger_changed">Die Fingerabdrücke auf diesem Telefon haben sich geändert. Gib dein Passwort ein.</string>
     <string-array name="guide_steps">
         <item>Kopiere einen Link, öffne TapGrab und tippe auf den Kreis. Oder tippe in einer App auf Teilen und wähle TapGrab.</item>
         <item>Wähle bei Videos Video, Audio oder Vorschaubild und tippe dann auf Qualität oder Format.</item>

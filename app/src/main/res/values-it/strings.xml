@@ -140,6 +140,36 @@
     <string name="vault_out">Togli dalla cartella protetta</string>
     <string name="vault_wait">Troppi tentativi. Attendi %1$d secondi.</string>
     <string name="err_video">Il sito non ha fornito questo video. Riprova o passa dal Wi-Fi ai dati mobili.</string>
+    <string name="pause">Pausa</string>
+    <string name="resume">Riprendi</string>
+    <string name="paused">In pausa</string>
+    <string name="parallel">Download contemporanei</string>
+    <string name="parallel_note">Con 4 o 5 ogni file può rallentare e alcuni siti possono bloccare per un po’.</string>
+    <string name="battery">Pausa con batteria scarica</string>
+    <string name="err_battery">Batteria scarica. Il download riprende durante la ricarica.</string>
+    <string name="widget">Widget per la Home</string>
+    <string name="storage">Spazio</string>
+    <string name="free">%1$s liberi</string>
+    <string name="old_files">Più vecchi di 30 giorni</string>
+    <string name="same_files">File doppi</string>
+    <string name="checking">Controllo…</string>
+    <string name="delete_n">Elimina (%1$d)</string>
+    <string name="delete_many">Eliminare i %1$d file scelti? Non si può annullare.</string>
+    <string name="backup">Backup</string>
+    <string name="restore">Ripristina</string>
+    <string name="backup_note">Impostazioni, cronologia di download e ricerche. Video e file protetti non sono inclusi.</string>
+    <string name="backup_done">Backup salvato</string>
+    <string name="restore_done">Ripristinato</string>
+    <string name="err_backup">Questo non è un backup di TapGrab.</string>
+    <string name="stats">Riepilogo download</string>
+    <string name="files">File</string>
+    <string name="data_used">Dati usati</string>
+    <string name="by_site">Per sito</string>
+    <string name="all">Tutti</string>
+    <string name="other">Altro</string>
+    <string name="again">Scarica di nuovo</string>
+    <string name="fingerprint">Sblocca con impronta</string>
+    <string name="finger_changed">Le impronte su questo telefono sono cambiate. Inserisci la password.</string>
     <string-array name="guide_steps">
         <item>Copia un link, apri TapGrab e tocca il cerchio. Oppure tocca Condividi in un’app e scegli TapGrab.</item>
         <item>Per un video scegli Video, Audio o Miniatura, poi tocca una qualità o un formato.</item>

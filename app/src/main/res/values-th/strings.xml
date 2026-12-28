@@ -140,6 +140,36 @@
     <string name="vault_out">นำออกจากโฟลเดอร์ล็อก</string>
     <string name="vault_wait">ลองหลายครั้งเกินไป รอ %1$d วินาที</string>
     <string name="err_video">เว็บไซต์ไม่ส่งวิดีโอนี้ ลองอีกครั้ง หรือสลับระหว่าง Wi-Fi กับเน็ตมือถือ</string>
+    <string name="pause">หยุดชั่วคราว</string>
+    <string name="resume">ทำต่อ</string>
+    <string name="paused">หยุดอยู่</string>
+    <string name="parallel">ดาวน์โหลดพร้อมกัน</string>
+    <string name="parallel_note">หากเลือก 4 หรือ 5 แต่ละไฟล์อาจช้าลง และบางเว็บอาจบล็อกชั่วคราว</string>
+    <string name="battery">หยุดเมื่อแบตเตอรี่ต่ำ</string>
+    <string name="err_battery">แบตเตอรี่ต่ำ จะดาวน์โหลดต่อเมื่อชาร์จ</string>
+    <string name="widget">วิดเจ็ตหน้าจอหลัก</string>
+    <string name="storage">พื้นที่เก็บข้อมูล</string>
+    <string name="free">ว่าง %1$s</string>
+    <string name="old_files">เก่ากว่า 30 วัน</string>
+    <string name="same_files">ไฟล์ซ้ำ</string>
+    <string name="checking">กำลังตรวจสอบ…</string>
+    <string name="delete_n">ลบ (%1$d)</string>
+    <string name="delete_many">ลบไฟล์ที่เลือก %1$d ไฟล์ไหม กู้คืนไม่ได้</string>
+    <string name="backup">สำรองข้อมูล</string>
+    <string name="restore">กู้คืน</string>
+    <string name="backup_note">รวมการตั้งค่า ประวัติดาวน์โหลดและการค้นหา ไม่รวมวิดีโอและไฟล์ที่ล็อก</string>
+    <string name="backup_done">บันทึกข้อมูลสำรองแล้ว</string>
+    <string name="restore_done">กู้คืนแล้ว</string>
+    <string name="err_backup">นี่ไม่ใช่ข้อมูลสำรองของ TapGrab</string>
+    <string name="stats">รายงานดาวน์โหลด</string>
+    <string name="files">ไฟล์</string>
+    <string name="data_used">ข้อมูลที่ใช้</string>
+    <string name="by_site">ตามเว็บไซต์</string>
+    <string name="all">ทั้งหมด</string>
+    <string name="other">อื่น ๆ</string>
+    <string name="again">ดาวน์โหลดอีกครั้ง</string>
+    <string name="fingerprint">ปลดล็อกด้วยลายนิ้วมือ</string>
+    <string name="finger_changed">ลายนิ้วมือในเครื่องเปลี่ยนไป ใส่รหัสผ่าน</string>
     <string-array name="guide_steps">
         <item>คัดลอกลิงก์ เปิด TapGrab แล้วแตะวงกลม หรือแตะแชร์ในแอปใดก็ได้แล้วเลือก TapGrab</item>
         <item>สำหรับวิดีโอ เลือกวิดีโอ เสียง หรือภาพปก แล้วแตะคุณภาพหรือรูปแบบ</item>

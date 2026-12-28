@@ -53,7 +53,7 @@ class MainActivity : Activity() {
         ui.launch { combine(Engine.reading, Queue.jobs, Engine.notice) { r, j, n -> Triple(r, j, n) }.collect { render(it.first, it.second, it.third) } }
         if (b == null) { takeShared(intent); Update.checkQuietly(this, ui) }
         // Downloads that were cut off when the app was closed go on now.
-        if (Queue.due() != null) DownloadService.start(this)
+        if (Queue.ready().isNotEmpty()) DownloadService.start(this)
     }
 
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); takeShared(i) }
@@ -122,15 +122,24 @@ class MainActivity : Activity() {
 
     fun render(reading: Reading?, jobs: List<Job>, notice: Notice?) {
         actions.removeAllViews()
-        val job = jobs.firstOrNull { it.step == Job.Step.RUNNING }
+        val run = jobs.filter { it.step == Job.Step.RUNNING }
+        val held = jobs.filter { it.step == Job.Step.PAUSED }
         val waiting = jobs.count { it.step == Job.Step.WAITING }
         when {
             reading != null -> { orb.show(Orb.Face.BUSY); status.setText(if (reading.firstTime) R.string.preparing else R.string.reading); offer(R.string.cancel) { stopReading() } }
-            job != null -> {
-                if (job.percent in 0..99) orb.show(Orb.Face.PERCENT, job.percent) else orb.show(Orb.Face.BUSY)
-                val text = getString(if (job.percent >= 100) R.string.saving else R.string.downloading)
+            run.isNotEmpty() -> {
+                val percent = DownloadService.average(run)
+                if (percent in 0..99) orb.show(Orb.Face.PERCENT, percent) else orb.show(Orb.Face.BUSY)
+                val text = getString(if (percent >= 100) R.string.saving else R.string.downloading) + if (run.size > 1) " (${run.size})" else ""
                 status.text = if (waiting > 0) "$text · ${getString(R.string.n_waiting, waiting)}" else text
-                offer(R.string.cancel) { DownloadService.cancel() }
+                offer(R.string.pause) { run.forEach { Queue.pause(this, it.id) } }
+                offer(R.string.queue) { openQueue() }
+            }
+            held.isNotEmpty() && notice == null -> {
+                val percent = DownloadService.average(held)
+                if (percent in 1..99) orb.show(Orb.Face.PERCENT, percent) else orb.show(Orb.Face.ARROW)
+                status.setText(held.firstOrNull { it.why != 0 }?.why ?: R.string.paused)
+                offer(R.string.resume) { held.forEach { Queue.resume(this, it.id) } }
                 offer(R.string.queue) { openQueue() }
             }
             notice is Notice.Done -> {
@@ -171,6 +180,7 @@ class MainActivity : Activity() {
     /** Links from the Share button of another app, and pages or pictures from our own search screen. */
     private fun takeShared(i: Intent?) {
         if (i == null || Engine.reading.value != null) return
+        if (i.action == PasteWidget.PASTE) { pasteNow = true; if (hasWindowFocus()) lookAtClipboard(); return }
         val picture = i.getStringExtra("picture")
         if (picture != null) { if (allowed()) choose(Engine.picture(picture, i.getStringExtra("referer"))) }
         else if (i.action == Intent.ACTION_SEND) Plan.findLink(i.getStringExtra(Intent.EXTRA_TEXT))?.let(::read)
@@ -206,7 +216,7 @@ class MainActivity : Activity() {
 
     fun choose(m: Media) {
         popup = Chooser(this, m) { choice, at ->
-            val busy = Queue.running != null
+            val busy = Queue.running.size >= Prefs.parallel(this)
             Queue.add(this, m, choice, at)
             if (at > 0) Toast.makeText(this, getString(R.string.starts_at, clockTime(at)), Toast.LENGTH_LONG).show() else if (busy) toast(R.string.added)
         }.show()
@@ -217,7 +227,11 @@ class MainActivity : Activity() {
     /** The clipboard can only be read while this screen has the focus. */
     override fun onWindowFocusChanged(on: Boolean) { super.onWindowFocusChanged(on); if (on) lookAtClipboard() }
 
+    private var pasteNow = false
+
     private fun lookAtClipboard() {
+        // The widget was tapped: no question, go straight to the link.
+        if (pasteNow) { pasteNow = false; tapped(); return }
         if (!Prefs.suggestsCopied(this) || Engine.reading.value != null) return
         val board = getSystemService(ClipboardManager::class.java)
         val about = board.primaryClipDescription ?: return

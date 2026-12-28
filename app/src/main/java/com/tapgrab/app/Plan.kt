@@ -148,6 +148,22 @@ object Plan {
     /** True when a web page says it is about a video, so its picture is only a cover. */
     fun isVideoPage(html: String) = Regex("""<meta\s[^>]*(og:video|twitter:player|content=["']video)""", RegexOption.IGNORE_CASE).containsMatchIn(html)
 
+    /**
+     * Working name of a file. What stands before "~~" is the title the person will see; the rest
+     * keeps files apart while they download.
+     */
+    const val TEMPLATE = "%(title).170B~~%(playlist_index|0)s-%(id).30B.%(ext)s"
+
+    /** False for the separate picture and sound of a video that is not put together yet. */
+    fun isFinished(name: String) = name.substringAfterLast('.') !in listOf("part", "ytdl", "temp") && !Regex("""\.(f[\w-]+|temp)\.\w+$|\.part""").containsMatchIn(name.substringAfterLast("~~"))
+
+    /** "Tea Garden Walk - TapGrab.mp4" */
+    fun finalName(name: String): String {
+        if ("~~" !in name) return name
+        val title = name.substringBeforeLast("~~").trim().trimEnd('.').ifEmpty { "File" }
+        return "$title - TapGrab.${name.substringAfterLast('.')}"
+    }
+
     private val link = Regex("""https?://[^\s<>"']+""", RegexOption.IGNORE_CASE)
     fun findLink(text: CharSequence?): String? = text?.let { link.find(it)?.value?.trimEnd('.', ',', ')', ';', '।') }
 

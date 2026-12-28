@@ -143,6 +143,36 @@
     <string name="vault_out">Move out of locked folder</string>
     <string name="vault_wait">Too many tries. Wait %1$d seconds.</string>
     <string name="err_video">The site did not share this video. Try again, or switch between Wi-Fi and mobile data.</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="paused">Paused</string>
+    <string name="parallel">Downloads at once</string>
+    <string name="parallel_note">With 4 or 5, each file may be slower and some sites may block downloads for a while.</string>
+    <string name="battery">Pause on low battery</string>
+    <string name="err_battery">The battery is low. The download continues when you charge.</string>
+    <string name="widget">Home screen widget</string>
+    <string name="storage">Storage</string>
+    <string name="free">%1$s free</string>
+    <string name="old_files">Older than 30 days</string>
+    <string name="same_files">Duplicate files</string>
+    <string name="checking">Checking…</string>
+    <string name="delete_n">Delete (%1$d)</string>
+    <string name="delete_many">Delete the %1$d selected files? This cannot be undone.</string>
+    <string name="backup">Back up</string>
+    <string name="restore">Restore</string>
+    <string name="backup_note">Settings, download history and search history. Videos and locked files are not included.</string>
+    <string name="backup_done">Backup saved</string>
+    <string name="restore_done">Restored</string>
+    <string name="err_backup">This is not a TapGrab backup.</string>
+    <string name="stats">Download report</string>
+    <string name="files">Files</string>
+    <string name="data_used">Data used</string>
+    <string name="by_site">By site</string>
+    <string name="all">All</string>
+    <string name="other">Other</string>
+    <string name="again">Download again</string>
+    <string name="fingerprint">Unlock with fingerprint</string>
+    <string name="finger_changed">The fingerprints on this phone changed. Enter your password.</string>
     <string-array name="guide_steps">
         <item>Copy a link, open TapGrab and tap the circle. Or tap Share in any app and choose TapGrab.</item>
         <item>For a video, choose Video, Audio or Thumbnail, then tap a quality or format.</item>

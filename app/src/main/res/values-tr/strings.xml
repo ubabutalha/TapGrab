@@ -140,6 +140,36 @@
     <string name="vault_out">Kilitli klasörden çıkar</string>
     <string name="vault_wait">Çok fazla deneme. %1$d saniye bekle.</string>
     <string name="err_video">Site bu videoyu vermedi. Tekrar dene ya da Wi-Fi ile mobil veri arasında geçiş yap.</string>
+    <string name="pause">Duraklat</string>
+    <string name="resume">Devam et</string>
+    <string name="paused">Duraklatıldı</string>
+    <string name="parallel">Aynı anda indirme</string>
+    <string name="parallel_note">4 veya 5 seçilirse her dosya yavaşlayabilir ve bazı siteler bir süre engelleyebilir.</string>
+    <string name="battery">Pil azalınca duraklat</string>
+    <string name="err_battery">Pil az. Şarj edince indirme devam eder.</string>
+    <string name="widget">Ana ekran widget’ı</string>
+    <string name="storage">Depolama</string>
+    <string name="free">%1$s boş</string>
+    <string name="old_files">30 günden eski</string>
+    <string name="same_files">Yinelenen dosyalar</string>
+    <string name="checking">Denetleniyor…</string>
+    <string name="delete_n">Sil (%1$d)</string>
+    <string name="delete_many">Seçilen %1$d dosya silinsin mi? Geri alınamaz.</string>
+    <string name="backup">Yedekle</string>
+    <string name="restore">Geri yükle</string>
+    <string name="backup_note">Ayarlar, indirme ve arama geçmişi. Videolar ve kilitli dosyalar dahil değildir.</string>
+    <string name="backup_done">Yedek kaydedildi</string>
+    <string name="restore_done">Geri yüklendi</string>
+    <string name="err_backup">Bu bir TapGrab yedeği değil.</string>
+    <string name="stats">İndirme raporu</string>
+    <string name="files">Dosyalar</string>
+    <string name="data_used">Kullanılan veri</string>
+    <string name="by_site">Siteye göre</string>
+    <string name="all">Tümü</string>
+    <string name="other">Diğer</string>
+    <string name="again">Yeniden indir</string>
+    <string name="fingerprint">Parmak iziyle aç</string>
+    <string name="finger_changed">Telefondaki parmak izleri değişti. Parolanı gir.</string>
     <string-array name="guide_steps">
         <item>Bağlantıyı kopyala, TapGrab’i aç ve daireye dokun. Ya da herhangi bir uygulamada Paylaş’a basıp TapGrab’i seç.</item>
         <item>Video için Video, Ses veya Küçük resim seç, sonra kaliteye ya da biçime dokun.</item>

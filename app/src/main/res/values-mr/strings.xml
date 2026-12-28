@@ -140,6 +140,36 @@
     <string name="vault_out">लॉक फोल्डरमधून काढा</string>
     <string name="vault_wait">खूप प्रयत्न झाले. %1$d सेकंद थांबा.</string>
     <string name="err_video">साइटने हा व्हिडिओ दिला नाही. पुन्हा प्रयत्न करा, किंवा वाय-फाय आणि मोबाइल डेटा बदला.</string>
+    <string name="pause">थांबवा</string>
+    <string name="resume">सुरू ठेवा</string>
+    <string name="paused">थांबले आहे</string>
+    <string name="parallel">एकाच वेळी डाउनलोड</string>
+    <string name="parallel_note">4 किंवा 5 ठेवल्यास प्रत्येक फाइल हळू होऊ शकते आणि काही साइट थोडा वेळ अडवू शकतात.</string>
+    <string name="battery">कमी बॅटरीवर थांबवा</string>
+    <string name="err_battery">बॅटरी कमी आहे. चार्ज केल्यावर डाउनलोड सुरू राहील.</string>
+    <string name="widget">होम स्क्रीन विजेट</string>
+    <string name="storage">स्टोरेज</string>
+    <string name="free">%1$s मोकळी</string>
+    <string name="old_files">30 दिवसांपेक्षा जुन्या</string>
+    <string name="same_files">डुप्लिकेट फाइल</string>
+    <string name="checking">तपासत आहे…</string>
+    <string name="delete_n">हटवा (%1$d)</string>
+    <string name="delete_many">निवडलेल्या %1$d फाइल हटवायच्या? हे परत आणता येणार नाही.</string>
+    <string name="backup">बॅकअप</string>
+    <string name="restore">रिस्टोअर</string>
+    <string name="backup_note">सेटिंग्ज, डाउनलोड व शोध इतिहास. व्हिडिओ व लॉक फाइल यात नाहीत.</string>
+    <string name="backup_done">बॅकअप सेव्ह झाला</string>
+    <string name="restore_done">रिस्टोअर झाले</string>
+    <string name="err_backup">हा TapGrab चा बॅकअप नाही.</string>
+    <string name="stats">डाउनलोड अहवाल</string>
+    <string name="files">फाइल</string>
+    <string name="data_used">वापरलेला डेटा</string>
+    <string name="by_site">साइटनुसार</string>
+    <string name="all">सर्व</string>
+    <string name="other">इतर</string>
+    <string name="again">पुन्हा डाउनलोड</string>
+    <string name="fingerprint">बोटाच्या ठशाने उघडा</string>
+    <string name="finger_changed">फोनवरील बोटांचे ठसे बदलले आहेत. पासवर्ड टाका.</string>
     <string-array name="guide_steps">
         <item>लिंक कॉपी करा, TapGrab उघडा आणि वर्तुळावर टॅप करा. किंवा कोणत्याही ॲपमध्ये शेअर दाबून TapGrab निवडा.</item>
         <item>व्हिडिओसाठी व्हिडिओ, ऑडिओ किंवा थंबनेल निवडा, मग दर्जा किंवा फॉरमॅटवर टॅप करा.</item>

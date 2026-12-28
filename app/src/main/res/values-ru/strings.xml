@@ -140,6 +140,36 @@
     <string name="vault_out">Вернуть из закрытой папки</string>
     <string name="vault_wait">Слишком много попыток. Подождите %1$d с.</string>
     <string name="err_video">Сайт не отдал это видео. Повторите или переключитесь между Wi-Fi и мобильной сетью.</string>
+    <string name="pause">Пауза</string>
+    <string name="resume">Продолжить</string>
+    <string name="paused">На паузе</string>
+    <string name="parallel">Загрузок одновременно</string>
+    <string name="parallel_note">При 4 или 5 каждый файл может идти медленнее, а некоторые сайты могут временно блокировать загрузки.</string>
+    <string name="battery">Пауза при низком заряде</string>
+    <string name="err_battery">Низкий заряд. Загрузка продолжится при зарядке.</string>
+    <string name="widget">Виджет</string>
+    <string name="storage">Хранилище</string>
+    <string name="free">Свободно %1$s</string>
+    <string name="old_files">Старше 30 дней</string>
+    <string name="same_files">Дубликаты</string>
+    <string name="checking">Проверка…</string>
+    <string name="delete_n">Удалить (%1$d)</string>
+    <string name="delete_many">Удалить выбранные файлы (%1$d)? Это нельзя отменить.</string>
+    <string name="backup">Резервная копия</string>
+    <string name="restore">Восстановить</string>
+    <string name="backup_note">Настройки, история загрузок и поиска. Без видео и закрытых файлов.</string>
+    <string name="backup_done">Копия сохранена</string>
+    <string name="restore_done">Восстановлено</string>
+    <string name="err_backup">Это не копия TapGrab.</string>
+    <string name="stats">Отчёт о загрузках</string>
+    <string name="files">Файлы</string>
+    <string name="data_used">Трафик</string>
+    <string name="by_site">По сайтам</string>
+    <string name="all">Все</string>
+    <string name="other">Другие</string>
+    <string name="again">Скачать снова</string>
+    <string name="fingerprint">Открывать по отпечатку</string>
+    <string name="finger_changed">Отпечатки на телефоне изменились. Введите пароль.</string>
     <string-array name="guide_steps">
         <item>Скопируйте ссылку, откройте TapGrab и нажмите на круг. Или нажмите «Поделиться» в любом приложении и выберите TapGrab.</item>
         <item>Для видео выберите видео, аудио или обложку, затем качество или формат.</item>
