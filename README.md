@@ -2,10 +2,7 @@
 
 One-tap video, music and image downloader for Android. Copy a link, tap, done.
 
-<p>
-  <a href="https://ubabutalha.github.io/TapGrab/"><img src="docs/website.svg" height="56" alt="Open the TapGrab website"></a>
-  <a href="https://github.com/ubabutalha/TapGrab/releases/latest/download/TapGrab.apk"><img src="docs/download.svg" height="56" alt="Download the APK"></a>
-</p>
+<a href="https://ubabutalha.github.io/TapGrab/"><img src="docs/install.svg" height="56" alt="Install TapGrab"></a>
 
 <p>
   <img src="docs/home.png" width="190" alt="Home screen with the round paste button">
