@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TapGrab ভিডিও, গান ও ছবি ডাউনলোডার</title>
+<meta name="description" content="Android-এর জন্য এক চাপের ভিডিও, গান ও ছবি ডাউনলোডার। লিংক কপি করুন, গোল বাটনে চাপুন। বিজ্ঞাপন নেই।">
+<meta name="theme-color" content="#10302B">
+<meta property="og:title" content="TapGrab">
+<meta property="og:description" content="লিংক কপি করুন, এক চাপে নামিয়ে নিন। বিনামূল্যে, বিজ্ঞাপন ছাড়া।">
+<meta property="og:image" content="https://ubabutalha.github.io/TapGrab/home.webp">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Hind+Siliguri:wght@400;600&display=swap">
+<style>
+:root{--ground:#10302b;--raised:#1b453e;--line:#2f5f56;--coral:#ff6f4e;--paper:#fff4e3;--sand:#f0e0c6;--muted:#a9c4bb;--ink:#10302b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--paper);font:18px/1.65 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.get{font-family:"Baloo Da 2","Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.14;font-weight:800;margin:clamp(30px,5vw,64px) 0 14px;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.2;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:23px;line-height:1.3;font-weight:700;margin:0 0 4px}
+p{margin:0 0 14px;max-width:56ch}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+section{padding:clamp(52px,8vw,112px) max(5vw,20px)}
+.in{max-width:1120px;margin:auto}
+:focus-visible{outline:3px solid var(--coral);outline-offset:4px;border-radius:8px}
+.phone{width:min(300px,74vw);border:8px solid #071916;border-radius:40px;overflow:hidden;background:#071916}
+.phone img{border-radius:31px;width:100%}
+
+.hero{padding:28px max(5vw,20px) 0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.hero .words{padding-bottom:clamp(48px,8vw,104px)}
+.brand{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:800}
+.brand img{width:46px;height:46px}
+.hero p{font-size:20px;color:var(--muted)}
+.get{display:inline-flex;align-items:center;gap:14px;min-height:66px;padding:8px 32px 8px 10px;margin:14px 0 10px;border-radius:33px;background:var(--coral);color:var(--ink);font-weight:800;font-size:22px;text-decoration:none;transition:transform .15s}
+.get svg{width:50px;height:50px;flex:none}
+.get:hover{transform:translateY(-2px)}.get:active{transform:scale(.97)}
+.get:focus-visible{outline-color:var(--paper);border-radius:33px}
+.hero .small{font-size:16px;margin:0}
+.small a{display:inline-block;padding:8px 0}
+.hero .phone{justify-self:center;border-bottom:0;border-radius:40px 40px 0 0;height:clamp(420px,46vw,560px)}
+
+.light{background:var(--paper);color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin:44px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s}
+.steps .crop{height:340px;overflow:hidden;border-radius:26px;background:var(--ground);margin-bottom:20px;display:flex;justify-content:center}
+.steps .crop:not(.mid){background:#071613}
+.steps .crop img{width:84%;max-width:none;height:auto;flex:none;align-self:flex-end}
+.steps .crop.mid img{align-self:center}
+.steps h3::before{content:counter(s,bengali) ". "}
+.steps p{margin:0}
+
+.pair .in{display:grid;grid-template-columns:auto 1fr;gap:clamp(36px,7vw,104px);align-items:center}
+.pair.flip .phone{order:2}
+.pair.flip .in{grid-template-columns:1fr auto}
+dl{margin:26px 0 0}
+dl div{padding:15px 0;border-top:1px solid var(--line)}
+.light dl div{border-color:#dcc9a4}
+dt{font-weight:600;font-size:19px}
+dd{margin:0;color:var(--muted)}
+.light dd{color:#47625a}
+.raised{background:var(--raised)}
+
+.how ol{margin:22px 0 0;padding:0;list-style:none;counter-reset:n;max-width:760px}
+.how li{counter-increment:n;padding:16px 0 16px 58px;position:relative;border-top:1px solid #dcc9a4}
+.how li::before{content:counter(n,bengali);position:absolute;left:0;top:14px;width:38px;height:38px;border-radius:50%;background:var(--coral);font-weight:600;display:grid;place-items:center;line-height:1}
+.how .get{margin-top:30px}
+.know ul{margin:18px 0 0;padding:0;list-style:none;max-width:820px}
+.know li{padding:14px 0;border-top:1px solid var(--line);color:var(--muted)}
+.know b{color:var(--paper);font-weight:600}
+footer{padding:40px max(5vw,20px) 56px;border-top:1px solid var(--line)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:14px}
+footer nav a{padding:10px 0;font-weight:600}
+footer p{color:var(--muted);font-size:16px;margin:0 0 6px}
+@media(max-width:820px){
+ .hero .in,.pair .in,.pair.flip .in{grid-template-columns:1fr}
+ .hero .words{padding-bottom:0}
+ .hero .phone{height:430px}
+ .pair .phone,.pair.flip .phone{order:2;margin:auto}
+ .steps{grid-template-columns:1fr;gap:40px}
+ .get{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.get{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="words">
+    <div class="brand"><img src="icon.svg" alt="">TapGrab</div>
+    <h1>লিংক কপি করুন, এক চাপে নামিয়ে নিন</h1>
+    <p>সোশ্যাল মিডিয়ার ভিডিও, গান আর ছবি নামানোর Android অ্যাপ। বিনামূল্যে, কোনো বিজ্ঞাপন নেই।</p>
+    <a class="get" href="https://github.com/ubabutalha/TapGrab/releases/latest/download/TapGrab.apk"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="25" fill="#10302B"/><path d="M25 13v22M15.500 26l9.500 9.500 9.500-9.500" fill="none" stroke="#FF6F4E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>APK ডাউনলোড করুন</a>
+    <p class="small"><span id="v">ভার্সন 1.3</span> · Android 10 বা নতুন ফোনে চলে</p>
+    <p class="small">ইনস্টল না হলে <a href="https://github.com/ubabutalha/TapGrab/releases/latest/download/TapGrab-old-phones.apk">পুরোনো ফোনের APK</a> নিন</p>
+  </div>
+  <div class="phone"><img src="progress.webp" width="590" height="1279" alt="TapGrab-এর হোম স্ক্রিন, ডাউনলোড ৬৪ শতাংশ হয়েছে"></div>
+</div></header>
+<main>
+<section class="light"><div class="in">
+  <h2>তিন ধাপেই ফাইল আপনার ফোনে</h2>
+  <ol class="steps">
+    <li><div class="crop mid"><img src="home.webp" width="590" height="1279" loading="lazy" alt="মাঝখানে গোল পেস্ট বাটন"></div><h3>লিংক কপি করে গোল বাটনে চাপুন</h3><p>যেকোনো অ্যাপে Share চেপে TapGrab বাছলেও হবে।</p></li>
+    <li><div class="crop"><img src="choose.webp" width="590" height="1279" loading="lazy" alt="ভিডিও, অডিও বা থাম্বনেইল বাছাই"></div><h3>কী চান, বেছে নিন</h3><p>পুরো ভিডিও, শুধু অডিও, নাকি থাম্বনেইল।</p></li>
+    <li><div class="crop"><img src="cut.webp" width="590" height="1279" loading="lazy" alt="কোয়ালিটির তালিকা"></div><h3>কোয়ালিটিতে চাপুন</h3><p>সাইটে যত কোয়ালিটি আছে, সবই দেখাবে।</p></li>
+  </ol>
+</div></section>
+
+<section class="pair"><div class="in">
+  <div class="phone"><img src="queue.webp" width="590" height="1279" loading="lazy" alt="ডাউনলোডের সারি, থামানো ও চালু করার বাটনসহ"></div>
+  <div><h2>ডাউনলোড চলে আপনার নিয়মে</h2>
+  <dl>
+    <div><dt>দরকারি অংশটুকু কেটে নিন</dt><dd>যেমন ১ মিনিট থেকে ২ মিনিট। পুরো ভিডিও নামাতে হয় না।</dd></div>
+    <div><dt>থামান, আবার চালু করুন</dt><dd>নেট চলে গেলে বা চার্জ কমলে নিজেই থামে, পরে আবার চলে।</dd></div>
+    <div><dt>একসাথে পাঁচটি পর্যন্ত</dt><dd>বাকিগুলো সারিতে থাকে। পুরো প্লেলিস্টও টিক দিয়ে নামানো যায়।</dd></div>
+    <div><dt>রাতে নামান</dt><dd>সময় ঠিক করে দিন, তখন নিজে শুরু হবে।</dd></div>
+    <div><dt>MP3, M4A, WAV আর সাবটাইটেল</dt><dd>ভিডিও থেকে শুধু অডিও, কিংবা সাবটাইটেলসহ ভিডিও।</dd></div>
+  </dl></div>
+</div></section>
+
+<section class="pair flip light"><div class="in">
+  <div class="phone"><img src="filters.webp" width="590" height="1279" loading="lazy" alt="ছবি খোঁজার ফিল্টার"></div>
+  <div><h2>অ্যাপের ভেতরেই ছবি খুঁজুন</h2>
+  <p>Google, Bing, DuckDuckGo, Yahoo-সহ আটটি সার্চ ইঞ্জিন। ছবি চেপে ধরলেই ডাউনলোড।</p>
+  <dl>
+    <div><dt>দরকারমতো ফিল্টার</dt><dd>আকার, অনুপাত, রং, ধরন, সময় আর ফরম্যাট।</dd></div>
+    <div><dt>ব্যবহারের অধিকার</dt><dd>Creative Commons বা বাণিজ্যিক লাইসেন্সের ছবি আলাদা করে খুঁজুন।</dd></div>
+    <div><dt>যে ফরম্যাটে চান</dt><dd>আসল ছবি, কিংবা JPG, PNG বা WEBP।</dd></div>
+  </dl></div>
+</div></section>
+
+<section class="pair raised"><div class="in">
+  <div class="phone"><img src="report.webp" width="590" height="1279" loading="lazy" alt="মাসের ডাউনলোডের হিসাব"></div>
+  <div><h2>নামানোর পরেও সব গোছানো</h2>
+  <dl>
+    <div><dt>লকড ফোল্ডার</dt><dd>ব্যক্তিগত ফাইল এনক্রিপ্ট হয়ে থাকে। পাসওয়ার্ড বা আঙুলের ছাপে খোলে।</dd></div>
+    <div><dt>ডাউনলোডের হিসাব</dt><dd>মাসে কয়টি ফাইল, কোন সাইট থেকে, কত ডাটা খরচ।</dd></div>
+    <div><dt>রিংটোন</dt><dd>গান বা ভিডিওর পছন্দের অংশ সরাসরি রিংটোন করুন।</dd></div>
+    <div><dt>জায়গা খালি করুন</dt><dd>পুরোনো আর একই ফাইলের কপি খুঁজে মুছুন।</dd></div>
+    <div><dt>৩০টি ভাষা, লাইট ও ডার্ক থিম</dt><dd>বাংলাসহ। ভাষা যেকোনো সময় বদলানো যায়।</dd></div>
+  </dl></div>
+</div></section>
+
+<section class="how light" id="install"><div class="in">
+  <h2>ইনস্টল করবেন যেভাবে</h2>
+  <ol>
+    <li>APK ডাউনলোড করে ফাইলটি খুলুন।</li>
+    <li>ফোন চাইলে এই উৎস থেকে অ্যাপ ইনস্টলের অনুমতি দিন। TapGrab Play Store-এ নেই, তাই Play Protect সতর্ক করতে পারে।</li>
+    <li>একটি লিংক কপি করুন, TapGrab খুলে গোল বাটনে চাপুন। প্রথমবার প্রস্তুত হতে মিনিটখানেক লাগতে পারে।</li>
+  </ol>
+  <a class="get" href="https://github.com/ubabutalha/TapGrab/releases/latest/download/TapGrab.apk"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="25" fill="#10302B"/><path d="M25 13v22M15.500 26l9.500 9.500 9.500-9.500" fill="none" stroke="#FF6F4E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>APK ডাউনলোড করুন</a>
+</div></section>
+
+<section class="know"><div class="in">
+  <h2>জেনে রাখুন</h2>
+  <ul>
+    <li><b>যা নামে না:</b> প্রাইভেট পোস্ট আর লগইন লাগে এমন পোস্ট। কিছু সাইট মাঝে মাঝে ডাউনলোড আটকাতেও পারে।</li>
+    <li><b>অনুমতি:</b> শুধু নিজের বা অনুমতি আছে এমন ভিডিও, গান ও ছবি নামান।</li>
+    <li><b>লকড ফোল্ডার:</b> পাসওয়ার্ড ভুলে গেলে বা অ্যাপ আনইনস্টল করলে ভেতরের ফাইল আর পাওয়া যাবে না।</li>
+    <li><b>সম্পর্ক নেই:</b> TapGrab কোনো সোশ্যাল মিডিয়া বা সার্চ ইঞ্জিনের অ্যাপ নয়।</li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="in">
+  <nav><a href="https://github.com/ubabutalha/TapGrab">সোর্স কোড</a><a href="https://github.com/ubabutalha/TapGrab/releases">সব ভার্সন</a><a href="https://github.com/ubabutalha/TapGrab/issues">সমস্যা জানান</a><a href="mailto:ubabutalha@gmail.com">ubabutalha@gmail.com</a></nav>
+  <p>তৈরি করেছেন Muhammad Abu Talha</p>
+  <p>GPL-3.0 লাইসেন্স। youtubedl-android, yt-dlp ও FFmpeg দিয়ে তৈরি।</p>
+</div></footer>
+<script>
+fetch('https://api.github.com/repos/ubabutalha/TapGrab/releases/latest').then(r=>r.ok?r.json():0).then(d=>{if(d&&d.tag_name)document.getElementById('v').textContent='ভার্সন '+d.tag_name.replace(/^v/i,'')}).catch(()=>{});
+</script>
+</body>
+</html>

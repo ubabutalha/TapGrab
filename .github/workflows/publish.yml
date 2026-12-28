@@ -1,0 +1,36 @@
+name: Publish website and release
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "release/**", ".github/workflows/publish.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the website
+        run: |
+          cp -r site out && touch out/.nojekyll
+          cd out && git init -q -b gh-pages && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Publish website"
+          git push -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
+      - name: Create the release when the version is new
+        run: |
+          VERSION=$(jq -er .version release/latest.json)
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "v$VERSION is already published"; exit 0; fi
+          git fetch --depth 1 origin apk
+          mkdir apk
+          for f in TapGrab.apk TapGrab-old-phones.apk; do git show "FETCH_HEAD:$f" > "apk/$f"; done
+          jq -r '.sha256 | to_entries[] | "\(.value)  apk/\(.key)"' release/latest.json | sha256sum -c -
+          gh release create "v$VERSION" apk/TapGrab.apk apk/TapGrab-old-phones.apk --target "$GITHUB_SHA" --title "TapGrab $VERSION" --notes-file release/notes.md
+      - name: Refresh GitHub Pages
+        continue-on-error: true
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -300,6 +300,21 @@ class AppTest {
     private fun job(id: Long, title: String, step: Job.Step, percent: Int = 0, at: Long = 0, error: Int = 0, kind: Kind = Kind.VIDEO) =
         Job(id, Media("https://x/$id", title), Choice(kind), at, step, percent, error, null, "Download/TapGrab/${kind.folder}")
 
+    /** Bangla pictures for the website. */
+    @Test fun sitePictures() {
+        Prefs.of(app).edit().putBoolean("welcomed", true).putLong("checked", Long.MAX_VALUE / 2).putString("lang", "bn").putString("theme", "dark").apply()
+        val m = Plan.read("u", video(3840 to 2160, 1920 to 1080, 1280 to 720, 854 to 480, 640 to 360, 256 to 144)).copy(title = "ভোরের নদী পারাপার, সিলেট")
+        Queue.jobs.value = emptyList(); Engine.notice.value = null; Engine.reading.value = null
+        val a = open<MainActivity>(); shot(a.window.decorView, "site_home")
+        Queue.jobs.value = listOf(job(1, "ভোরের নদী পারাপার, সিলেট", Job.Step.RUNNING, 64), job(2, "চা বাগানে এক সকাল", Job.Step.PAUSED, 38), job(3, "টিনের চালে বৃষ্টির শব্দ", Job.Step.WAITING, at = 1_798_488_000_000, kind = Kind.MUSIC), job(4, "ঘুড়ি উৎসব", Job.Step.WAITING))
+        shot(a.window.decorView, "site_progress"); shot(open<QueueActivity>().window.decorView, "site_queue"); Queue.jobs.value = emptyList()
+        a.choose(m); shot(sheetView(), "site_choose"); assertTrue(tap(sheetView(), a.getString(R.string.video), up = true)); assertTrue(tap(sheetView(), a.getString(R.string.cut))); shot(sheetView(), "site_cut")
+        val s = open<SearchActivity>(); s.pickFilters(); assertTrue(tap(sheetView(), a.getString(R.string.large))); shot(sheetView(), "site_filters")
+        val rep = open<ReportActivity>(); shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(400)); rep.show(202612, Log.Month(mapOf(Kind.VIDEO to 34, Kind.MUSIC to 21, Kind.IMAGE to 9), listOf("YouTube" to 31, "Facebook" to 14, "TikTok" to 9, "Instagram" to 6), 3_420_000_000)); shot(rep.window.decorView, "site_report")
+        Vault.lock(); app.getSharedPreferences("vault", 0).edit().clear().commit(); Vault.setPassword(app, "abcd"); shot(open<VaultActivity>().window.decorView, "site_vault"); Vault.lock()
+        Lang.set(app, "en")
+    }
+
     @Test fun screens() {
         Prefs.of(app).edit().putBoolean("welcomed", true).putLong("checked", Long.MAX_VALUE / 2).apply()
         val m = Plan.read("u", video(3840 to 2160, 2560 to 1440, 1920 to 1080, 1280 to 720, 854 to 480, 640 to 360, 426 to 240, 256 to 144))

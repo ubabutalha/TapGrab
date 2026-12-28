@@ -3,6 +3,11 @@
 One-tap video, music and image downloader for Android. Copy a link, tap, done.
 
 <p>
+  <a href="https://ubabutalha.github.io/TapGrab/"><img src="docs/website.svg" height="56" alt="Open the TapGrab website"></a>
+  <a href="https://github.com/ubabutalha/TapGrab/releases/latest/download/TapGrab.apk"><img src="docs/download.svg" height="56" alt="Download the APK"></a>
+</p>
+
+<p>
   <img src="docs/home.png" width="190" alt="Home screen with the round paste button">
   <img src="docs/choose.png" width="190" alt="Choosing video, audio or thumbnail">
   <img src="docs/video.png" width="190" alt="Choosing a quality, with cut, subtitles and time">
@@ -76,7 +81,7 @@ TapGrab does not compress videos again. It cannot make a file better than the on
 
 ## Install
 
-1. Open **Releases** and download the latest APK.
+1. Get the APK from the [website](https://ubabutalha.github.io/TapGrab/) or from [Releases](https://github.com/ubabutalha/TapGrab/releases/latest).
 2. Open the file and allow installation if your phone asks.
 3. Copy a link, open TapGrab and tap the circle.
 
@@ -105,6 +110,10 @@ To sign your build, put your own key next to `gradlew` with a `keystore.properti
 To add a language, copy `app/src/main/res/values/strings.xml` to a new `values-xx` folder, translate it, and add one line to `Lang` in `TapGrabApp.kt`.
 
 `app/src/main/res/raw/ytdlp` is an unmodified copy of [yt-dlp](https://github.com/yt-dlp/yt-dlp) 2026.12.12 packed into one file. The app refreshes it daily.
+
+## Publishing
+
+`.github/workflows/publish.yml` puts `site/` on the website. When `release/latest.json` names a new version, it also takes the signed APKs from the `apk` branch, checks them against the listed SHA-256 values, and creates the release. The signing key never touches GitHub.
 
 ## License
 
